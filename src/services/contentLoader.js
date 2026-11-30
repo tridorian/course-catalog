@@ -12,7 +12,7 @@ async function fetchWithCache(path, errorMessagePrefix, validateFn) {
     return JSON.parse(JSON.stringify(data));
   }
 
-  const promise = fetch(path).then(async (response) => {
+  const promise = fetch(path, { cache: 'no-cache' }).then(async (response) => {
     if (!response.ok) {
       throw new Error(`${errorMessagePrefix}: ${response.statusText}`);
     }
