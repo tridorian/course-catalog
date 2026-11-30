@@ -1,0 +1,20 @@
+{
+  "id": "3",
+  "title": "3. Containerization & Cloud Run Deployment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Deploying MCP Servers to Google Cloud Run"
+    },
+    {
+      "type": "p",
+      "content": "Package your custom MCP server as a hardened OCI container and deploy it to Google Cloud Run with IAM service authentication."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Build and submit container to Artifact Registry\ngcloud builds submit --tag us-central1-docker.pkg.dev/MY_PROJECT/mcp/inventory:v1\n\n# Deploy to Cloud Run with internal IAM authentication\ngcloud run deploy inventory-mcp \\\n  --image us-central1-docker.pkg.dev/MY_PROJECT/mcp/inventory:v1 \\\n  --no-allow-unauthenticated \\\n  --region us-central1"
+    }
+  ]
+}

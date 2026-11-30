@@ -1,0 +1,20 @@
+{
+  "id": "4",
+  "title": "4. Corporate Proxy Chaining & Custom CA Certificates",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Operating Behind Corporate Proxies & Firewalls"
+    },
+    {
+      "type": "p",
+      "content": "Configure agents to navigate enterprise outbound proxies, SSL inspection firewalls, and private Certificate Authorities (CAs)."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Export proxy settings inside container environment\nexport HTTP_PROXY=\"http://proxy.corp.example.com:8080\"\nexport HTTPS_PROXY=\"http://proxy.corp.example.com:8080\"\nexport NO_PROXY=\"localhost,127.0.0.1,.corp.example.com,metadata.google.internal\"\n\n# Inject enterprise root CA into container trust store\ncp /etc/ssl/certs/corp-ca.pem /etc/pki/ca-trust/source/anchors/\nupdate-ca-trust"
+    }
+  ]
+}

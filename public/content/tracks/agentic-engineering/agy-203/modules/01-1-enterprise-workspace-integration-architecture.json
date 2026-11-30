@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. Enterprise Workspace Integration Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-203: Workspace MCP, 3rd-Party Marketplace & MCP Apps"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise workflows span both Google Workspace and third-party engineering stacks. AGY-203 teaches how to securely connect Antigravity agents to all 9 GA Google Workspace /mcp/v1 endpoints, the official `gwscli`, third-party MCP servers, the 109-plugin Marketplace (81 3P partners + 28 Google), interactive MCP Apps (SEP-1865), and the public `google/skills` catalog."
+    },
+    {
+      "type": "h2",
+      "content": "First-Party & Third-Party Integration Topology"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**9 GA Google Workspace MCP Servers**: Official `/mcp/v1` endpoints hosted directly by Google Cloud (Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks, People) plus official headless `gwscli`.",
+        "**3rd-Party MCP & 109 Plugin Marketplace Partners**: Governed connections to 81 third-party partner plugins (Atlassian Jira/Confluence/Bitbucket, Datadog, Linear, Databricks, Vercel, CrowdStrike, Sentry, Figma, monday.com) via shared `mcp_config.json` and `pluginControls`.",
+        "**Interactive MCP Apps (SEP-1865) & Skills over MCP**: Render sandboxed partner HTML UIs inline in chat, side panel, or full page (Datadog, Better Stack, Vercel, CodeRabbit, Qodo, monday.com) and orchestrate `google/skills` workflows over governed MCP tools."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands and tools mastered in AGY-203: `/mcp`, `/skills`, official `gwscli`, all 9 GA `/mcp/v1` endpoints, 109 Marketplace plugins (81 3P partners), interactive MCP Apps (SEP-1865), and `google/skills` catalog."
+    }
+  ]
+}

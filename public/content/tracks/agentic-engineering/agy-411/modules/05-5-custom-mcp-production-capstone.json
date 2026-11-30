@@ -1,0 +1,35 @@
+{
+  "id": "5",
+  "title": "5. Production MCP Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-411 Capstone & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have built, containerized, secured, and deployed an enterprise MCP server and wired it into Google ADK backend agents."
+    },
+    {
+      "type": "h2",
+      "content": "Architectural Checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Implemented FastMCP / TypeScript tool definitions.",
+        "Secured Cloud Run service with Google Cloud IAM.",
+        "Integrated BigQuery telemetry and ADK backend orchestration."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Which Google Cloud serverless platform is optimal for hosting remote MCP servers with IAM authentication?\n- A) Cloud Functions (Gen 1)\n- B) Google Cloud Run\n- C) Compute Engine legacy instances\n- D) Cloud Storage\n\nFeedback: Option B is correct. Cloud Run provides auto-scaling, container portability, and native IAM token validation."
+    }
+  ]
+}

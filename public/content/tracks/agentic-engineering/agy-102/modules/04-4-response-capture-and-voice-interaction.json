@@ -1,0 +1,45 @@
+{
+  "id": "4",
+  "title": "4. Response Capture & Voice Interaction",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Output Capture & Voice Modalities"
+    },
+    {
+      "type": "p",
+      "content": "Streamline productivity using instant response copying and voice interactions."
+    },
+    {
+      "type": "h2",
+      "content": "Copying Outputs with /copy"
+    },
+    {
+      "type": "p",
+      "content": "Copy the agent's last response, an earlier turn, or a side query result directly to your system clipboard without mouse selection:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/copy\n/copy 2\n/copy btw"
+    },
+    {
+      "type": "h2",
+      "content": "Voice Dictation and Live Chat with /voice"
+    },
+    {
+      "type": "p",
+      "content": "Speak naturally to your agent using speech-to-text dictation or full duplex spoken conversation:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/voice dictate\n/voice live"
+    },
+    {
+      "type": "info",
+      "content": "Voice mode is ideal for hands-free brainstorming, high-level task framing, and architectural walkthroughs."
+    }
+  ]
+}

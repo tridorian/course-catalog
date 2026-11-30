@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Multi-Agent Orchestration Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-321 Capstone & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "In this capstone, you deploy an enterprise PR review swarm combining parallel git worktrees, `/swarm board` monitoring, and `/run-workflow` scripting."
+    },
+    {
+      "type": "h2",
+      "content": "Key Concepts Recap"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Implemented 5 core multi-agent patterns.",
+        "Prevented file collisions using parallel git worktrees.",
+        "Monitored live message boards with `/swarm board`.",
+        "Orchestrated complex pipelines with `/run-workflow` and `/teamwork`."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Why are git worktrees superior to shared directories when running concurrent agents?\n- A) They run faster on CPU.\n- B) They provide complete filesystem and branch isolation, preventing agents from overwriting each other's edits.\n- C) They bypass git commits.\n- D) They eliminate the need for unit tests.\n\nFeedback: Option B is correct. Git worktrees guarantee isolated filesystem workspaces for zero-collision concurrency."
+    }
+  ]
+}

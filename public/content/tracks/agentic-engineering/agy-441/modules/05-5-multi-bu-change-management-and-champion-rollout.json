@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Multi-BU Change Management & Champion Network Rollout",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Organizational Change Management (OCM) & Champion Playbook"
+    },
+    {
+      "type": "p",
+      "content": "Scaling agentic engineering successfully requires organizational alignment, team upskilling, and value measurement."
+    },
+    {
+      "type": "h2",
+      "content": "The 4-Stage Rollout Playbook"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Stage 1: Pilot & Lighthouse Teams (Weeks 1-4)**: Deploy to 25 high-performing engineers on greenfield services and establish baseline productivity metrics.",
+        "**Stage 2: Champion Network Enablement (Weeks 5-8)**: Train 2 Champions per engineering department on advanced prompt design, debugging, and governance.",
+        "**Stage 3: Multi-BU Expansion (Weeks 9-16)**: Scale across business units with automated quota provisioning and department cost centers.",
+        "**Stage 4: Institutional Governance (Weeks 17+)**: Quarterly review of Model Armor policies, BigQuery ROI dashboards, and SOC 2 evidence packages."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Final Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: How does Google Cloud Model Armor enhance enterprise agent security?\n- A) It speeds up network throughput\n- B) It intercepts prompt injection attacks, redacts sensitive PII via Cloud DLP, and scrubs secrets before foundation model inference\n- C) It compiles TypeScript code\n- D) It purchases cloud storage\n\nFeedback: Option B is correct. Model Armor provides real-time defense against prompt injection, data leakage, and secret exposure."
+    }
+  ]
+}

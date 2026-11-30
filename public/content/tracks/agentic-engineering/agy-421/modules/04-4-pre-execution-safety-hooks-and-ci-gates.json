@@ -1,0 +1,32 @@
+{
+  "id": "4",
+  "title": "4. Pre-Execution Safety Hooks & CI Gates",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Unbypassable Pre-Execution Safety Hooks & CI Gates"
+    },
+    {
+      "type": "p",
+      "content": "Natural language instructions in `AGENTS.md` must be reinforced by deterministic programmatic safety hooks."
+    },
+    {
+      "type": "h2",
+      "content": "Writing a Pre-Command Hook"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "#!/usr/bin/env bash\n# .gemini/hooks/pre-command.sh\nCMD=\"$1\"\n\n# Block dangerous force pushes and destructive deletions\nif [[ \"$CMD\" =~ \"git push --force\" ]] || [[ \"$CMD\" =~ \"rm -rf /\" ]]; then\n  echo \"ERROR: Security Gate: Command blocked by enterprise policy!\" >&2\n  exit 1\nfi\nexit 0"
+    },
+    {
+      "type": "h2",
+      "content": "Automated CI Gating"
+    },
+    {
+      "type": "p",
+      "content": "Enforce 100% green CI test runs and automated security audits before allowing Draft PRs to be converted to ready for review."
+    }
+  ]
+}

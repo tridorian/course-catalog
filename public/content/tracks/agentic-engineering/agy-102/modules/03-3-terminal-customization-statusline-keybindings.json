@@ -1,0 +1,54 @@
+{
+  "id": "3",
+  "title": "3. Terminal Customization: Statusline & Keybindings",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Customizing the CLI Experience"
+    },
+    {
+      "type": "p",
+      "content": "Tailor the agy terminal TUI to match your personal workflow and accessibility preferences."
+    },
+    {
+      "type": "h2",
+      "content": "Configuring the Status Bar with /statusline"
+    },
+    {
+      "type": "p",
+      "content": "Launch the status line customization overlay with `/statusline` to toggle git branch indicators, model tags, context percentages, and clock displays."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/statusline"
+    },
+    {
+      "type": "h2",
+      "content": "Customizing Shortcuts with /keybindings"
+    },
+    {
+      "type": "p",
+      "content": "Open the interactive keybindings editor with `/keybindings` to remap common operations like multi-line toggle, model swap, and diff navigation."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/keybindings"
+    },
+    {
+      "type": "h2",
+      "content": "Dynamic Terminal Titles with /title"
+    },
+    {
+      "type": "p",
+      "content": "Keep multiple terminal tabs organized with `/title on|off`, automatically updating your window tab title with the active task and agent state."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/title on"
+    }
+  ]
+}

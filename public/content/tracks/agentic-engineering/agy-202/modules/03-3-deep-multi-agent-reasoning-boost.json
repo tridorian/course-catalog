@@ -1,0 +1,32 @@
+{
+  "id": "3",
+  "title": "3. Deep Multi-Agent Reasoning with /boost",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Multi-Agent Reasoning with /boost"
+    },
+    {
+      "type": "p",
+      "content": "For challenging algorithmic bugs, concurrency deadlocks, and subtle memory leaks, invoke `/boost <task>` to trigger deep multi-agent reasoning loops."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/boost Investigate intermittent deadlock in ConnectionPool under 500 concurrent worker threads"
+    },
+    {
+      "type": "h2",
+      "content": "The Boost Architecture"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Hypothesis Generation**: Multiple specialized agents formulate competing hypotheses regarding the failure mode.",
+        "**Adversarial Cross-Examination**: Subagents critique and attempt to disprove each other's theories.",
+        "**Formal Verification**: The agreed-upon fix is implemented and verified under stress conditions before presentation."
+      ]
+    }
+  ]
+}

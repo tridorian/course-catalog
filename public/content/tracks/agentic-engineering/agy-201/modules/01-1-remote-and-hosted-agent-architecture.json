@@ -1,0 +1,32 @@
+{
+  "id": "1",
+  "title": "1. Remote Execution & Hosted Agent Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-201: Antigravity 2.0 Remote, Hosted Agents & Automations"
+    },
+    {
+      "type": "p",
+      "content": "Antigravity 2.0 decouples local user interfaces from persistent remote execution engines. Hosted agents run autonomously in secure cloud infrastructure, decoupled from client workstation lifecycles."
+    },
+    {
+      "type": "h2",
+      "content": "Core Remote Capabilities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Headless Remote Control**: Control and monitor terminal agent sessions from external devices via secure relay.",
+        "**Cloud Automations**: Run scheduled, event-driven background agent tasks managed in the Automations tab.",
+        "**Cron Scheduling**: Trigger wake-up prompts using timers and recurring cron patterns within active conversations.",
+        "**Session Forking**: Branch conversation state into parallel exploration trees."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands mastered in this course: `/remote-control`, `/automation`, `/schedule`, and `/fork`."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Enterprise Governance Audit Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-421 Review & Capstone Challenge"
+    },
+    {
+      "type": "p",
+      "content": "In this capstone, you establish an organizational `AGENTS.md` governance framework, deploy CodeMender AppSec remediation, configure unbypassable safety hooks, and verify CI gate compliance."
+    },
+    {
+      "type": "h2",
+      "content": "Architectural Summary"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Codified declarative rules in `AGENTS.md`.",
+        "Automated vulnerability remediation with CodeMender.",
+        "Enforced deterministic pre-execution command hooks.",
+        "Secured automated CI/CD PR verification pipelines."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the primary function of Google CodeMender in an agentic repository pipeline?\n- A) It formats CSS files.\n- B) It autonomously detects and remediates software vulnerabilities (CWEs) and verifies fixes with test suites.\n- C) It sends billing alerts.\n- D) It purchases cloud domains.\n\nFeedback: Option B is correct. CodeMender provides automated, verified vulnerability remediation."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "1",
+  "title": "1. Google Workspace & Cloud Admin Console Navigation",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-341: Gemini Enterprise Admin: Team Controls & Rollout"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise rollouts of Google Antigravity require centralized administrative control. In AGY-341, administrators learn to configure the Google Workspace and Google Cloud Admin Consoles, provision Gemini Enterprise licenses, manage organizational units (OUs), and establish enterprise security policies."
+    },
+    {
+      "type": "h2",
+      "content": "Administrative Scope"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Admin Console Provisioning**: Assigning Gemini Enterprise seats across engineering OUs.",
+        "**WIF & ADC Single Sign-On**: Configuring SAML/OIDC and Workload Identity Federation for frictionless developer onboarding.",
+        "**pluginControls Governance**: Enforcing allowed plugin registries and blocking unvetted marketplace add-ons.",
+        "**Compliance Profiles**: Tailoring access controls for Frontline, Government (FedRAMP/IL4), and Higher Education users."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "1",
+  "title": "1. Enterprise Repository Governance Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-421: Guardrailed Architecture, CodeMender & Repo Rules"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise-scale agent adoption demands deterministic repository governance. AGY-421 covers organizational `AGENTS.md` architectures, Google CodeMender automated AppSec remediation, pre-execution safety hooks, and automated CI gating."
+    },
+    {
+      "type": "h2",
+      "content": "Governance Hierarchy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Organization-Level Rules**: Enterprise baseline security policies inherited across all repositories.",
+        "**Repository-Level AGENTS.md**: Project-specific architecture patterns, coding standards, and forbidden constructs.",
+        "**Local Overrides**: Monorepo package-level rules governing specific subdirectories."
+      ]
+    }
+  ]
+}

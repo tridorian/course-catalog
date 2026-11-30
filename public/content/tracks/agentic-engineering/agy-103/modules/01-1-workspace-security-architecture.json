@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. Workspace Security Architecture & Boundaries",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-103: Workspace Security, Permissions & Browser QA"
+    },
+    {
+      "type": "p",
+      "content": "Autonomous agents require rigorous guardrails. AGY-103 teaches fine-grained permission controls, browser subagent testing, background task monitoring, and generative UI."
+    },
+    {
+      "type": "h2",
+      "content": "The Defense-in-Depth Model"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Filesystem Isolation**: Restricting writes to explicit project boundaries.",
+        "**Command Gating**: Prefix-matching allow/ask/deny rules for terminal execution.",
+        "**Network & Domain Controls**: Whitelisting allowed URLs for browser and tool calls."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands covered in this course: `/permissions`, `/browser`, `/tasks`, and `/generative_ui`."
+    }
+  ]
+}

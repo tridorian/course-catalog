@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Introduction to antigravity-ide & Setup",
-      "file": "modules/01-1-introduction-to-antigravity-ide-setup.json"
+      "title": "1. Enterprise Workspace Integration Architecture",
+      "file": "modules/01-1-enterprise-workspace-integration-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Navigation & Semantic Indexing",
-      "file": "modules/02-2-workspace-markdown-navigation-semantic-indexing.json"
+      "title": "2. Configuring the 9 GA Google Workspace /mcp/v1 Endpoints",
+      "file": "modules/02-2-configuring-the-9-ga-mcp-v1-endpoints.json"
     },
     {
       "id": "3",
-      "title": "3. Synchronous Side-by-Side Co-Authoring",
-      "file": "modules/03-3-synchronous-side-by-side-co-authoring.json"
+      "title": "3. Headless Workspace Automation with gwscli",
+      "file": "modules/03-3-headless-workspace-automation-gwscli.json"
     },
     {
       "id": "4",
-      "title": "4. Rewriting, Refactoring & Co-Pilotry",
-      "file": "modules/04-4-live-text-rewriting-refactoring-code-co-pilotry.json"
+      "title": "4. Skills over MCP & google/skills Integration",
+      "file": "modules/04-4-skills-over-mcp-and-google-skills.json"
     },
     {
       "id": "5",
-      "title": "5. Advanced Editing Operations & Capstone Prep",
-      "file": "modules/05-5-advanced-editing-operations-capstone-prep.json"
+      "title": "5. Enterprise Workspace Capstone & Assessment",
+      "file": "modules/05-5-enterprise-workspace-capstone-wrap-up.json"
     }
   ]
 }

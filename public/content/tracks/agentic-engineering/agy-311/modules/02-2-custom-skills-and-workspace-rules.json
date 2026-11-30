@@ -1,0 +1,37 @@
+{
+  "id": "2",
+  "title": "2. Authoring Skills & Declarative Workspace Rules",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Custom Skills & Workspace Rules"
+    },
+    {
+      "type": "p",
+      "content": "Use `/agy-customizations` to load the customization reference directly into context when crafting skills and rules."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/agy-customizations Create a custom skill for verifying API contract backward compatibility"
+    },
+    {
+      "type": "h2",
+      "content": "Structure of an Agent Skill (SKILL.md)"
+    },
+    {
+      "type": "code",
+      "language": "markdown",
+      "content": "---\nname: api-contract-verifier\ndescription: Verifies OpenAPI schemas for breaking backward-compatibility changes before merging PRs.\n---\n\n# API Contract Verifier\n1. Compare openapi.yaml against origin/main.\n2. Detect deleted endpoints or renamed properties.\n3. Fail build if breaking changes lack deprecation notices."
+    },
+    {
+      "type": "h2",
+      "content": "Workspace Rules in AGENTS.md"
+    },
+    {
+      "type": "p",
+      "content": "Codify repository constraints into `AGENTS.md` so all agents follow organizational standards automatically."
+    }
+  ]
+}

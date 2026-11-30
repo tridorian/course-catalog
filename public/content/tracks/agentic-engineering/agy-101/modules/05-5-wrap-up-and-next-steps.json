@@ -1,0 +1,41 @@
+{
+  "id": "5",
+  "title": "5. Foundations Summary & Certification Checklist",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-101 Summary & Knowledge Verification"
+    },
+    {
+      "type": "p",
+      "content": "Congratulations on completing AGY-101. You now have a verified, ADC-authenticated Antigravity workstation configured for enterprise development."
+    },
+    {
+      "type": "h2",
+      "content": "Command Reference Cheat Sheet"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/help`: Display commands, shortcuts, and key navigation.",
+        "`/antigravity-guide`: Query official Antigravity documentation.",
+        "`/config`: Open interactive settings editor overlay.",
+        "`/model`: Switch preferred reasoning models.",
+        "`/effort`: Tune active model reasoning effort level.",
+        "`/credits`: View available AI balance and billing status.",
+        "`/usage`: Check active model token quotas and consumption.",
+        "`/changelog`: Inspect interactive release notes and new features.",
+        "`/logout`: Disconnect profile and purge credentials from keyring."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Final Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Which command allows you to view detailed token quotas and active consumption metrics?\n- A) /changelog\n- B) /usage\n- C) /model\n- D) /config\n\nFeedback: Option B is correct. `/usage` (or `/quota`) displays real-time token breakdown and quota health."
+    }
+  ]
+}

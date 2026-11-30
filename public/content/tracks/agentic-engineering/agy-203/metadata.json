@@ -1,24 +1,24 @@
 {
   "course_id": "agy-203",
-  "title": "AGY-203: Interactive Workspaces (L200)",
-  "version": "0.1.0",
+  "title": "AGY-203: Workspace MCP, 3rd-Party Marketplace & MCP Apps",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Welcome to AGY-203: Interactive Workspaces! This elective course is designed for Writers, Developers, and Editor Enthusiasts who want to master synchronous side-by-side co-authoring, workspace markdown navigation, and live text rewriting or code refactoring inside antigravity-ide. Learners will acquire hands-on experience using the agentic sidecar, managing workspace security boundaries, and collaborating with autonomous AI agents to construct high-quality technical documentation and codebases.",
+  "description": "Integrate Google Workspace (9 GA /mcp/v1 endpoints, gwscli), 3rd-party MCP servers, 109 Plugin Marketplace partners (81 3P), interactive MCP Apps (SEP-1865), and google/skills.",
   "features": [
     {
-      "icon": "🤝",
-      "title": "Side-by-Side Co-Authoring",
-      "description": "Work synchronously with AI agents in a split-editor view to draft documents, specs, and proposals in real-time."
+      "icon": "🌐",
+      "title": "9 GA Workspace MCP & gwscli",
+      "description": "Configure all 9 official Google Workspace /mcp/v1 servers alongside headless gwscli automation."
     },
     {
-      "icon": "🧭",
-      "title": "Markdown Workspace Navigation",
-      "description": "Explore and query large document directories using semantic index searches and folder boundaries."
+      "icon": "🔌",
+      "title": "3rd-Party MCP & 109 Marketplace Plugins",
+      "description": "Connect 81 third-party partner plugins (Atlassian, Datadog, Linear, Databricks, Vercel, CrowdStrike) under enterprise allow-lists."
     },
     {
-      "icon": "🔄",
-      "title": "Live Refactoring & Rewriting",
-      "description": "Execute precision edits, code refactoring, and text rewriting directly inside active files with minimum-diff logic."
+      "icon": "⚡",
+      "title": "Interactive MCP Apps & google/skills",
+      "description": "Render interactive SEP-1865 partner UIs inline and orchestrate google/skills workflows over MCP."
     }
   ]
 }

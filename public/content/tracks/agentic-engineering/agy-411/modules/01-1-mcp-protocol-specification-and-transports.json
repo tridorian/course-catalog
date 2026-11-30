@@ -1,0 +1,27 @@
+{
+  "id": "1",
+  "title": "1. MCP Protocol Specification & Transport Layers",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-411: Custom MCP Servers & ADK Backend Agents"
+    },
+    {
+      "type": "p",
+      "content": "The Model Context Protocol (MCP) standardizes how AI agents query resources, invoke tools, and consume prompt templates. AGY-411 covers custom server development, Cloud Run deployment, and Google Agent Development Kit (ADK) backend orchestration."
+    },
+    {
+      "type": "h2",
+      "content": "Transport Architectures"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**stdio Transport**: Local subprocess communication via standard input/output streams.",
+        "**SSE / Stream Transport**: HTTP Server-Sent Events for remote cloud services.",
+        "**JSON-RPC 2.0**: The underlying bidirectional messaging specification."
+      ]
+    }
+  ]
+}

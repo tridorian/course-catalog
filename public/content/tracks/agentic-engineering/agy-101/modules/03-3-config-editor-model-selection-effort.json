@@ -1,0 +1,58 @@
+{
+  "id": "3",
+  "title": "3. Lab: Mission Control Configuration & Model Tuning",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Settings Editor, Model Selection & Effort Tuning"
+    },
+    {
+      "type": "p",
+      "content": "In this hands-on lab, customize your Antigravity runtime environment using interactive configuration commands."
+    },
+    {
+      "type": "h2",
+      "content": "Opening Settings Editor with /config"
+    },
+    {
+      "type": "p",
+      "content": "Run `/config` (or alias `/settings`) to launch the interactive settings overlay. Here, adjust editor bindings, approval thresholds, and proxy settings."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/config"
+    },
+    {
+      "type": "h2",
+      "content": "Selecting Models with /model"
+    },
+    {
+      "type": "p",
+      "content": "Antigravity supports multi-model reasoning. Use `/model` to view available models and toggle between Gemini 2.5 Flash (for rapid iteration) and Gemini 2.5 Pro (for deep architectural reasoning)."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/model\n/model gemini-2.5-pro"
+    },
+    {
+      "type": "h2",
+      "content": "Calibrating Reasoning Effort with /effort"
+    },
+    {
+      "type": "p",
+      "content": "Fine-tune reasoning token expenditure using `/effort [level]`: low, medium, high, or max."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/effort high"
+    },
+    {
+      "type": "warning",
+      "content": "Setting `/effort max` increases token latency and consumption. Reserve it for complex refactoring and multi-file architecture tasks."
+    }
+  ]
+}

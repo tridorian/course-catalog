@@ -1,24 +1,24 @@
 {
   "course_id": "agy-202",
-  "title": "AGY-202: AGY CLI Operations (L200)",
-  "version": "0.1.0",
+  "title": "AGY-202: agy CLI & Agentic SDLC Acceleration",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "This course provides a comprehensive hands-on guide to mastering Google Antigravity's command line interface, agy. Built for terminal-first developers, DevOps engineers, and technical systems analysts, the course teaches you the global flag hierarchy, how to pipe local directory trees and text streams into agent contexts, the best practices for safe bulk file modifications and code refactoring using dry-run flags, and the automation of rapid batch query jobs. You will learn to integrate the agent directly into standard UNIX shell pipelines, culminating in a hands-on Specialist Capstone Challenge to earn your AGY Certified Terminal Specialist credential.",
+  "description": "Accelerate software delivery loops with autonomous /goal execution, deep multi-agent reasoning with /boost, visual diff verification, atomic rewinds, and persistent rule/skill learning.",
   "features": [
     {
-      "icon": "⚙️",
-      "title": "Terminal-First Automation",
-      "description": "Execute complex agent operations entirely from the command line interface without opening a browser."
+      "icon": "🎯",
+      "title": "Autonomous Goal Loops",
+      "description": "Execute long-horizon objectives without human blocking via /goal."
     },
     {
-      "icon": "🔀",
-      "title": "Input Piping & Context Injection",
-      "description": "Harness UNIX pipe streams to pass file lists, standard output, and workspace structures to the agent."
+      "icon": "⚡",
+      "title": "Deep Reasoning Boost",
+      "description": "Deploy multi-agent reasoning loops with /boost for complex bugs and algorithms."
     },
     {
-      "icon": "🛡️",
-      "title": "Safe Bulk Refactoring",
-      "description": "Perform multi-file modifications using dry-run verification flags and strict boundary permissions."
+      "icon": "📚",
+      "title": "Verify, Rewind & Learn",
+      "description": "Audit with /diff, roll back with /rewind, and persist rules via /learn."
     }
   ]
 }

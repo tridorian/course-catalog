@@ -1,0 +1,54 @@
+{
+  "id": "3",
+  "title": "3. Reviewable Artifacts, Diffs & Side Queries",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Artifacts, Visual Diffs & Background Queries"
+    },
+    {
+      "type": "p",
+      "content": "Verify agent proposals and code changes with precision tools."
+    },
+    {
+      "type": "h2",
+      "content": "Reviewing Plans with /artifact"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/artifact"
+    },
+    {
+      "type": "p",
+      "content": "Opens the Artifact Review panel to inspect the implementation plan, approve steps, or request adjustments."
+    },
+    {
+      "type": "h2",
+      "content": "Inspecting Code Changes with /diff"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/diff"
+    },
+    {
+      "type": "p",
+      "content": "Opens the interactive diff viewer to review file changes side-by-side before committing."
+    },
+    {
+      "type": "h2",
+      "content": "Non-Blocking Side Questions with /btw"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/btw What version of PostgreSQL are we using in docker-compose?"
+    },
+    {
+      "type": "p",
+      "content": "The `/btw <query>` command runs in a background thread without polluting the main conversation history or wasting context tokens."
+    }
+  ]
+}

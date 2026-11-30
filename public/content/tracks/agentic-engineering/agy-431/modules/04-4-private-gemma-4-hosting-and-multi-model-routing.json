@@ -1,0 +1,27 @@
+{
+  "id": "4",
+  "title": "4. Private Gemma 4 Hosting & Multi-Model Routing",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Hosting Gemma 4 & Multi-Model Routing"
+    },
+    {
+      "type": "p",
+      "content": "For privacy-sensitive source code and air-gapped repositories, host Google's open-weight Gemma 4 models on GKE GPU nodes using vLLM."
+    },
+    {
+      "type": "h2",
+      "content": "Multi-Model Cost/Latency Routing Strategy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Gemini 2.5 Flash**: Fast issue triage, syntax formatting, and documentation indexing.",
+        "**Private Gemma 4 (26B)**: On-premise internal code edits, unit test generation, and compliance checks.",
+        "**Gemini 2.5 Pro**: Complex architectural refactoring and multi-repo planning."
+      ]
+    }
+  ]
+}

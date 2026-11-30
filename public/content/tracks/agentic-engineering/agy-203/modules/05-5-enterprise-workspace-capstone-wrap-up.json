@@ -1,0 +1,35 @@
+{
+  "id": "5",
+  "title": "5. Enterprise Workspace Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-203 Review & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered the 9 GA Google Workspace MCP endpoints, official `gwscli` command line automation, and Skills over MCP architecture."
+    },
+    {
+      "type": "h2",
+      "content": "Summary Checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Connected all 9 GA Workspace MCP servers via `/mcp`.",
+        "Automated Drive, Chat, and Docs with official `gwscli`.",
+        "Orchestrated high-level `google/skills` on top of low-level MCP primitives."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the official URL pattern for GA Google Workspace MCP endpoints?\n- A) http://localhost:8080/mcp\n- B) https://<service>mcp.googleapis.com/mcp/v1\n- C) https://unverified-workspace.org/api\n- D) ftp://workspace.google.com\n\nFeedback: Option B is correct. Google Cloud hosts official GA MCP endpoints under `https://*mcp.googleapis.com/mcp/v1`."
+    }
+  ]
+}

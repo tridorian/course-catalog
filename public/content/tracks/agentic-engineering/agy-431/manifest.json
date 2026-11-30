@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Enterprise Sandbox & Host Isolation",
-      "file": "modules/01-1-enterprise-sandbox-architecture-host-isolation.json"
+      "title": "1. Cloud-Native Agent Scaling Architecture",
+      "file": "modules/01-1-cloud-native-agent-scaling-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Private Registry & Proxy Integration",
-      "file": "modules/02-2-private-container-registries-corporate-proxy-integration.json"
+      "title": "2. GKE Agent Sandbox Pods & Workload Identity",
+      "file": "modules/02-2-gke-agent-sandbox-pods-and-workload-identity.json"
     },
     {
       "id": "3",
-      "title": "3. Remote Cloud VM Setup & Deployment",
-      "file": "modules/03-3-remote-cloud-vm-provisioning-deployment.json"
+      "title": "3. Headless CI/CD Runners: GitHub Actions & Cloud Build",
+      "file": "modules/03-3-headless-ci-cd-runners-github-actions-cloud-build.json"
     },
     {
       "id": "4",
-      "title": "4. Headless Pipeline Runs & CI/CD",
-      "file": "modules/04-4-headless-pipeline-runs-ci-cd-orchestration.json"
+      "title": "4. Private Gemma 4 Hosting & Multi-Model Routing",
+      "file": "modules/04-4-private-gemma-4-hosting-and-multi-model-routing.json"
     },
     {
       "id": "5",
-      "title": "5. Capstone Challenge & Review",
-      "file": "modules/05-5-capstone-challenge-enterprise-review.json"
+      "title": "5. OpenTelemetry Observability & Platform Capstone",
+      "file": "modules/05-5-enterprise-observability-and-capstone.json"
     }
   ]
 }

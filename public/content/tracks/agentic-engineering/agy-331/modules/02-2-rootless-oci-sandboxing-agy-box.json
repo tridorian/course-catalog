@@ -1,0 +1,24 @@
+{
+  "id": "2",
+  "title": "2. Rootless OCI Sandboxing with agy-box",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Hardening Containers with Rootless Podman & agy-box"
+    },
+    {
+      "type": "p",
+      "content": "Deploy the `agy-box` OCI container image using rootless Podman to enforce kernel namespace isolation and drop all host root capabilities."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Run rootless agy-box with read-only rootfs and isolated tmpfs\npodman run -it --rm \\\n  --userns=keep-id \\\n  --cap-drop=ALL \\\n  --read-only \\\n  --tmpfs /tmp \\\n  --volume $(pwd):/workspace:rw,Z \\\n  ghcr.io/wtg-codes/agy-box:latest"
+    },
+    {
+      "type": "info",
+      "content": "Rootless containers ensure that even if an agent escapes a sandbox, it has zero privileges on the underlying host operating system."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2",
+  "title": "2. Autonomous Goal Execution with /goal",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Driving Long-Horizon Tasks with /goal"
+    },
+    {
+      "type": "p",
+      "content": "When executing a complex, well-defined engineering task, use `/goal <objective>` to instruct the agent to run autonomously until the objective is completely verified."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/goal Implement OAuth2 refresh token rotation in src/auth, add comprehensive unit tests, and verify 100% test pass rate"
+    },
+    {
+      "type": "h2",
+      "content": "How /goal Operates"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Autonomous Recovery**: When a test fails or build breaks, the agent automatically inspects the stack trace, modifies the code, and re-runs tests.",
+        "**Self-Termination**: The agent only yields back to the developer once all verification criteria are met or an unrecoverable boundary is encountered."
+      ]
+    }
+  ]
+}

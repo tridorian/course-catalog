@@ -1,29 +1,24 @@
 {
   "course_id": "agy-103",
-  "title": "AGY-103: Workspace Design & File Security (L100)",
-  "version": "0.1.0",
+  "title": "AGY-103: Workspace Security, Permissions & Browser QA",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Learn to design secure workspace boundaries and configure file-system level access controls for autonomous AI agents. This course provides comprehensive training on directory locking, POSIX folder permissions, and designing custom SDK policies to shield sensitive user folders (such as SSH keys, desktop, documents) from agent interactions.",
+  "description": "Configure granular tool security boundaries, fine-grained command permissions, headless and headed browser subagents for UI testing, background task monitoring, and generative UI.",
   "features": [
     {
       "icon": "🔒",
-      "title": "Boundary Containment",
-      "description": "Lock agent execution strictly to designated workspace paths using canonical paths validation."
+      "title": "Fine-Grained Permissions",
+      "description": "Configure least-privilege command, path, and domain rules via /permissions."
     },
     {
-      "icon": "📂",
-      "title": "POSIX Directory Security",
-      "description": "Enforce standard permissions (chmod/chown) and create low-privilege runtime configurations to block shell escapes."
+      "icon": "🌐",
+      "title": "Browser Subagent QA",
+      "description": "Automate end-to-end UI verification, console monitoring, and screenshots with /browser."
     },
     {
-      "icon": "🛡️",
-      "title": "Custom Firewalls",
-      "description": "Implement SDK argument predicates to intercept and deny tool requests that target sensitive files."
-    },
-    {
-      "icon": "🧪",
-      "title": "Verification Audits",
-      "description": "Use the agy CLI verification tool and mock simulations to audit configuration security before execution."
+      "icon": "📊",
+      "title": "Tasks & Generative UI",
+      "description": "Track background shell tasks with /tasks and render rich widgets with /generative_ui."
     }
   ]
 }

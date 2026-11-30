@@ -1,0 +1,32 @@
+{
+  "id": "1",
+  "title": "1. High-Velocity Agentic SDLC Principles",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-202: agy CLI & Agentic SDLC Acceleration"
+    },
+    {
+      "type": "p",
+      "content": "Modern software delivery with Antigravity shifts from conversational back-and-forth to autonomous goal-driven engineering loops."
+    },
+    {
+      "type": "h2",
+      "content": "Accelerating Delivery Cycles"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Autonomous Goal Loops**: Run multi-hour development tasks without pausing for intermediate confirmation until verifiable tests pass.",
+        "**Multi-Agent Reasoning**: Solve complex algorithms and edge-case race conditions with on-demand agent swarms.",
+        "**Atomic Rollbacks**: Inspect diffs before committing and roll back flawed attempts cleanly.",
+        "**Institutional Learning**: Capture hard-won solutions and corrections into persistent team rules."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands mastered in AGY-202: `/goal`, `/boost`, `/diff`, `/rewind`, and `/learn`."
+    }
+  ]
+}

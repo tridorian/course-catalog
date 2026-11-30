@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Multi-Interface Selection Philosophy",
-      "file": "modules/01-1-multi-interface-architecture-selection-philosophy.json"
+      "title": "1. Antigravity 2.0 Interface Surfaces",
+      "file": "modules/01-1-antigravity-2-interface-landscape.json"
     },
     {
       "id": "2",
-      "title": "2. CLI Client (agy) — High-Velocity",
-      "file": "modules/02-2-the-cli-client-agy-high-velocity-tasks.json"
+      "title": "2. Multi-Directory Workspaces & Code Search",
+      "file": "modules/02-2-multi-directory-workspaces-and-codesearch.json"
     },
     {
       "id": "3",
-      "title": "3. Standalone Visual Board (antigravity)",
-      "file": "modules/03-3-the-standalone-visual-board-antigravity-asynchronous-missions.json"
+      "title": "3. Terminal Customization: Statusline & Keybindings",
+      "file": "modules/03-3-terminal-customization-statusline-keybindings.json"
     },
     {
       "id": "4",
-      "title": "4. Workspace Editor (antigravity-ide)",
-      "file": "modules/04-4-the-workspace-editor-antigravity-ide-synchronous-editing.json"
+      "title": "4. Response Capture & Voice Interaction",
+      "file": "modules/04-4-response-capture-and-voice-interaction.json"
     },
     {
       "id": "5",
-      "title": "5. Cross-Interface Interoperability",
-      "file": "modules/05-5-cross-interface-interoperability-selection-workflows.json"
+      "title": "5. UI & CLI Basics Review & Assessment",
+      "file": "modules/05-5-interface-basics-wrap-up.json"
     }
   ]
 }

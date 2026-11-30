@@ -1,0 +1,29 @@
+{
+  "id": "4",
+  "title": "4. Dynamic Python Workflows & Teamwork",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Programmatic Workflows with /run-workflow & /teamwork"
+    },
+    {
+      "type": "p",
+      "content": "When agent orchestration requires strict logic, branching, or loops over hundreds of files, use `/run-workflow` to execute Python orchestration scripts."
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "content": "# workflow.py - Orchestrating parallel security reviewers\nfrom antigravity import agents\n\nfiles = [\"src/auth.ts\", \"src/payment.ts\", \"src/db.ts\"]\nresults = []\n\nfor file in files:\n    reviewer = agents.invoke(\"security-reviewer\", prompt=f\"Audit {file}\")\n    results.append(reviewer.wait())\n\nprint(f\"All {len(files)} files audited successfully.\")"
+    },
+    {
+      "type": "h2",
+      "content": "Collaborative Multi-Day Projects with /teamwork"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/teamwork Migrate entire monolithic Express codebase to NestJS microservices\n/agents"
+    }
+  ]
+}

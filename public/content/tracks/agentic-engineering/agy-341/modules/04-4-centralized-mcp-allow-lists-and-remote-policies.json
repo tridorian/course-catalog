@@ -1,0 +1,27 @@
+{
+  "id": "4",
+  "title": "4. Centralized MCP Allow-Lists & Remote Agent Policies",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Centralized MCP Server Governance & Remote Policies"
+    },
+    {
+      "type": "p",
+      "content": "Administrators define enterprise-wide allow-lists for Model Context Protocol servers to prevent unauthorized data exfiltration."
+    },
+    {
+      "type": "h2",
+      "content": "Organizational MCP Policy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Approved Endpoints**: Explicitly allow GA Workspace endpoints (`drivemcp`, `gmailmcp`, etc.) and approved internal Cloud Run endpoints.",
+        "**Remote Control Governance**: Restrict `/remote-control` pairing to corporate VPN/Tailscale IP ranges.",
+        "**Hosted Agent Boundaries**: Mandate that hosted automations execute strictly within approved Google Cloud regions."
+      ]
+    }
+  ]
+}

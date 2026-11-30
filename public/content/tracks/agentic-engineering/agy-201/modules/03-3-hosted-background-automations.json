@@ -1,0 +1,32 @@
+{
+  "id": "3",
+  "title": "3. Hosted Autonomous Automations with /automation",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Setting Up Cloud Automations with /automation"
+    },
+    {
+      "type": "p",
+      "content": "Rather than writing automation configuration files by hand, invoke `/automation` in the Antigravity App to author, test, and register recurring background automations interactively."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/automation"
+    },
+    {
+      "type": "h2",
+      "content": "Automation Capabilities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Scheduled Code Audits**: Scan repositories daily at 02:00 UTC for outdated dependencies and security alerts.",
+        "**Issue Triage Agents**: Ingest new GitHub issues, reproduce bug reports, and prepare draft PRs.",
+        "**Flaky Test Monitors**: Re-run flaky test suites across multiple commits and generate statistical reports."
+      ]
+    }
+  ]
+}

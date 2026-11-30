@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Architecture & Core Concepts",
-      "file": "modules/01-1-architecture-core-concepts.json"
+      "title": "1. Multi-Agent Architectural Patterns",
+      "file": "modules/01-1-multi-agent-architectural-patterns.json"
     },
     {
       "id": "2",
-      "title": "2. Provisioning & VM Lifecycle",
-      "file": "modules/02-2-provisioning-vm-lifecycle.json"
+      "title": "2. Parallel Git Worktree Workspace Isolation",
+      "file": "modules/02-2-parallel-git-worktree-workspace-isolation.json"
     },
     {
       "id": "3",
-      "title": "3. VM Pooling & Resource Allocation",
-      "file": "modules/03-3-vm-pooling-resource-allocation.json"
+      "title": "3. Swarms, Message Boards & Verifiers with /swarm",
+      "file": "modules/03-3-swarms-message-boards-and-verifiers.json"
     },
     {
       "id": "4",
-      "title": "4. Orchestrating Isolated Build Pipelines",
-      "file": "modules/04-4-orchestrating-isolated-build-pipelines.json"
+      "title": "4. Dynamic Python Workflows & Teamwork",
+      "file": "modules/04-4-dynamic-python-workflows-and-teamwork.json"
     },
     {
       "id": "5",
-      "title": "5. Troubleshooting & Governance Audits",
-      "file": "modules/05-5-troubleshooting-governance-audits.json"
+      "title": "5. Multi-Agent Orchestration Capstone & Assessment",
+      "file": "modules/05-5-multi-agent-orchestration-capstone.json"
     }
   ]
 }

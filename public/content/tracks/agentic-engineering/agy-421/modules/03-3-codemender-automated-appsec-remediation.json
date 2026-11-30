@@ -1,0 +1,27 @@
+{
+  "id": "3",
+  "title": "3. Google CodeMender Automated AppSec Remediation",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Automating Security Remediation with CodeMender"
+    },
+    {
+      "type": "p",
+      "content": "Google CodeMender acts as an autonomous AppSec engineer that scans repositories, identifies CWE vulnerabilities, secret leaks, and insecure dependencies, and generates verified fixes."
+    },
+    {
+      "type": "h2",
+      "content": "CodeMender Capabilities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Semantic SAST Analysis**: Detects SQL injection, SSRF, XSS, and insecure deserialization.",
+        "**AST-Based Patching**: Refactors vulnerable syntax while preserving exact business logic.",
+        "**Automated Verification**: Runs existing test suites against patches to guarantee zero regressions."
+      ]
+    }
+  ]
+}

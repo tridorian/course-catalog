@@ -1,0 +1,45 @@
+{
+  "id": "2",
+  "title": "2. Google Cloud ADC Authentication & Grounded Guidance",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Workstation Provisioning & ADC Authentication"
+    },
+    {
+      "type": "p",
+      "content": "Before launching Antigravity, authenticate your local environment with Google Cloud ADC to enable direct access to Gemini Foundation Models."
+    },
+    {
+      "type": "h2",
+      "content": "Authenticating with ADC"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "gcloud auth application-default login\ngcloud config set project YOUR_ENTERPRISE_PROJECT_ID"
+    },
+    {
+      "type": "p",
+      "content": "Once authenticated, launch Antigravity in your terminal and invoke `/help` to view all available commands and keyboard shortcuts."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/help\n/antigravity-guide How do I configure ADC authentication in corporate environments?"
+    },
+    {
+      "type": "info",
+      "content": "The `/antigravity-guide` command queries official Antigravity documentation to provide grounded, authoritative answers directly inside your session."
+    },
+    {
+      "type": "h3",
+      "content": "Check Your Understanding"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: How does `/antigravity-guide` assist developers during setup?\n- A) It runs unverified web scraping queries.\n- B) It provides answers strictly grounded in official Google Antigravity technical documentation.\n- C) It resets the developer workstation.\n- D) It purchases cloud credits automatically.\n\nFeedback: Option B is correct. `/antigravity-guide` ensures answers are accurate and grounded in current docs."
+    }
+  ]
+}

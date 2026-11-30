@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. The Plan-Act-Verify Engineering Lifecycle",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-104: Plan, Act, Verify & Context Mastery"
+    },
+    {
+      "type": "p",
+      "content": "High-autonomy software engineering requires a structured execution model: Plan, Act, Verify. AGY-104 teaches end-to-end collaboration, diff inspection, and context window mastery."
+    },
+    {
+      "type": "h2",
+      "content": "The Three Phases"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Plan**: Explore codebase, interview stakeholders, and produce reviewable specs.",
+        "**Act**: Execute atomic code edits, compile builds, and implement features.",
+        "**Verify**: Run unit tests, check browser behavior, and audit diffs before sign-off."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands mastered in AGY-104: `/plan`, `/grill-me`, `/artifact`, `/diff`, `/btw`, `/compact`, `/context`, `/resume`, `/rename`, `/rewind`, and `/clear`."
+    }
+  ]
+}

@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Intro & The antigravity Board",
-      "file": "modules/01-1-intro-the-antigravity-board.json"
+      "title": "1. Remote Execution & Hosted Agent Architecture",
+      "file": "modules/01-1-remote-and-hosted-agent-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Asynchronous Agent Boards",
-      "file": "modules/02-2-asynchronous-agent-boards.json"
+      "title": "2. Terminal Remote Control with /remote-control",
+      "file": "modules/02-2-terminal-remote-control.json"
     },
     {
       "id": "3",
-      "title": "3. Prompting for Doc Generation",
-      "file": "modules/03-3-prompting-for-doc-generation.json"
+      "title": "3. Hosted Autonomous Automations with /automation",
+      "file": "modules/03-3-hosted-background-automations.json"
     },
     {
       "id": "4",
-      "title": "4. Scraper Visual Playback Tapes",
-      "file": "modules/04-4-scraper-visual-playback-tapes.json"
+      "title": "4. Scheduling & Conversation Branching with /schedule & /fork",
+      "file": "modules/04-4-scheduling-and-branching-threads.json"
     },
     {
       "id": "5",
-      "title": "5. Capstone Project & Assessment",
-      "file": "modules/05-5-capstone-project-assessment.json"
+      "title": "5. Remote Operations Capstone & Assessment",
+      "file": "modules/05-5-remote-automations-wrap-up.json"
     }
   ]
 }

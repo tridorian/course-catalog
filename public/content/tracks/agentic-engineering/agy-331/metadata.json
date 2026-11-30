@@ -1,24 +1,24 @@
 {
   "course_id": "agy-331",
-  "title": "AGY-331: Advanced Container Sandboxing (L300)",
-  "version": "0.1.0",
+  "title": "AGY-331: Hardened Dev Sandboxes & Agent Containers",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Configuring local distrobox or devcontainers environments using the portable agy-box OCI image to run high-autonomy agent loops safely.",
+  "description": "Engineer hardened rootless container sandboxes using agy-box and devcontainers. Enforce zero-trust workstation boundaries, corporate proxy routing, and custom CA certs.",
   "features": [
     {
-      "icon": "ShieldAlert",
-      "title": "Host Isolation",
-      "description": "Lock down agent execution environments using rootless Podman and user namespaces to prevent host compromise."
+      "icon": "🛡️",
+      "title": "Zero-Trust Threat Modeling",
+      "description": "Mitigate host escape and credential harvesting risks."
     },
     {
-      "icon": "Terminal",
-      "title": "Distrobox Integration",
-      "description": "Configure distrobox for seamless terminal development while enforcing strict home directory isolation."
+      "icon": "📦",
+      "title": "Rootless OCI Sandboxes",
+      "description": "Run agy-box with rootless Podman, read-only rootfs, and tmpfs mounts."
     },
     {
-      "icon": "Settings",
-      "title": "Devcontainers Spec",
-      "description": "Implement enterprise-grade .devcontainer.json configs to run agents safely in VS Code with limited permissions."
+      "icon": "🌐",
+      "title": "Enterprise Proxy Integration",
+      "description": "Configure HTTP_PROXY, custom enterprise CAs, and NO_PROXY bypass rules."
     }
   ]
 }

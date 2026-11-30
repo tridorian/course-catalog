@@ -1,0 +1,39 @@
+{
+  "id": "1",
+  "title": "1. Course Introduction & Antigravity Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-101: Setup, ADC Auth & First Activation"
+    },
+    {
+      "type": "p",
+      "content": "Welcome to the foundational session of Google Antigravity. In this course, you establish a hardened developer workstation, configure Google Cloud Application Default Credentials (ADC), and master core slash commands."
+    },
+    {
+      "type": "h2",
+      "content": "Antigravity 2.0 Architectural Foundations"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Autonomous Execution Loop**: Antigravity agents operate as full-fledged software engineers that explore, plan, edit, test, and verify.",
+        "**Version Parity**: Requires Antigravity v1.23.2 or higher (v2.0.0+ supported), ensuring modern workspace policy enforcement.",
+        "**Identity-First Authentication**: Employs Google Cloud ADC and Workload Identity Federation rather than fragile, long-lived API keys."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Slash commands form the foundational command-and-control surface for Antigravity. In this course, you will master: `/help`, `/antigravity-guide`, `/config`, `/model`, `/effort`, `/credits`, `/usage`, `/changelog`, and `/logout`."
+    },
+    {
+      "type": "h3",
+      "content": "Check Your Understanding"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the primary authentication mechanism for Google Antigravity in enterprise environments?\n- A) Hardcoded API keys in environment variables\n- B) Google Cloud Application Default Credentials (ADC) with IAM role mapping\n- C) Username and password in plain text\n- D) Anonymous public tokens\n\nFeedback: Option B is correct. Google Cloud ADC provides enterprise-grade IAM identity and token rotation without exposing long-lived secrets."
+    }
+  ]
+}

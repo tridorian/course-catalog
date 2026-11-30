@@ -1,0 +1,35 @@
+{
+  "id": "5",
+  "title": "5. Plan, Act, Verify Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-104 Review & L100 Milestone Completion"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered the Plan-Act-Verify cycle, discovery interviews, artifact reviews, diff audits, context budgeting, and thread management."
+    },
+    {
+      "type": "h2",
+      "content": "Comprehensive L100 Command Suite"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Planning: `/plan`, `/grill-me`, `/artifact`",
+        "Verification: `/diff`, `/btw`",
+        "Context & Threads: `/compact`, `/context`, `/resume`, `/rename`, `/rewind`, `/clear`"
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the primary benefit of using `/btw` instead of asking questions in the main chat?\n- A) It runs faster.\n- B) It answers in a background fork without adding tokens or noise to the primary conversation context.\n- C) It bypasses permissions.\n- D) It compiles your code.\n\nFeedback: Option B is correct. `/btw` keeps your main context window clean and focused on the core task."
+    }
+  ]
+}

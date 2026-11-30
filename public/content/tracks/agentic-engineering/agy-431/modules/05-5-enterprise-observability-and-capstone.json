@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. OpenTelemetry Observability & Platform Capstone",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-431 Capstone & Platform Certification"
+    },
+    {
+      "type": "p",
+      "content": "In this capstone, you deploy an enterprise GKE agent cluster with OpenTelemetry distributed tracing and multi-model routing."
+    },
+    {
+      "type": "h2",
+      "content": "Architectural Summary"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Scaled agent pods with GKE gVisor sandbox runtime.",
+        "Configured headless CI runners using Google Cloud Workload Identity Federation.",
+        "Deployed on-premise Gemma 4 inference with multi-model routing.",
+        "Exported agent traces and token metrics to Cloud Monitoring."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What GKE runtime provides kernel-level sandbox isolation for multi-tenant agent execution?\n- A) runc default\n- B) gVisor (`sandbox.gke.io/runtime: gvisor`)\n- C) VirtualBox\n- D) QEMU KVM\n\nFeedback: Option B is correct. gVisor intercepts syscalls in userspace, providing strong isolation for untrusted workloads."
+    }
+  ]
+}

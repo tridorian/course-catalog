@@ -1,0 +1,37 @@
+{
+  "id": "5",
+  "title": "5. SDLC Acceleration Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-202 Review & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered high-velocity autonomous execution loops, multi-agent reasoning, diff audits, rollbacks, and persistent rule learning."
+    },
+    {
+      "type": "h2",
+      "content": "Command Summary"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/goal <objective>`: Autonomous goal execution until verified complete.",
+        "`/boost <task>`: Deep multi-agent reasoning for complex bugs.",
+        "`/diff`: Interactive workspace change viewer.",
+        "`/rewind`: Conversation and code rollback.",
+        "`/learn [instruction]`: Persist corrections into workspace rules and skills."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What happens when you invoke `/learn` after correcting an agent's architectural choice?\n- A) It forgets the conversation.\n- B) It proposes a persistent rule in `AGENTS.md` or a new Agent Skill so all future sessions follow the corrected behavior.\n- C) It opens a support ticket.\n- D) It terminates the session.\n\nFeedback: Option B is correct. `/learn` captures hard-won learnings permanently into repository rules."
+    }
+  ]
+}

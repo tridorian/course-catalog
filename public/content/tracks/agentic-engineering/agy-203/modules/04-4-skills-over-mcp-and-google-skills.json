@@ -1,0 +1,32 @@
+{
+  "id": "4",
+  "title": "4. Skills over MCP & google/skills Integration",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Skills over MCP Architecture"
+    },
+    {
+      "type": "p",
+      "content": "Agent Skills provide high-level workflows (instructions, validation steps, error handling) while MCP provides low-level primitive tools."
+    },
+    {
+      "type": "h2",
+      "content": "Managing Skills with /skills"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/skills\n/skills reload"
+    },
+    {
+      "type": "h2",
+      "content": "The google/skills Ecosystem"
+    },
+    {
+      "type": "p",
+      "content": "Google maintains an open-source catalog of production skills at `github.com/google/skills`. When integrated with Google Workspace MCP, agents execute complex business processes like generating executive summaries in Google Docs or building financial models in Google Sheets automatically."
+    }
+  ]
+}

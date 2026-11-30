@@ -1,0 +1,32 @@
+{
+  "id": "3",
+  "title": "3. Browser Subagent & Automated Web QA with /browser",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Automating Web QA with /browser"
+    },
+    {
+      "type": "p",
+      "content": "Delegate browser automation, UI testing, and visual QA to the dedicated browser subagent using `/browser <task>`."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/browser Navigate to http://localhost:5173, verify that the Login modal opens when clicking Sign In, and take a screenshot"
+    },
+    {
+      "type": "h2",
+      "content": "Subagent Inspection Capabilities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**DOM & CSS Verification**: Queries elements, checks computed styles, tests accessibility labels.",
+        "**Console & Network Telemetry**: Intercepts JavaScript exceptions, 4xx/5xx HTTP errors, and slow API calls.",
+        "**Visual Screenshots**: Saves screenshots directly to your artifacts directory for human review."
+      ]
+    }
+  ]
+}

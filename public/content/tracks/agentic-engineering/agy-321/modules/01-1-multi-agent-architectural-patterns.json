@@ -1,0 +1,33 @@
+{
+  "id": "1",
+  "title": "1. Multi-Agent Architectural Patterns",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-321: Multi-Agent Orchestration: Swarms & Workflows"
+    },
+    {
+      "type": "p",
+      "content": "Complex software engineering problems cannot be solved by a single monolithic agent turn. AGY-321 teaches the 5 foundational multi-agent patterns, parallel git worktree isolation, swarm coordination boards, and Python-driven dynamic workflows."
+    },
+    {
+      "type": "h2",
+      "content": "The 5 Core Multi-Agent Patterns"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**1. Parallel Workers**: Multiple worker agents divide independent tasks (files, modules, tests) and execute simultaneously.",
+        "**2. Hierarchical Delegation**: A parent orchestrator agent plans, breaks down objectives, delegates to specialized subagents, and synthesizes results.",
+        "**3. Dynamic Workflows**: Programmatic Python scripts coordinating agents across staged, dependency-gated phases.",
+        "**4. Swarm Consensus**: Named agents collaborating on a shared message board with independent verifiers auditing outputs.",
+        "**5. Pipeline Hand-off**: Sequential agent staging where the output artifact of one agent serves as the verified input for the next."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands mastered: `/agents`, `/swarm`, `/swarm board`, `/teamwork`, and `/run-workflow`."
+    }
+  ]
+}

@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. agy CLI Binary & Syntax Foundations",
-      "file": "modules/01-1-agy-cli-binary-syntax-foundations.json"
+      "title": "1. High-Velocity Agentic SDLC Principles",
+      "file": "modules/01-1-autonomous-sdlc-principles.json"
     },
     {
       "id": "2",
-      "title": "2. Boundary Enforcement & Input Piping",
-      "file": "modules/02-2-boundary-enforcement-input-piping.json"
+      "title": "2. Autonomous Goal Execution with /goal",
+      "file": "modules/02-2-autonomous-goal-execution.json"
     },
     {
       "id": "3",
-      "title": "3. Bulk Modifications & Refactoring",
-      "file": "modules/03-3-bulk-modifications-refactoring.json"
+      "title": "3. Deep Multi-Agent Reasoning with /boost",
+      "file": "modules/03-3-deep-multi-agent-reasoning-boost.json"
     },
     {
       "id": "4",
-      "title": "4. Running Rapid Query Batch Jobs",
-      "file": "modules/04-4-running-rapid-query-batch-jobs.json"
+      "title": "4. Verifying Changes, Atomic Rewinds & Rule Learning",
+      "file": "modules/04-4-verifying-diffs-rewinds-and-learning.json"
     },
     {
       "id": "5",
-      "title": "5. CLI Pipelines & Capstone Challenge",
-      "file": "modules/05-5-cli-pipelines-capstone-challenge.json"
+      "title": "5. SDLC Acceleration Capstone & Assessment",
+      "file": "modules/05-5-sdlc-acceleration-wrap-up.json"
     }
   ]
 }

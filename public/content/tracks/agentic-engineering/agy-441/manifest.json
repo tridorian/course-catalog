@@ -1,0 +1,30 @@
+{
+  "metadata": "metadata.json",
+  "modules": [
+    {
+      "id": "1",
+      "title": "1. Enterprise Financial Governance & Quota Management",
+      "file": "modules/01-1-enterprise-financial-governance-and-quotas.json"
+    },
+    {
+      "id": "2",
+      "title": "2. Cloud Audit Logs & BigQuery Adoption Telemetry",
+      "file": "modules/02-2-cloud-audit-logs-and-bigquery-adoption-telemetry.json"
+    },
+    {
+      "id": "3",
+      "title": "3. Google Cloud Model Armor Guardrails & DLP",
+      "file": "modules/03-3-google-cloud-model-armor-guardrails.json"
+    },
+    {
+      "id": "4",
+      "title": "4. SOC 2, ISO 27001 & Regulatory Compliance Readiness",
+      "file": "modules/04-4-soc2-iso27001-and-regulatory-compliance.json"
+    },
+    {
+      "id": "5",
+      "title": "5. Multi-BU Change Management & Champion Network Rollout",
+      "file": "modules/05-5-multi-bu-change-management-and-champion-rollout.json"
+    }
+  ]
+}

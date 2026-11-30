@@ -1,29 +1,24 @@
 {
   "course_id": "agy-411",
-  "title": "AGY-411: Custom MCP Servers (L400)",
-  "version": "0.1.0",
+  "title": "AGY-411: Custom MCP Servers & ADK Backend Agents",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "A high-level systems integration and architecture course covering the design, hosting, implementation, and deployment of custom Model Context Protocol (MCP) servers. Students will master how to securely build and maintain MCP interfaces that allow autonomous AI agents to query database layers, REST microservices, and ticketing platforms under strict enterprise network boundaries, access constraints, and credential management standards.",
+  "description": "Build production Model Context Protocol servers in Python and TypeScript, deploy to Cloud Run, connect enterprise databases, and orchestrate with Google Agent Development Kit (ADK).",
   "features": [
     {
-      "icon": "🔌",
-      "title": "**Protocol Specifications**",
-      "description": "Deep dive into JSON-RPC 2.0 message schemas, lifecycle dynamics, and stdio vs. SSE (Server-Sent Events) transports."
+      "icon": "⚙️",
+      "title": "Protocol & Transports",
+      "description": "Master JSON-RPC 2.0, stdio, and SSE/HTTP remote transports."
     },
     {
-      "icon": "🗄️",
-      "title": "**Secure DB Connectors**",
-      "description": "Design pattern implementation for relational databases (PostgreSQL/SQLite) using read-only roles, parameterized queries, and query count boundaries."
+      "icon": "☁️",
+      "title": "Cloud Run Deployment",
+      "description": "Containerize and deploy secure, IAM-authenticated MCP services on Cloud Run."
     },
     {
-      "icon": "🛡️",
-      "title": "**Enterprise API Gateways**",
-      "description": "Secure API credential management, token propagation, payload size throttling, and mapping REST endpoints to safe agent tools."
-    },
-    {
-      "icon": "🚀",
-      "title": "**Hardened Container Sandbox**",
-      "description": "Compile and bundle MCP servers in OCI-compliant containers, deploy behind SSE reverse proxies, and execute automated diagnostic scripts."
+      "icon": "🤖",
+      "title": "ADK & BigQuery Agents",
+      "description": "Connect enterprise BigQuery data to Google Agent Development Kit backend agents."
     }
   ]
 }

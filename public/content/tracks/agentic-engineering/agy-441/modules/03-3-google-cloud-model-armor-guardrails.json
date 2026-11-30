@@ -1,0 +1,32 @@
+{
+  "id": "3",
+  "title": "3. Google Cloud Model Armor Guardrails & DLP",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Deploying Google Cloud Model Armor Guardrails"
+    },
+    {
+      "type": "p",
+      "content": "Protect enterprise agents from adversarial prompt injection, jailbreaks, and accidental secret disclosure using Google Cloud Model Armor."
+    },
+    {
+      "type": "h2",
+      "content": "Model Armor Capabilities"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Prompt Injection Interception**: Detects and neutralizes attempts to subvert system instructions or hijack agent tools.",
+        "**Sensitive Data Redaction (DLP)**: Automatically masks PII, credit card numbers, and SSNs in agent prompts.",
+        "**Secret Scrubbing**: Intercepts private API keys, JWTs, and database passwords before they reach foundation models."
+      ]
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "content": "{\n  \"modelArmorPolicy\": {\n    \"filters\": [\n      {\"type\": \"PROMPT_INJECTION_SHIELD\", \"enforcement\": \"BLOCK\"},\n      {\"type\": \"SENSITIVE_DATA_PROTECTION\", \"inspectTemplate\": \"projects/MY_PROJECT/inspectTemplates/corp-dlp\"},\n      {\"type\": \"SECRET_SCANNER\", \"enforcement\": \"REDACT\"}\n    ]\n  }\n}"
+    }
+  ]
+}
