@@ -1,0 +1,42 @@
+{
+  "id": "2",
+  "title": "2. Configuring the 9 GA Google Workspace /mcp/v1 Endpoints",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Connecting the 9 GA Google Workspace MCP Servers"
+    },
+    {
+      "type": "p",
+      "content": "Google Cloud provides 9 officially supported, General Availability (GA) MCP endpoints under the `https://*mcp.googleapis.com/mcp/v1` pattern."
+    },
+    {
+      "type": "h2",
+      "content": "The 9 GA Endpoints"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Drive**: `https://drivemcp.googleapis.com/mcp/v1` (search, read, upload files)",
+        "**Gmail**: `https://gmailmcp.googleapis.com/mcp/v1` (search, draft, send emails)",
+        "**Docs**: `https://docsmcp.googleapis.com/mcp/v1` (create, batchUpdate documents)",
+        "**Sheets**: `https://sheetsmcp.googleapis.com/mcp/v1` (read cells, append rows, formulas)",
+        "**Slides**: `https://slidesmcp.googleapis.com/mcp/v1` (create decks, format presentations)",
+        "**Calendar**: `https://calendarmcp.googleapis.com/mcp/v1` (schedule events, check availability)",
+        "**Chat**: `https://chatmcp.googleapis.com/mcp/v1` (post notifications to spaces)",
+        "**Tasks**: `https://tasksmcp.googleapis.com/mcp/v1` (manage action items and checklists)",
+        "**People**: `https://people.googleapis.com/mcp/v1` (lookup enterprise directory and profiles)"
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "Configuring via /mcp"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/mcp"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "3",
+  "title": "3. Swarms, Message Boards & Verifiers with /swarm",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Running Swarms with /swarm & /swarm board"
+    },
+    {
+      "type": "p",
+      "content": "Use `/swarm <task>` to split a complex objective among named agents that communicate via a shared message board."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/swarm Audit repository for OWASP Top 10 vulnerabilities, fix high-severity issues, and verify with unit tests"
+    },
+    {
+      "type": "h2",
+      "content": "Inspecting the Live Board with /swarm board"
+    },
+    {
+      "type": "p",
+      "content": "Open the live coordination board (shortcut `Alt+S` or `/swarm board`) to inspect worker assignments, real-time message streams, and verifier checkmarks."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/swarm board"
+    },
+    {
+      "type": "info",
+      "content": "The Swarm Verifier agent operates independently: it validates that code passes tests and adheres to guidelines before tasks are marked complete."
+    }
+  ]
+}

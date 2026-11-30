@@ -1,0 +1,50 @@
+{
+  "id": "4",
+  "title": "4. Context Window Mastery & Thread Lifecycle",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Context Window Management & Thread Controls"
+    },
+    {
+      "type": "p",
+      "content": "Long development sessions consume context tokens. Master token optimization to maintain agent intelligence and speed."
+    },
+    {
+      "type": "h2",
+      "content": "Visualizing Token Capacity with /context"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/context"
+    },
+    {
+      "type": "p",
+      "content": "Displays a breakdown of tokens used by system prompt, tools, conversation history, and mounted files."
+    },
+    {
+      "type": "h2",
+      "content": "Compacting History with /compact"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/compact Preserve architecture decisions and test outputs, summarize previous turns"
+    },
+    {
+      "type": "h2",
+      "content": "Thread Lifecycle: /resume, /rename, /rewind, /clear"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/rename <name>`: Give the active thread a descriptive title (e.g., `/rename auth-refactor`).",
+        "`/rewind`: Roll back conversation to a previous turn to discard mistakes.",
+        "`/resume`: Switch between active and archived conversation threads.",
+        "`/clear`: Clear terminal and reset conversation context."
+      ]
+    }
+  ]
+}

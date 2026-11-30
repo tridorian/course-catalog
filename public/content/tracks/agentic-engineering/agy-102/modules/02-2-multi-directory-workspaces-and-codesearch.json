@@ -1,0 +1,46 @@
+{
+  "id": "2",
+  "title": "2. Multi-Directory Workspaces & Code Search",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Workspace Navigation & Fast Search"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise applications often span multiple repositories. Use `/add-dir` to bring external modules into your agent's active context without copying files."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/add-dir /var/home/wtg/Repos/shared-libraries\n/add-dir /var/home/wtg/Repos/frontend-ui"
+    },
+    {
+      "type": "h2",
+      "content": "Workspace Code Search with /codesearch"
+    },
+    {
+      "type": "p",
+      "content": "Search code across all mounted directories instantly using `/codesearch` (aliases `/cs`, `/search`)."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/codesearch handleAuthenticationToken"
+    },
+    {
+      "type": "h2",
+      "content": "Opening Files in External Editor with /open"
+    },
+    {
+      "type": "p",
+      "content": "Directly inspect search results or agent-generated files in your favorite system editor using `/open <path>`."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/open src/auth/tokenValidator.ts"
+    }
+  ]
+}

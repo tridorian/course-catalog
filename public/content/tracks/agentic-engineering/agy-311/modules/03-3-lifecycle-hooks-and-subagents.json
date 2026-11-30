@@ -1,0 +1,32 @@
+{
+  "id": "3",
+  "title": "3. Lifecycle Hooks & Custom Subagents",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Lifecycle Hooks and Specialized Subagents"
+    },
+    {
+      "type": "p",
+      "content": "Configure pre-execution and post-formatting hooks to enforce unbypassable guardrails on agent execution."
+    },
+    {
+      "type": "h2",
+      "content": "Managing Hooks with /hooks"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/hooks"
+    },
+    {
+      "type": "h2",
+      "content": "Custom Subagent Definitions"
+    },
+    {
+      "type": "p",
+      "content": "Define specialized subagents with restricted toolsets and tailored system prompts (e.g., Code Reviewer, Security Auditor, Tech Writer)."
+    }
+  ]
+}

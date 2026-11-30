@@ -1,0 +1,28 @@
+{
+  "id": "2",
+  "title": "2. Parallel Git Worktree Workspace Isolation",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Zero-Collision Workspaces with Git Worktrees"
+    },
+    {
+      "type": "p",
+      "content": "When multiple agents execute concurrently on the same codebase, modifying the same working directory causes catastrophic file collisions. Git worktrees provide total filesystem isolation."
+    },
+    {
+      "type": "h2",
+      "content": "Provisioning Worktrees for Subagents"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Create isolated worktrees for parallel agents\ngit worktree add ../agent-security feat/security-audit\ngit worktree add ../agent-refactor feat/database-refactor\ngit worktree add ../agent-tests feat/unit-tests"
+    },
+    {
+      "type": "p",
+      "content": "Antigravity natively launches subagents into isolated worktrees (`Workspace: 'branch'`), allowing each worker to run git commands, write code, and execute tests independently before consolidating diffs into a clean Draft PR."
+    }
+  ]
+}

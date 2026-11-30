@@ -1,0 +1,58 @@
+{
+  "id": "4",
+  "title": "4. Lab - Account Observability, Changelog & Clean Logout",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Observability, Telemetry & Secure Logout"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise governance requires transparent tracking of resource consumption and secure credential life-cycle management."
+    },
+    {
+      "type": "h2",
+      "content": "Tracking Usage and Credits"
+    },
+    {
+      "type": "p",
+      "content": "Inspect active quota and token metrics with `/usage` (alias `/quota`) and verify remaining cloud balance with `/credits`."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/usage\n/credits"
+    },
+    {
+      "type": "h2",
+      "content": "Reviewing Release Notes with /changelog"
+    },
+    {
+      "type": "p",
+      "content": "Keep your environment aligned with upstream platform updates by launching the interactive release notes viewer:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/changelog"
+    },
+    {
+      "type": "h2",
+      "content": "Secure Session Purge with /logout"
+    },
+    {
+      "type": "p",
+      "content": "When completing work on a shared or remote host, purge authentication tokens and disconnect active profiles using `/logout`."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/logout"
+    },
+    {
+      "type": "info",
+      "content": "The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
+    }
+  ]
+}

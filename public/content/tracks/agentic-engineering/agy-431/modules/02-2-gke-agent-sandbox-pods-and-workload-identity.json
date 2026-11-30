@@ -1,0 +1,20 @@
+{
+  "id": "2",
+  "title": "2. GKE Agent Sandbox Pods & Workload Identity",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Deploying GKE Agent Sandbox Pods"
+    },
+    {
+      "type": "p",
+      "content": "Leverage Google Kubernetes Engine (GKE) with gVisor (`sandbox.gke.io/runtime: gvisor`) and Workload Identity Federation for multi-tenant agent execution."
+    },
+    {
+      "type": "code",
+      "language": "yaml",
+      "content": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: agy-runner-pod\n  namespace: agent-workloads\n  annotations:\n    sandbox.gke.io/runtime: gvisor\nspec:\n  serviceAccountName: agy-workload-sa\n  containers:\n  - name: agy-agent\n    image: us-central1-docker.pkg.dev/MY_PROJECT/agents/agy-runner:v2\n    resources:\n      limits:\n        cpu: \"4\"\n        memory: \"8Gi\""
+    }
+  ]
+}

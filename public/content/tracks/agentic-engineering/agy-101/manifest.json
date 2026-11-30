@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Slide Deck Outline - Course Introduction",
-      "file": "modules/01-1-slide-deck-outline-course-introduction.json"
+      "title": "1. Course Introduction & Antigravity Architecture",
+      "file": "modules/01-1-course-introduction-and-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Prerequisites & Environment Provisioning",
-      "file": "modules/02-2-prerequisites-environment-provisioning.json"
+      "title": "2. Google Cloud ADC Authentication & Grounded Guidance",
+      "file": "modules/02-2-adc-auth-and-workstation-provisioning.json"
     },
     {
       "id": "3",
-      "title": "3. Lab - The Hardened Install (Tarball Method)",
-      "file": "modules/03-3-lab-the-hardened-install-tarball-method-.json"
+      "title": "3. Lab - Mission Control Configuration & Model Tuning",
+      "file": "modules/03-3-config-editor-model-selection-effort.json"
     },
     {
       "id": "4",
-      "title": "4. Lab - Initializing Mission Control",
-      "file": "modules/04-4-lab-initializing-mission-control.json"
+      "title": "4. Lab - Account Observability, Changelog & Clean Logout",
+      "file": "modules/04-4-observability-credits-changelog-logout.json"
     },
     {
       "id": "5",
-      "title": "5. Google Doc Outline - Wrap Up & Next Steps",
-      "file": "modules/05-5-google-doc-outline-wrap-up-next-steps.json"
+      "title": "5. Foundations Summary & Certification Checklist",
+      "file": "modules/05-5-wrap-up-and-next-steps.json"
     }
   ]
 }

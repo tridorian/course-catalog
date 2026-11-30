@@ -1,0 +1,24 @@
+{
+  "id": "3",
+  "title": "3. Headless Workspace Automation with gwscli",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Headless Automation with Official gwscli"
+    },
+    {
+      "type": "p",
+      "content": "For CI/CD runners, automated cron jobs, and batch scripts, use the official `gwscli` tool."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Authenticate or verify active credentials\ngwscli auth status\n\n# Search Google Drive files inside specific parent folder\ngwscli drive search --query \"name contains 'Architecture' and '1MYyQYQGiwS2bet1ZNR3PjqcheGVIxdSE' in parents\"\n\n# Send automated deployment notification to Google Chat space\ngwscli chat send-message --space spaces/AAAA12345 --message \"Deployment to production complete!\""
+    },
+    {
+      "type": "warning",
+      "content": "Always use the official `gwscli` binary. Never install unverified legacy community wrappers."
+    }
+  ]
+}

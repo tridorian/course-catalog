@@ -1,0 +1,40 @@
+{
+  "id": "5",
+  "title": "5. UI & CLI Basics Review & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-102 Review & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered Antigravity 2.0 navigation, multi-directory workspace configuration, search, customization, and input modalities."
+    },
+    {
+      "type": "h2",
+      "content": "Key Command Recap"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/add-dir <path>` — Add directories to active workspace.",
+        "`/codesearch <query>` — Fast workspace-wide regex/keyword code search.",
+        "`/open <path>` — Open file in default system editor.",
+        "`/copy [n|btw]` — Copy response or side query to clipboard.",
+        "`/statusline` — Configure status bar visual metrics.",
+        "`/keybindings` — Customize shortcut bindings.",
+        "`/title [on|off]` — Toggle dynamic terminal tab titles.",
+        "`/voice [live|dictate]` — Hands-free spoken interaction."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: How can you include an external shared library repository in your active Antigravity session?\n- A) Copy all source files into the current folder\n- B) Use `/add-dir <path>` to mount the external directory into the workspace\n- C) Reinstall Antigravity in the other directory\n- D) Edit .bashrc\n\nFeedback: Option B is correct. `/add-dir` cleanly extends the workspace context to external folders."
+    }
+  ]
+}

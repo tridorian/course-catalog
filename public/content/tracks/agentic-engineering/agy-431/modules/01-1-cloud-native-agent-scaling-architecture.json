@@ -1,0 +1,28 @@
+{
+  "id": "1",
+  "title": "1. Cloud-Native Agent Scaling Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-431: GKE Agent Infrastructure, Gemma 4 & CI Scale"
+    },
+    {
+      "type": "p",
+      "content": "Scaling agentic engineering across hundreds of developers requires elastic Kubernetes infrastructure. AGY-431 covers GKE Agent Sandbox pods, headless CI runners, self-hosted open-weight Gemma 4 models, and OpenTelemetry observability."
+    },
+    {
+      "type": "h2",
+      "content": "Architecture Overview"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**GKE Agent Sandbox Pods**: Running ephemeral agent workloads in gVisor-sandboxed GKE pods.",
+        "**Headless CI Runners**: Integrating `agy` into GitHub Actions and Cloud Build pipelines.",
+        "**Private Gemma 4 Models**: Hosting cost-effective open-weight LLMs with intelligent routing.",
+        "**OpenTelemetry Metrics**: Streaming agent token velocity, latency, and tool traces."
+      ]
+    }
+  ]
+}

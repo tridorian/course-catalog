@@ -1,0 +1,54 @@
+{
+  "id": "4",
+  "title": "4. Verifying Changes, Atomic Rewinds & Rule Learning",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Diff Verification, /rewind, and /learn"
+    },
+    {
+      "type": "p",
+      "content": "Safely validate results, roll back mistakes, and institutionalize knowledge."
+    },
+    {
+      "type": "h2",
+      "content": "Auditing Changes with /diff"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/diff"
+    },
+    {
+      "type": "p",
+      "content": "Inspect git modifications, staged files, and commit readiness before merging."
+    },
+    {
+      "type": "h2",
+      "content": "Rolling Back with /rewind"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/rewind"
+    },
+    {
+      "type": "p",
+      "content": "Roll back conversation state and discard intermediate unsuccessful code attempts."
+    },
+    {
+      "type": "h2",
+      "content": "Persisting Rules with /learn"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/learn Always use UTC timestamps when serializing dates in PostgreSQL models"
+    },
+    {
+      "type": "info",
+      "content": "The `/learn` command synthesizes session corrections into persistent rules in `AGENTS.md` or creates a reusable Agent Skill."
+    }
+  ]
+}

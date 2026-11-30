@@ -1,0 +1,27 @@
+{
+  "id": "4",
+  "title": "4. SOC 2, ISO 27001 & Regulatory Compliance Readiness",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Audit Readiness: SOC 2, ISO 27001, and HIPAA"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise compliance auditors require verifiable evidence that AI agents operate within certified control boundaries."
+    },
+    {
+      "type": "h2",
+      "content": "Key Compliance Controls"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Traceability (SOC 2 CC6.1)**: Every code commit, PR, and file edit must trace back to an authenticated human and agent session ID.",
+        "**Risk Management (ISO/IEC 42001)**: Continuous monitoring of AI model drift, hallucination rates, and tool error boundaries.",
+        "**Data Retention & Zero Model Training**: Enforcing contractual guarantees that enterprise source code is never used to train public foundation models."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "4",
+  "title": "4. CLI Validation, Claude Import & MCP Apps",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Validation, Migration & Interactive MCP Apps"
+    },
+    {
+      "type": "p",
+      "content": "Ensure plugin quality before distribution and migrate existing toolchains seamlessly."
+    },
+    {
+      "type": "h2",
+      "content": "Validating Plugins with agy plugin validate"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "agy plugin validate ./my-enterprise-plugin"
+    },
+    {
+      "type": "h2",
+      "content": "Importing Claude Plugins with agy plugin import claude"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "agy plugin import claude /path/to/claude-skill --target ./imported-plugin"
+    },
+    {
+      "type": "h2",
+      "content": "Developing MCP Apps with /mcp-app-development"
+    },
+    {
+      "type": "p",
+      "content": "Build interactive MCP app plugins using the official guide accessed via `/mcp-app-development`."
+    }
+  ]
+}

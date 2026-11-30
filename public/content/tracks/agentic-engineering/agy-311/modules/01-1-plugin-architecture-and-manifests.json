@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. Plugin Architecture & plugin.json Manifests",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-311: Custom Enterprise Antigravity Plugins"
+    },
+    {
+      "type": "p",
+      "content": "Enterprise Antigravity plugins bundle custom skills, rules, lifecycle hooks, and Model Context Protocol servers into version-controlled packages."
+    },
+    {
+      "type": "h2",
+      "content": "Discovery Hierarchy"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Builtin**: Core plugins bundled with the Antigravity runtime.",
+        "**Global**: User-installed plugins in `~/.gemini/plugins/` available across all workspaces.",
+        "**Workspace**: Project-specific plugins in `.gemini/plugins/` committed to repository version control."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands mastered: `/plugin`, `/hooks`, `/agy-customizations`, `/mcp-app-development`, `agy plugin validate`, and `agy plugin import claude`."
+    }
+  ]
+}

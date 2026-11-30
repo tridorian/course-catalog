@@ -1,0 +1,29 @@
+{
+  "id": "2",
+  "title": "2. Cloud Audit Logs & BigQuery Adoption Telemetry",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Streaming Audit Logs to BigQuery for Adoption Telemetry"
+    },
+    {
+      "type": "p",
+      "content": "Configure Google Cloud Log Sinks to route all Antigravity and Gemini Enterprise audit events directly to BigQuery for SQL-driven adoption and cost analytics."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Create Cloud Logging sink to BigQuery\ngcloud logging sinks create antigravity-audit-sink \\\n  bigquery.googleapis.com/projects/MY_PROJECT/datasets/agentic_telemetry \\\n  --log-filter='protoPayload.serviceName=\"antigravity.googleapis.com\"'"
+    },
+    {
+      "type": "h2",
+      "content": "Querying Agent Token Velocity in BigQuery"
+    },
+    {
+      "type": "code",
+      "language": "sql",
+      "content": "SELECT\n  protopayload_auditlog.authenticationInfo.principalEmail AS developer,\n  DATE(timestamp) AS usage_date,\n  COUNT(*) AS total_agent_turns,\n  SUM(CAST(JSON_EXTRACT_SCALAR(protopayload_auditlog.metadataJson, '$.total_tokens') AS INT64)) AS total_tokens\nFROM `MY_PROJECT.agentic_telemetry.cloudaudit_googleapis_com_activity`\nGROUP BY 1, 2\nORDER BY total_tokens DESC;"
+    }
+  ]
+}

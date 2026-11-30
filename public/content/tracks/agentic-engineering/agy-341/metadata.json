@@ -1,0 +1,24 @@
+{
+  "course_id": "agy-341",
+  "title": "AGY-341: Gemini Enterprise Admin: Team Controls & Rollout",
+  "version": "2.0.0",
+  "author": "tridorian Labs & Google Cloud",
+  "description": "Manage enterprise rollout in the Admin Console. Configure Workload Identity Federation (WIF) SSO, pluginControls policies, private plugin registries, and Gov/EDU compliance gates.",
+  "features": [
+    {
+      "icon": "🏢",
+      "title": "Admin Console & WIF SSO",
+      "description": "Provision Gemini Enterprise seats and configure seamless WIF/ADC identity federation."
+    },
+    {
+      "icon": "🛡️",
+      "title": "pluginControls Policies",
+      "description": "Enforce verified plugin registries and centralized MCP allow-lists."
+    },
+    {
+      "icon": "🏛️",
+      "title": "Gov/EDU & Rollout Playbook",
+      "description": "Configure specialized FedRAMP/FERPA compliance controls and launch team rollouts."
+    }
+  ]
+}

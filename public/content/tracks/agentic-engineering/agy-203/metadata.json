@@ -1,24 +1,24 @@
 {
   "course_id": "agy-203",
-  "title": "AGY-203: Interactive Workspaces (L200)",
-  "version": "0.1.0",
+  "title": "AGY-203: GA Google Workspace MCP, gwscli & google/skills",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Welcome to AGY-203: Interactive Workspaces! This elective course is designed for Writers, Developers, and Editor Enthusiasts who want to master synchronous side-by-side co-authoring, workspace markdown navigation, and live text rewriting or code refactoring inside antigravity-ide. Learners will acquire hands-on experience using the agentic sidecar, managing workspace security boundaries, and collaborating with autonomous AI agents to construct high-quality technical documentation and codebases.",
+  "description": "Integrate Google Workspace using the official gwscli, Model Context Protocol server configuration, all 9 GA /mcp/v1 endpoints, and production Agent Skills over MCP.",
   "features": [
     {
-      "icon": "🤝",
-      "title": "Side-by-Side Co-Authoring",
-      "description": "Work synchronously with AI agents in a split-editor view to draft documents, specs, and proposals in real-time."
+      "icon": "🌐",
+      "title": "9 GA MCP Endpoints",
+      "description": "Configure official Google Workspace /mcp/v1 servers for Drive, Gmail, Docs, etc."
     },
     {
-      "icon": "🧭",
-      "title": "Markdown Workspace Navigation",
-      "description": "Explore and query large document directories using semantic index searches and folder boundaries."
+      "icon": "💻",
+      "title": "Official gwscli",
+      "description": "Automate headless cloud scripts and pipelines with official gwscli."
     },
     {
-      "icon": "🔄",
-      "title": "Live Refactoring & Rewriting",
-      "description": "Execute precision edits, code refactoring, and text rewriting directly inside active files with minimum-diff logic."
+      "icon": "⚡",
+      "title": "Skills over MCP",
+      "description": "Orchestrate google/skills catalog workflows on top of MCP primitives."
     }
   ]
 }

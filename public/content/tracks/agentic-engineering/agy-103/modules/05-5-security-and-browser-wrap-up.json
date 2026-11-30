@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Security Hardening Audit & Wrap Up",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-103 Review & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered workspace permissions, browser QA automation, task observability, and generative UI."
+    },
+    {
+      "type": "h2",
+      "content": "Command Summary"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/permissions` — Interactive permissions and security rule editor.",
+        "`/browser <task>` — Delegate web browsing, testing, and debugging to browser subagent.",
+        "`/tasks` — Monitor and manage background shell processes.",
+        "`/generative_ui` — Generate interactive web widgets, diagrams, and dashboards."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the recommended way to test if a React frontend rendered correctly after an agent modification?\n- A) Open the code in notepad\n- B) Use `/browser <task>` to open the page, interact with components, and capture a verification screenshot\n- C) Assume the code works without testing\n- D) Restart the computer\n\nFeedback: Option B is correct. `/browser` provides grounded visual and functional verification."
+    }
+  ]
+}

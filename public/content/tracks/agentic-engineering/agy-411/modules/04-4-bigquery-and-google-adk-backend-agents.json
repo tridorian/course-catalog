@@ -1,0 +1,20 @@
+{
+  "id": "4",
+  "title": "4. BigQuery Enterprise Data & Google ADK Integration",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Connecting BigQuery & Google ADK Backend Agents"
+    },
+    {
+      "type": "p",
+      "content": "Integrate custom MCP servers with Google Agent Development Kit (ADK) backend agents running on Agent Engine to query massive BigQuery data warehouses safely."
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "content": "from google.genai import agents\n\n# Orchestrate ADK agent connected to custom Cloud Run MCP endpoint\nagent = agents.Agent(\n    model=\"gemini-2.5-pro\",\n    instruction=\"You are a financial data analyst querying BigQuery via MCP.\",\n    mcp_servers=[\"https://inventory-mcp-xyz-uc.a.run.app/mcp\"]\n)"
+    }
+  ]
+}

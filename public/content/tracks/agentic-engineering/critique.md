@@ -46,11 +46,11 @@ Splitting "UI Electives" into three separate 90-minute courses (`AGY-201: Standa
 
 #### L300/L400 Specialization Tracks: Proprietary Deep Dive, Unproven Competency
 
-The L300/L400 tracks delve into more specialized topics, but again, they are heavily tied to "Google Antigravity" and "Jules VM," reinforcing vendor lock-in.
+The L300/L400 tracks delve into more specialized topics, but again, they are heavily tied to "Google Antigravity" and "Multi-Agent Swarm & Worktree Isolation," reinforcing vendor lock-in.
 
 *   **`AGY-311: Scripting with the SDK`:** Standard, but again, within a proprietary ecosystem.
 *   **`AGY-411: Custom MCP Servers`:** "Model Context Protocol" (MCP) – another proprietary construct. Integrating with "custom databases and enterprise API endpoints" requires deep security and data governance knowledge, which 120 minutes of content is unlikely to convey adequately.
-*   **`AGY-321: Jules VM Orchestration`:** "Spawning Jules virtual machine instances" suggests yet another proprietary VM solution. Orchestration of VMs for "complex, isolated build pipelines" is a critical architectural decision. The security model, patching, monitoring, and auditability of these VMs are paramount and glossed over.
+*   **`AGY-321: Multi-Agent Orchestration: Swarms & Workflows`:** "Spawning multi-agent swarms with git worktree isolation" suggests yet another proprietary VM solution. Orchestration of VMs for "complex, isolated build pipelines" is a critical architectural decision. The security model, patching, monitoring, and auditability of these VMs are paramount and glossed over.
 *   **`AGY-421: Enterprise Governance & Rules`:** "Codifying compliance guidelines, security boundaries, and architectural patterns" in `.gemini.md` files for "high-autonomy agents" is an enormous task. This requires legal, compliance, security, and architectural expertise far beyond a 120-minute course. It's a fundamental aspect of enterprise operations, not a simple configuration exercise.
 *   **`AGY-331: Advanced Container Sandboxing`:** This course, despite its title, is built upon the fundamentally flawed `agy-box` concept, making its "advanced sandboxing" claims dubious at best.
 *   **`AGY-431: Scale & Immutable DevOps`:** These are critical concepts, but if they're predicated on deploying insecure `agy-box` images and managing them with the `agy-easy-install` philosophy, then the entire premise is compromised.
@@ -63,11 +63,11 @@ The idea that completing these short, potentially superficial courses and labs g
 
 ### Autonomy vs. Safety: A Dangerous Balancing Act
 
-The curriculum touches on "Agent-Human Collaboration Loops" (`AGY-104`) and "terminal execution approvals," "Allow/Ask/Deny lists," and "Jules VM remote execution." While these concepts are necessary for managing autonomous systems, the track fails to convince that they are sufficient for enterprise safety and auditability.
+The curriculum touches on "Agent-Human Collaboration Loops" (`AGY-104`) and "terminal execution approvals," "Allow/Ask/Deny lists," and "remote multi-agent execution." While these concepts are necessary for managing autonomous systems, the track fails to convince that they are sufficient for enterprise safety and auditability.
 
 *   **Corporate Audits:** For corporate audits (SOC 2, ISO 27001, HIPAA, GDPR), the control mechanisms must be robust, auditable, and enforce compliance. Simple "Allow/Ask/Deny" lists are easily circumvented or misconfigured. How are these policies version-controlled, deployed, and enforced across a distributed agent fleet? How are audit logs generated and secured? This track provides no credible answers.
 *   **Human-in-the-Loop Limitations:** Relying on "human-in-the-loop validation" for "safely pause, redirect, and resume an agent task" is a critical control, but humans are fallible. What happens when an agent operates at a scale or speed that overwhelms human oversight? What are the escalation paths for malicious or erroneous agent behavior?
-*   **Jules VM Security:** Orchestrating remote VMs for "isolated build pipelines" implies a sophisticated security model for the VM hosts, network isolation, image provenance, and runtime security. The curriculum's brief mention of "architectural guidelines" is woefully inadequate for addressing the security posture required for such systems.
+*   **Multi-Agent Swarm Security:** Orchestrating remote VMs for "isolated build pipelines" implies a sophisticated security model for the VM hosts, network isolation, image provenance, and runtime security. The curriculum's brief mention of "architectural guidelines" is woefully inadequate for addressing the security posture required for such systems.
 
 ### Conclusion: Not Ready for Enterprise Prime Time
 
@@ -75,7 +75,7 @@ The "Agentic Engineering" curriculum track, as presented, is a dangerous proposi
 
 *   The installation and sandboxing mechanisms (`agy-easy-install`, `agy-box`) are fundamentally insecure and violate core principles of enterprise DevOps and container security.
 *   The curriculum's depth is questionable, particularly in foundational security and architectural courses.
-*   The heavy reliance on proprietary "Google Antigravity," "tridorian standard," and "Jules VM" creates significant vendor lock-in.
+*   The heavy reliance on proprietary "Google Antigravity," "tridorian standard," and "Multi-Agent Swarm & Worktree Isolation" creates significant vendor lock-in.
 *   The certification system appears to inflate the value of basic tool usage into expert-level competency.
 *   The mechanisms for managing agent autonomy and safety are superficially addressed and highly unlikely to satisfy stringent corporate audit requirements.
 

@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. Enterprise Workspace Integration Architecture",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-203: GA Google Workspace MCP, gwscli & google/skills"
+    },
+    {
+      "type": "p",
+      "content": "Google Workspace is the collaborative nerve center for modern enterprises. AGY-203 teaches how to securely connect Antigravity agents to Google Workspace using the Model Context Protocol (MCP), the official `gwscli`, and the public `google/skills` catalog."
+    },
+    {
+      "type": "h2",
+      "content": "Integration Topology"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**GA Google Workspace MCP Servers**: Official `/mcp/v1` endpoints hosted directly by Google Cloud.",
+        "**Official gwscli Tool**: Fast, headless command-line client for automation scripts and pipelines.",
+        "**Skills over MCP**: High-level Agent Skills that orchestrate multi-step tasks across Workspace MCP tools."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "Commands and tools mastered in AGY-203: `/mcp`, `/skills`, official `gwscli`, all 9 GA `/mcp/v1` endpoints, and `google/skills` catalog."
+    }
+  ]
+}

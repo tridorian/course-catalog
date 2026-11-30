@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Foundations of Agentic Governance",
-      "file": "modules/01-1-foundations-of-agentic-workspace-governance.json"
+      "title": "1. Enterprise Repository Governance Architecture",
+      "file": "modules/01-1-enterprise-repository-governance-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Codifying Compliance Guardrails",
-      "file": "modules/02-2-codifying-compliance-code-quality-guardrails.json"
+      "title": "2. Codifying Architectural Standards in AGENTS.md",
+      "file": "modules/02-2-codifying-architectural-standards-in-agents-md.json"
     },
     {
       "id": "3",
-      "title": "3. Security Boundaries & Firewalls",
-      "file": "modules/03-3-establishing-workspace-security-boundaries-file-firewalls.json"
+      "title": "3. Google CodeMender Automated AppSec Remediation",
+      "file": "modules/03-3-codemender-automated-appsec-remediation.json"
     },
     {
       "id": "4",
-      "title": "4. Workflows & Multi-Agent Flow",
-      "file": "modules/04-4-architectural-patterns-multi-agent-execution-flow.json"
+      "title": "4. Pre-Execution Safety Hooks & CI Gates",
+      "file": "modules/04-4-pre-execution-safety-hooks-and-ci-gates.json"
     },
     {
       "id": "5",
-      "title": "5. Rule Auditing & CI/CD Deployment",
-      "file": "modules/05-5-rule-auditing-drift-prevention-and-enterprise-deployment.json"
+      "title": "5. Enterprise Governance Audit Capstone & Assessment",
+      "file": "modules/05-5-enterprise-governance-audit-capstone.json"
     }
   ]
 }

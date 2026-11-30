@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Remote Operations Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-201 Review & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "You have mastered remote session control, cloud automations, scheduled background triggers, and branch exploration."
+    },
+    {
+      "type": "h2",
+      "content": "Command Summary"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`/remote-control [on|off]` — Toggle cryptographic remote pairing for terminal sessions.",
+        "`/automation` — Interactive hosted automation designer in Antigravity App.",
+        "`/schedule <when> <task>` — One-shot timer or recurring cron schedule.",
+        "`/fork` — Clone conversation thread into a new parallel branch."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What does `/remote-control on` enable?\n- A) It deletes the local repository.\n- B) It generates a secure pairing token allowing authenticated remote clients to monitor and guide the terminal session.\n- C) It triggers an automatic reboot.\n- D) It bypasses cloud billing.\n\nFeedback: Option B is correct. Remote Control exposes a secure endpoint for remote monitoring and co-working."
+    }
+  ]
+}

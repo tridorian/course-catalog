@@ -1,0 +1,20 @@
+{
+  "id": "3",
+  "title": "3. Devcontainers Enterprise Standardization",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Standardizing Agent Sandboxes with Devcontainers"
+    },
+    {
+      "type": "p",
+      "content": "Define reproducible, team-wide agent environments using the Open Container Initiative Devcontainer standard (`.devcontainer/devcontainer.json`)."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "content": "{\n  \"name\": \"Antigravity Hardened Workstation\",\n  \"image\": \"ghcr.io/wtg-codes/agy-box:latest\",\n  \"customizations\": {\n    \"vscode\": {\n      \"extensions\": [\"google.antigravity\"]\n    }\n  },\n  \"remoteUser\": \"agy_runner\",\n  \"mounts\": [\n    \"source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached\"\n  ]\n}"
+    }
+  ]
+}

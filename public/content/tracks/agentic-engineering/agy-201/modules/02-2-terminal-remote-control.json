@@ -1,0 +1,46 @@
+{
+  "id": "2",
+  "title": "2. Terminal Remote Control with /remote-control",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Pairing and Managing Remote Sessions with /remote-control"
+    },
+    {
+      "type": "p",
+      "content": "The `/remote-control` command turns any terminal agy session into an accessible remote agent that can be monitored or directed from mobile or browser clients."
+    },
+    {
+      "type": "h2",
+      "content": "Enabling Remote Control"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/remote-control on"
+    },
+    {
+      "type": "p",
+      "content": "The agent outputs a secure cryptographic pairing URL and session token. You can share this link with authenticated teammates or connect from another terminal:"
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "agy connect --session-token <PAIRING_TOKEN>"
+    },
+    {
+      "type": "h2",
+      "content": "Disabling Remote Access"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/remote-control off"
+    },
+    {
+      "type": "warning",
+      "content": "All remote connections authenticate against your Google Workspace or Google Cloud identity provider."
+    }
+  ]
+}

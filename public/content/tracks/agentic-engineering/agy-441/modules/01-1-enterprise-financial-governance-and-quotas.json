@@ -1,0 +1,28 @@
+{
+  "id": "1",
+  "title": "1. Enterprise Financial Governance & Quota Management",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-441: Enterprise AI Governance: Quotas, Audit & Compliance"
+    },
+    {
+      "type": "p",
+      "content": "Deploying autonomous AI agents at enterprise scale requires rigorous financial guardrails, automated compliance audits, and proactive security filtering. In AGY-441, enterprise leaders and platform architects master pooled quota allocation, BigQuery telemetry export, Google Cloud Model Armor integration, and SOC 2 / ISO 27001 readiness."
+    },
+    {
+      "type": "h2",
+      "content": "Financial & Governance Pillars"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Pooled Enterprise Quotas**: Allocating token budgets across departments and billing accounts.",
+        "**Per-User & Per-Team Spend Caps**: Enforcing automated circuit breakers on runaway agent loops.",
+        "**Cloud Audit Logs & BigQuery**: Streaming real-time agent invocation telemetry for financial forecasting.",
+        "**Model Armor Defense**: Protecting corporate codebases against prompt injection, data exfiltration, and toxic inputs."
+      ]
+    }
+  ]
+}

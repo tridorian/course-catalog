@@ -1,0 +1,20 @@
+{
+  "id": "2",
+  "title": "2. Codifying Architectural Standards in AGENTS.md",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Authoring Strict AGENTS.md Rules"
+    },
+    {
+      "type": "p",
+      "content": "Write unambiguous, testable constraints in `AGENTS.md` (or `.gemini.md`) to guide autonomous agents."
+    },
+    {
+      "type": "code",
+      "language": "markdown",
+      "content": "# Repository Operational Rules\n\n1. **Zero Raw SQL**: All database access must use Prisma ORM queries.\n2. **TDD Required**: Write failing unit tests in `__tests__/` before implementing features.\n3. **Draft PRs Only**: Open PRs with `gh pr create --draft` to avoid premature notifications.\n4. **No Destructive Commands**: Never execute `rm -rf`, `DROP TABLE`, or `git push --force`."
+    }
+  ]
+}

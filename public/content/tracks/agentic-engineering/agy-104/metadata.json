@@ -1,24 +1,24 @@
 {
   "course_id": "agy-104",
-  "title": "AGY-104: Agent-Human Collaboration Loops (L100)",
-  "version": "0.1.0",
+  "title": "AGY-104: Plan, Act, Verify & Context Mastery",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Constructing clear instructions, managing terminal execution approvals, and learning how to safely pause, redirect, and resume an agent task.",
+  "description": "Master the Plan-Act-Verify lifecycle. Run structured interviews with /grill-me, inspect implementation artifacts and visual diffs, leverage /btw background queries, and control token context.",
   "features": [
     {
-      "icon": "Compass",
-      "title": "**Human-in-the-Loop Orchestration**",
-      "description": "Learn to manage autonomous agent cycles with safety, balancing automation speed with human confirmation gates."
+      "icon": "📋",
+      "title": "Plan-Act-Verify",
+      "description": "Structured requirements discovery and execution with /plan and /grill-me."
     },
     {
-      "icon": "Terminal",
-      "title": "**Execution Approval Control**",
-      "description": "Master the configurations behind manual task check-offs and high-autonomy --auto-approve container pipelines."
+      "icon": "🔍",
+      "title": "Diffs & Side Queries",
+      "description": "Audit changes with /diff, inspect plans with /artifact, and ask /btw queries."
     },
     {
-      "icon": "HelpCircle",
-      "title": "**Active Steering & Interrupts**",
-      "description": "Acquire the tools and commands needed to pause, redirect, and safely resume agents during live execution loops."
+      "icon": "🧠",
+      "title": "Context Mastery",
+      "description": "Manage token windows with /context, /compact, /resume, /rename, /rewind, and /clear."
     }
   ]
 }

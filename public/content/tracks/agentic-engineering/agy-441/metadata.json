@@ -1,0 +1,24 @@
+{
+  "course_id": "agy-441",
+  "title": "AGY-441: Enterprise AI Governance: Quotas, Audit & Compliance",
+  "version": "2.0.0",
+  "author": "tridorian Labs & Google Cloud",
+  "description": "Govern enterprise AI spend and compliance. Configure pooled quotas, export Cloud Audit Logs to BigQuery, enforce Model Armor guardrails, and run Multi-BU champion rollouts.",
+  "features": [
+    {
+      "icon": "💰",
+      "title": "Financial Governance & Quotas",
+      "description": "Configure pooled enterprise token quotas, billing accounts, and user spend caps."
+    },
+    {
+      "icon": "📊",
+      "title": "BigQuery Adoption Telemetry",
+      "description": "Stream real-time Cloud Audit Logs into BigQuery for velocity and cost dashboards."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Model Armor & Compliance",
+      "description": "Deploy prompt injection shields, DLP secret scrubbing, and achieve SOC 2 / ISO 27001 readiness."
+    }
+  ]
+}

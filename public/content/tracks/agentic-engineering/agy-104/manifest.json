@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Intro to Human-in-the-Loop",
-      "file": "modules/01-1-introduction-to-human-in-the-loop-collaboration.json"
+      "title": "1. The Plan-Act-Verify Engineering Lifecycle",
+      "file": "modules/01-1-plan-act-verify-lifecycle.json"
     },
     {
       "id": "2",
-      "title": "2. Composing Standardized Instructions",
-      "file": "modules/02-2-composing-clear-and-standardized-instructions.json"
+      "title": "2. Discovery & Planning with /grill-me & /plan",
+      "file": "modules/02-2-interactive-discovery-grill-me-and-plan.json"
     },
     {
       "id": "3",
-      "title": "3. Terminal Execution Approvals",
-      "file": "modules/03-3-managing-terminal-execution-approvals.json"
+      "title": "3. Reviewable Artifacts, Diffs & Side Queries",
+      "file": "modules/03-3-artifacts-diffs-and-side-queries.json"
     },
     {
       "id": "4",
-      "title": "4. Active Steering & Pausing",
-      "file": "modules/04-4-active-steering-pausing-redirecting-and-resuming.json"
+      "title": "4. Context Window Mastery & Thread Lifecycle",
+      "file": "modules/04-4-context-window-mastery-and-compaction.json"
     },
     {
       "id": "5",
-      "title": "5. End-to-End Collaboration Lab",
-      "file": "modules/05-5-end-to-end-collaboration-lab-loop-verification.json"
+      "title": "5. Plan, Act, Verify Capstone & Assessment",
+      "file": "modules/05-5-collaboration-mastery-wrap-up.json"
     }
   ]
 }

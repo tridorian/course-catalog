@@ -1,0 +1,24 @@
+{
+  "id": "2",
+  "title": "2. Building Python & TypeScript MCP Servers",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Developing Custom MCP Servers"
+    },
+    {
+      "type": "p",
+      "content": "Implement enterprise tools using FastMCP (Python) or the TypeScript MCP SDK."
+    },
+    {
+      "type": "h2",
+      "content": "FastMCP Server Example (Python)"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "content": "from fastmcp import FastMCP\n\nmcp = FastMCP(\"inventory-service\")\n\n@mcp.tool()\ndef check_stock(sku: str) -> dict:\n    \"\"\"Query real-time inventory count for given SKU.\"\"\"\n    # Query database and return verified telemetry\n    return {\"sku\": sku, \"count\": 42, \"status\": \"in_stock\"}\n\nif __name__ == \"__main__\":\n    mcp.run()"
+    }
+  ]
+}

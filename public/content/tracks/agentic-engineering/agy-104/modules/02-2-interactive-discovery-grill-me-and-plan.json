@@ -1,0 +1,45 @@
+{
+  "id": "2",
+  "title": "2. Discovery & Planning with /grill-me & /plan",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Interactive Discovery: /grill-me & /plan"
+    },
+    {
+      "type": "p",
+      "content": "Before modifying code, align with your agent on requirements using `/grill-me`."
+    },
+    {
+      "type": "h2",
+      "content": "Running /grill-me for Stakeholder Discovery"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/grill-me Refactor database connection pool to support multi-tenant sharding"
+    },
+    {
+      "type": "p",
+      "content": "The agent interviews you one question at a time, recommending an answer for each question and discovering code facts from the workspace instead of guessing."
+    },
+    {
+      "type": "h2",
+      "content": "Drafting Implementation Plans with /plan"
+    },
+    {
+      "type": "p",
+      "content": "Once requirements are clear, generate a structured, reviewable plan document:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/plan Implement multi-tenant sharding with connection pooling and failover tests"
+    },
+    {
+      "type": "info",
+      "content": "The `/plan` command produces an executable artifact with task checklists, risk mitigations, and verification criteria."
+    }
+  ]
+}

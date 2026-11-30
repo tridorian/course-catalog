@@ -1,0 +1,20 @@
+{
+  "id": "3",
+  "title": "3. Headless CI/CD Runners: GitHub Actions & Cloud Build",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Headless CI/CD Agent Workflows"
+    },
+    {
+      "type": "p",
+      "content": "Integrate headless Antigravity into pull request verification workflows using GitHub Actions and Google Cloud Build."
+    },
+    {
+      "type": "code",
+      "language": "yaml",
+      "content": "name: Agentic PR Verification\non: [pull_request]\njobs:\n  audit:\n    runs-on: ubuntu-24.04\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n    - uses: actions/checkout@v4\n    - name: Authenticate via Google Cloud WIF\n      uses: google-github-actions/auth@v2\n      with:\n        workload_identity_provider: projects/123/locations/global/workloadIdentityPools/github/providers/gha\n        service_account: agy-ci-sa@MY_PROJECT.iam.gserviceaccount.com\n    - name: Run Headless AGY Verification\n      run: agy --headless --task 'Audit pull request diff for breaking API changes and run test suite'"
+    }
+  ]
+}

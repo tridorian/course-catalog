@@ -1,0 +1,35 @@
+{
+  "id": "5",
+  "title": "5. Frontline, Gov & EDU Controls & Rollout Playbook",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Specialized Compliance & Enterprise Rollout Playbook"
+    },
+    {
+      "type": "p",
+      "content": "Different enterprise business units require distinct compliance profiles. Learn how to configure specialized environments for Frontline teams, Government agencies, and Educational institutions."
+    },
+    {
+      "type": "h2",
+      "content": "Compliance Profiles"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Frontline Workers**: Simplified mobile-first interfaces, restricted file system access, pre-approved read-only task templates.",
+        "**Government (FedRAMP / IL4)**: Complete data residency enforcement in US regions, Customer-Managed Encryption Keys (CMEK), zero external telemetry.",
+        "**Higher Education (FERPA)**: Strict student record data masking, student identity isolation, and audit logging."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What is the primary purpose of `pluginControls` in Gemini Enterprise Admin?\n- A) To increase developer screen resolution\n- B) To enforce centralized policies governing which plugins, skills, and tools can be executed across team workstations\n- C) To automatically generate code\n- D) To delete inactive user accounts\n\nFeedback: Option B is correct. `pluginControls` provides enterprise-grade governance over external plugins and registries."
+    }
+  ]
+}

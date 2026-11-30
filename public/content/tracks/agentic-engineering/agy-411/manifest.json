@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Protocol Architecture & Lifecycle Spec",
-      "file": "modules/01-1-protocol-architecture-lifecycle-spec.json"
+      "title": "1. MCP Protocol Specification & Transport Layers",
+      "file": "modules/01-1-mcp-protocol-specification-and-transports.json"
     },
     {
       "id": "2",
-      "title": "2. Developer Workspace & SDK Setup",
-      "file": "modules/02-2-developer-workspace-sdk-setup.json"
+      "title": "2. Building Python & TypeScript MCP Servers",
+      "file": "modules/02-2-building-python-typescript-mcp-servers.json"
     },
     {
       "id": "3",
-      "title": "3. Secure Database Connectors",
-      "file": "modules/03-3-secure-database-connectors.json"
+      "title": "3. Containerization & Cloud Run Deployment",
+      "file": "modules/03-3-containerization-and-cloud-run-deployment.json"
     },
     {
       "id": "4",
-      "title": "4. Wrapping Microservices & APIs",
-      "file": "modules/04-4-wrapping-microservices-apis.json"
+      "title": "4. BigQuery Enterprise Data & Google ADK Integration",
+      "file": "modules/04-4-bigquery-and-google-adk-backend-agents.json"
     },
     {
       "id": "5",
-      "title": "5. Production Staging & Governance",
-      "file": "modules/05-5-production-staging-governance.json"
+      "title": "5. Production MCP Capstone & Assessment",
+      "file": "modules/05-5-custom-mcp-production-capstone.json"
     }
   ]
 }

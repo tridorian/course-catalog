@@ -1,0 +1,24 @@
+{
+  "id": "2",
+  "title": "2. WIF, ADC SSO & Identity Governance",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Configuring WIF and Application Default Credentials SSO"
+    },
+    {
+      "type": "p",
+      "content": "Eliminate long-lived credential risks by establishing federated identity pipelines between your corporate IdP (Okta, Azure AD, Ping) and Google Cloud Workload Identity Federation (WIF)."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "content": "# Configure Workload Identity Pool for Developer Workstations\ngcloud iam workload-identity-pools create \"dev-workstation-pool\" \\\n  --location=\"global\" \\\n  --display-name=\"Developer Workstation Identity Pool\"\n\n# Map IdP claims to IAM principal sets\ngcloud iam workload-identity-pools providers create-oidc \"okta-provider\" \\\n  --workload-identity-pool=\"dev-workstation-pool\" \\\n  --location=\"global\" \\\n  --issuer-uri=\"https://company.okta.com\" \\\n  --attribute-mapping=\"google.subject=assertion.sub,attribute.groups=assertion.groups\""
+    },
+    {
+      "type": "info",
+      "content": "Developers authenticate via corporate SSO without managing raw API keys, adhering strictly to SOC 2 and ISO 27001 identity controls."
+    }
+  ]
+}

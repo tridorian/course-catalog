@@ -1,0 +1,41 @@
+{
+  "id": "4",
+  "title": "4. Scheduling & Conversation Branching with /schedule & /fork",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Timers, Recurring Schedules & Thread Forking"
+    },
+    {
+      "type": "p",
+      "content": "Coordinate asynchronous agent tasks without blocking your active interactive session."
+    },
+    {
+      "type": "h2",
+      "content": "Scheduling Tasks with /schedule"
+    },
+    {
+      "type": "p",
+      "content": "Set one-shot timers or recurring cron triggers that wake the agent with an instruction:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/schedule 30m Check if the integration test suite has completed and summarize failures\n/schedule cron(0 9 * * 1-5) Pull latest upstream main, run build, and verify dependencies"
+    },
+    {
+      "type": "h2",
+      "content": "Branching Sessions with /fork"
+    },
+    {
+      "type": "p",
+      "content": "When exploring alternative architectural solutions, use `/fork` (alias `/branch`) to duplicate the current conversation state into a new isolated thread."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/fork"
+    }
+  ]
+}

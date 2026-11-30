@@ -1,0 +1,37 @@
+{
+  "id": "4",
+  "title": "4. Background Task Monitoring & Generative UI",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Task Monitoring and Generative UI"
+    },
+    {
+      "type": "p",
+      "content": "Long-running builds, dev servers, and test suites run in the background. Use `/tasks` to monitor execution logs and lifecycle status."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/tasks"
+    },
+    {
+      "type": "h2",
+      "content": "Rendering Dynamic Visualizations with /generative_ui"
+    },
+    {
+      "type": "p",
+      "content": "Create interactive diagrams, data tables, and live dashboards inside your session with `/generative_ui`."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/generative_ui Render an interactive pipeline status dashboard showing test, build, and deploy stages"
+    },
+    {
+      "type": "info",
+      "content": "Generative UI renders standard HTML, SVG, and Mermaid diagrams without installing third-party UI dependencies."
+    }
+  ]
+}

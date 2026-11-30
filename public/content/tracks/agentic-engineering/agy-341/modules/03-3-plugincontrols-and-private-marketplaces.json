@@ -1,0 +1,24 @@
+{
+  "id": "3",
+  "title": "3. pluginControls & Private Enterprise Marketplaces",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Enforcing Enterprise pluginControls Policies"
+    },
+    {
+      "type": "p",
+      "content": "Prevent malicious supply-chain attacks by configuring `pluginControls` inside organizational policy manifests. Restrict developers to approved, internally signed plugin registries."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "content": "{\n  \"pluginControls\": {\n    \"allowUnverifiedPlugins\": false,\n    \"trustedRegistries\": [\n      \"https://plugins.internal.example.com/v1\",\n      \"us-central1-docker.pkg.dev/MY_PROJECT/enterprise-plugins\"\n    ],\n    \"enforceSignatureValidation\": true,\n    \"blockedPlugins\": [\"untrusted-third-party-*\"]\n  }\n}"
+    },
+    {
+      "type": "warning",
+      "content": "Setting `allowUnverifiedPlugins: false` blocks local ad-hoc plugins that have not passed enterprise security reviews."
+    }
+  ]
+}

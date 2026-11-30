@@ -3,28 +3,28 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Course Introduction & OCI Architecture",
-      "file": "modules/01-1-course-introduction-oci-architecture.json"
+      "title": "1. Zero-Trust Workstation Threat Modeling",
+      "file": "modules/01-1-zero-trust-workstation-threat-modeling.json"
     },
     {
       "id": "2",
-      "title": "2. Docker & Podman Setup for Host Isolation",
-      "file": "modules/02-2-docker-podman-setup-for-secure-host-isolation.json"
+      "title": "2. Rootless OCI Sandboxing with agy-box",
+      "file": "modules/02-2-rootless-oci-sandboxing-agy-box.json"
     },
     {
       "id": "3",
-      "title": "3. Local Workspace Sandboxing with Distrobox",
-      "file": "modules/03-3-local-workspace-sandboxing-with-distrobox.json"
+      "title": "3. Devcontainers Enterprise Standardization",
+      "file": "modules/03-3-devcontainers-enterprise-standardization.json"
     },
     {
       "id": "4",
-      "title": "4. Secure Devcontainers Environments",
-      "file": "modules/04-4-secure-devcontainers-environments.json"
+      "title": "4. Corporate Proxy Chaining & Custom CA Certificates",
+      "file": "modules/04-4-corporate-proxy-and-custom-ca-integration.json"
     },
     {
       "id": "5",
-      "title": "5. Network Segregation & Loop Control",
-      "file": "modules/05-5-agent-firewalling-network-segregation-loop-control.json"
+      "title": "5. Hardened Sandbox Certification Capstone & Assessment",
+      "file": "modules/05-5-hardened-sandbox-certification-capstone.json"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "id": "1",
+  "title": "1. Zero-Trust Workstation Threat Modeling",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-331: Hardened Dev Sandboxes & Agent Containers"
+    },
+    {
+      "type": "p",
+      "content": "Autonomous agents execute shell commands, edit files, and download dependencies. In enterprise environments, this activity must be contained inside isolated developer sandboxes to prevent host compromise and credential exfiltration."
+    },
+    {
+      "type": "h2",
+      "content": "Workstation Threat Vectors"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Host Escape**: Agents executing unconstrained shell code that compromises the host OS.",
+        "**Credential Harvesting**: Untrusted scripts accessing host `~/.ssh/`, `~/.aws/`, or cloud keyrings.",
+        "**Lateral Movement**: Malicious packages exploiting local network privileges."
+      ]
+    }
+  ]
+}

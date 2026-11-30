@@ -1,0 +1,35 @@
+{
+  "id": "5",
+  "title": "5. Hardened Sandbox Certification Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-331 Capstone & Assessment"
+    },
+    {
+      "type": "p",
+      "content": "In this capstone, you build, test, and verify an air-gapped container sandbox under enterprise proxy constraints."
+    },
+    {
+      "type": "h2",
+      "content": "Verification Checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Rootless Podman sandbox operational with all capabilities dropped.",
+        "Zero host credential leakage confirmed via permission tests.",
+        "Corporate proxy routing and custom CA certificate validation verified."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Why should developer workstations drop all Linux capabilities (`--cap-drop=ALL`) when running agent containers?\n- A) To reduce memory consumption\n- B) To eliminate potential privilege escalation vectors inside the container\n- C) To make Docker run faster\n- D) To allow anonymous access\n\nFeedback: Option B is correct. Dropping all capabilities prevents container breakouts and system tampering."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "1",
+  "title": "1. Antigravity 2.0 Interface Landscape",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-102: Antigravity 2.0 UI, agy CLI & Basics"
+    },
+    {
+      "type": "p",
+      "content": "Antigravity 2.0 offers three coordinated developer surfaces: the standalone visual desktop application, the lightweight agy terminal CLI, and the VS Code extension."
+    },
+    {
+      "type": "h2",
+      "content": "Surface Comparison Matrix"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Desktop Application**: Visual kanban boards, live browser recording playback, multi-agent timelines.",
+        "**agy CLI**: Ultra-fast terminal TUI, low resource overhead, ideal for headless SSH and scripting.",
+        "**VS Code Extension**: Inline code diffing, side-by-side agent co-authoring, and editor integration."
+      ]
+    },
+    {
+      "type": "info",
+      "content": "In this course, you will master: `/add-dir`, `/codesearch`, `/open`, `/copy`, `/statusline`, `/keybindings`, `/title`, and `/voice`."
+    }
+  ]
+}

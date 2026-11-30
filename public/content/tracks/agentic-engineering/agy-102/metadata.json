@@ -1,24 +1,24 @@
 {
   "course_id": "agy-102",
-  "title": "AGY-102: The UI Landscape & Selection (L100)",
-  "version": "0.1.0",
+  "title": "AGY-102: Antigravity 2.0 UI, agy CLI & Basics",
+  "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "This course provides a comprehensive comparative tour of Google Antigravity's three main command interfaces: the standalone visual board (antigravity), the lightweight command line interface (agy), and the agent-integrated workspace editor (antigravity-ide). Learners will explore the design philosophy, target use cases, configuration setups, and selection workflows for each UI surface, culminating in a clear understanding of how to seamlessly coordinate across all three for peak agentic productivity.",
+  "description": "Tour Antigravity 2.0 across the desktop app, terminal agy CLI, and IDE extensions. Master multi-directory workspaces, fast codebase search, editor integration, status line, and voice commands.",
   "features": [
     {
-      "icon": "🧭",
-      "title": "Comparative Interface Tour",
-      "description": "Master the functional differences between the CLI, Standalone UI, and IDE integration."
+      "icon": "🖥️",
+      "title": "Interface Landscape",
+      "description": "Select the right Antigravity 2.0 surface for your workflow."
     },
     {
-      "icon": "🛠️",
-      "title": "Practical CLI Pipes & Scripts",
-      "description": "Learn to execute high-velocity batch tasks, folder queries, and CLI integration workflows using the native agy command line."
+      "icon": "🔍",
+      "title": "Multi-Dir Navigation & Search",
+      "description": "Master /add-dir, /codesearch, and /open for rapid cross-repo exploration."
     },
     {
-      "icon": "🔄",
-      "title": "Cross-Interface Interoperability",
-      "description": "Understand how the three interfaces synchronize under the hood to enable seamless workflow transitions."
+      "icon": "🎙️",
+      "title": "Customization & Voice",
+      "description": "Configure /statusline, /keybindings, /title, /copy, and /voice interaction."
     }
   ]
 }

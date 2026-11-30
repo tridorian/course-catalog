@@ -1,0 +1,37 @@
+{
+  "id": "2",
+  "title": "2. Granular Permissions Management with /permissions",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "Managing Tool Permissions with /permissions"
+    },
+    {
+      "type": "p",
+      "content": "Launch the interactive permissions manager overlay with `/permissions` to audit and edit security policies."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "content": "/permissions"
+    },
+    {
+      "type": "h2",
+      "content": "Permission Rule Syntax"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`command(git)`: Allow commands starting with `git` (e.g., `git status`, `git diff`).",
+        "`read_file(/workspace/**)`: Permit reading any file inside the workspace.",
+        "`write_file(/workspace/src/**)`: Permit writing only within the `src/` directory.",
+        "`read_url(github.com)`: Allow browser and HTTP access strictly to GitHub domains."
+      ]
+    },
+    {
+      "type": "warning",
+      "content": "Avoid wildcard rules like `command(*)` or `write_file(/**)`. Always apply least-privilege scoping."
+    }
+  ]
+}

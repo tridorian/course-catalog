@@ -1,0 +1,36 @@
+{
+  "id": "5",
+  "title": "5. Enterprise Plugin Packaging Capstone & Assessment",
+  "type": "lab",
+  "blocks": [
+    {
+      "type": "h1",
+      "content": "AGY-311 Review & Capstone Challenge"
+    },
+    {
+      "type": "p",
+      "content": "In this capstone, you package a full enterprise quality-gate plugin, validate it with the CLI, and distribute it to team workspaces."
+    },
+    {
+      "type": "h2",
+      "content": "Key Concepts Recap"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Defined skills, rules, hooks, subagents in `plugin.json`.",
+        "Validated syntax with `agy plugin validate`.",
+        "Imported external assets with `agy plugin import claude`.",
+        "Mastered `/plugin`, `/hooks`, `/agy-customizations`, and `/mcp-app-development`."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "Assessment"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Which CLI command validates that an Antigravity plugin adheres to schema and tool specifications?\n- A) agy test plugin\n- B) agy plugin validate <path>\n- C) npm test\n- D) git check-ref\n\nFeedback: Option B is correct. `agy plugin validate` audits manifest schemas, skill frontmatter, and hook scripts."
+    }
+  ]
+}
