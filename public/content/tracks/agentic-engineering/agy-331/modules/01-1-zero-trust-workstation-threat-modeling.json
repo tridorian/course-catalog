@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Zero-Trust Workstation Threat Modeling",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-331: Hardened Dev Sandboxes & Agent Containers"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1uJvINYLDB9kAYmhF3UV-y_txrNIckRbs33QxA5-q4o4/edit",
+      "title": "AGY-331 Course Slide Deck"
     },
     {
       "type": "p",

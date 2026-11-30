@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Enterprise Workspace Integration Architecture",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-203: Workspace MCP, 3rd-Party Marketplace & MCP Apps"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1Ly5hP48EsdWqECs22sKWgamD2vLWodx32WxdPOAGHYw/edit",
+      "title": "AGY-203 Course Slide Deck"
     },
     {
       "type": "p",

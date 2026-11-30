@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Google Workspace & Cloud Admin Console Navigation",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-341: Gemini Enterprise Admin: Team Controls & Rollout"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1U-JLDO484titM8lV-AUBMf4573VXJCvfcJ5SZZ0OgdQ/edit",
+      "title": "AGY-341 Course Slide Deck"
     },
     {
       "type": "p",

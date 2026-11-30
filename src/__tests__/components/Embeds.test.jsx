@@ -36,6 +36,16 @@ describe('Embeds Components', () => {
       const iframe = screen.getByTitle(customTitle);
       expect(iframe).toBeInTheDocument();
     });
+
+    it('converts YouTube links to embed URLs', () => {
+      render(<VideoEmbed url="https://www.youtube.com/watch?v=dQw4w9WgXcQ" title="Walkthrough" />);
+      expect(screen.getByTitle('Walkthrough')).toHaveAttribute('src', 'https://www.youtube.com/embed/dQw4w9WgXcQ');
+    });
+
+    it('renders a clean placeholder when url is empty or TBD', () => {
+      render(<VideoEmbed url="" title="Course Video" />);
+      expect(screen.getByText('Video Walkthrough Coming Soon')).toBeInTheDocument();
+    });
   });
 
   describe('SlideDeckEmbed', () => {

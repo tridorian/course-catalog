@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Multi-Agent Architectural Patterns",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-321: Multi-Agent Orchestration: Swarms & Workflows"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1elOU4IEeyuEEq6PVA6Mc9wh7WmnlWMjF-Uaj7ufRm2w/edit",
+      "title": "AGY-321 Course Slide Deck"
     },
     {
       "type": "p",

@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Enterprise Repository Governance Architecture",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-421: Guardrailed Architecture, CodeMender & Repo Rules"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1NjACbcPGPtGAyUdVfaL5hlItvDk4nEYEpQdA3bv6wcc/edit",
+      "title": "AGY-421 Course Slide Deck"
     },
     {
       "type": "p",

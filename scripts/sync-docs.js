@@ -314,13 +314,26 @@ async function syncCourse(docs, docId, targetTrackId, targetCourseId) {
              if (match) {
                blocks[index] = { type: 'video', url: match[2], title: match[1] };
              }
+          } else if (block.content.includes('youtube.com/watch') || block.content.includes('youtu.be/')) {
+             const match = block.content.match(/\[(.*?)\]\((https:\/\/(?:www\.)?(?:youtube\.com\/watch\?[^\s)]+|youtu\.be\/[^\s)]+))\)/);
+             if (match) {
+               blocks[index] = { type: 'video', url: match[2], title: match[1] };
+             }
           }
         }
       });
 
+      // Omit unfilled video/deck placeholder lines when syncing to student-facing JSON
+      const filteredBlocks = blocks.filter(b => !(
+        b.type === 'p' && (
+          b.content.includes('[Paste Google Drive or YouTube video link here') ||
+          b.content.includes('[Paste Google Slides link here')
+        )
+      ));
+
       modules.push({
         title: moduleName,
-        blocks
+        blocks: filteredBlocks
       });
     }
   }

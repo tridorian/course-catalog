@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PlayCircle, Presentation, Pencil, Copy, Check, X } from 'lucide-react';
+import { PlayCircle, Presentation, Pencil, Copy, Check, X, ExternalLink } from 'lucide-react';
 
 const isDev = import.meta.env.DEV;
 
@@ -88,31 +88,53 @@ const DevEditButton = ({ onClick }) => {
 export const VideoEmbed = ({ url, title = "Video Walkthrough", sourceFile }) => {
   const [showEdit, setShowEdit] = useState(false);
 
-  // Convert Google Drive share link to embed link
-  let embedUrl = url;
-  if (url.includes('drive.google.com')) {
-    embedUrl = url.replace(/\/view.*$/, '/preview').replace(/\/edit.*$/, '/preview');
+  const isPlaceholder = !url || url.trim() === '' || url.trim().startsWith('[') || url.trim().toUpperCase() === 'TBD';
+
+  // Convert Google Drive or YouTube share links to embed links
+  let embedUrl = url || '';
+  if (!isPlaceholder) {
+    if (embedUrl.includes('drive.google.com')) {
+      embedUrl = embedUrl.replace(/\/view.*$/, '/preview').replace(/\/edit.*$/, '/preview');
+    } else if (embedUrl.includes('youtube.com/watch')) {
+      const match = embedUrl.match(/[?&]v=([^&]+)/);
+      if (match) embedUrl = `https://www.youtube.com/embed/${match[1]}`;
+    } else if (embedUrl.includes('youtu.be/')) {
+      const match = embedUrl.match(/youtu\.be\/([^?&]+)/);
+      if (match) embedUrl = `https://www.youtube.com/embed/${match[1]}`;
+    }
   }
 
   return (
     <div className="my-6 rounded-xl overflow-hidden border border-border-main bg-panel shadow-2xl group relative">
       <DevEditButton onClick={() => setShowEdit(true)} />
-      {showEdit && <EmbedEditOverlay url={url} sourceFile={sourceFile} onClose={() => setShowEdit(false)} />}
+      {showEdit && <EmbedEditOverlay url={url || ''} sourceFile={sourceFile} onClose={() => setShowEdit(false)} />}
       <div className="bg-muted px-4 py-2 text-xs font-semibold text-accent-text flex justify-between items-center border-b border-border-main">
         <span className="flex items-center gap-2">
           <PlayCircle size={14} />
           {title.toUpperCase()}
         </span>
-        <span className="text-[10px] opacity-50 font-mono tracking-tighter">MP4 // DRIVE_STREAM</span>
+        <span className="text-[10px] opacity-50 font-mono tracking-tighter">
+          {isPlaceholder ? 'VIDEO // PLACEHOLDER' : 'MP4 // DRIVE_STREAM'}
+        </span>
       </div>
-      <div className="aspect-video w-full bg-black">
-        <iframe
-          src={embedUrl}
-          className="w-full h-full"
-          allow="autoplay"
-          title={title}
-        ></iframe>
-      </div>
+      {isPlaceholder ? (
+        <div className="aspect-video w-full bg-base/80 flex flex-col items-center justify-center p-6 text-center">
+          <PlayCircle size={40} className="text-accent-text opacity-40 mb-3" />
+          <p className="text-sm font-semibold text-main mb-1">Video Walkthrough Coming Soon</p>
+          <p className="text-xs text-text-muted font-mono max-w-md">
+            Add a Google Drive or YouTube video link in Module 1 of this course&apos;s Google Doc to enable the embedded player.
+          </p>
+        </div>
+      ) : (
+        <div className="aspect-video w-full bg-black">
+          <iframe
+            src={embedUrl}
+            className="w-full h-full"
+            allow="autoplay"
+            title={title}
+          ></iframe>
+        </div>
+      )}
     </div>
   );
 };
@@ -136,7 +158,20 @@ export const SlideDeckEmbed = ({ url, title = "Reference Slide Deck", sourceFile
           <Presentation size={14} />
           {title.toUpperCase()}
         </span>
-        <span className="text-[10px] opacity-50 font-mono tracking-tighter">GSLIDES // VIEW_MODE</span>
+        <span className="flex items-center gap-3">
+          {url && url.startsWith('http') && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[10px] font-mono text-accent-text hover:underline"
+              aria-label={`Open ${title} in new tab`}
+            >
+              OPEN DECK <ExternalLink size={10} />
+            </a>
+          )}
+          <span className="text-[10px] opacity-50 font-mono tracking-tighter">GSLIDES // VIEW_MODE</span>
+        </span>
       </div>
       <div className="aspect-[16/9] w-full bg-black">
         <iframe

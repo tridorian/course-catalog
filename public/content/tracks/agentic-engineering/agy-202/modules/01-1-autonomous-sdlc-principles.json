@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. High-Velocity Agentic SDLC Principles",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-202: agy CLI & Agentic SDLC Acceleration"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1Pb3Q3SO_flaksD32sw8LgFIMOx29EvlhvtiITIy1jog/edit",
+      "title": "AGY-202 Course Slide Deck"
     },
     {
       "type": "p",

@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Remote Execution & Hosted Agent Architecture",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-201: Antigravity 2.0 Remote, Hosted Agents & Automations"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/198ibumtVeaNobwwk71Tj4AKHMi5Y-oH7WFUzlYhgH-A/edit",
+      "title": "AGY-201 Course Slide Deck"
     },
     {
       "type": "p",

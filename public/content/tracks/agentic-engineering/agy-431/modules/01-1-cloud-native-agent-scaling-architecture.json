@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Cloud-Native Agent Scaling Architecture",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-431: GKE Agent Infrastructure, Gemma 4 & CI Scale"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1UIht6AQILMe5qkVYu4pThjmQQ5hB_jpsVlmVhJz-swY/edit",
+      "title": "AGY-431 Course Slide Deck"
     },
     {
       "type": "p",
