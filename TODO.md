@@ -119,12 +119,10 @@ This roadmap outlines the phased development of the platform, following a strict
 ---
 
 ## Upcoming / Needs Decision
-- [ ] **Harden `scripts/sync-docs.js` tab-title parsing:** Read full module titles from the tab body H1 rather than Google Docs' 47-char truncated `tabProperties.title` before running automated `Content Sync` against live Docs.
+- [x] **Harden `scripts/sync-docs.js` tab-title parsing:** Resolve full module titles from each tab's first non-truncated H1 and preserve existing manifest filenames during `Content Sync`.
+- [x] **Eliminate duplicate theme-proxy & redundant deploy manifests:** Removed `scripts/gemini_proxy.js`, `cloudbuild.yaml`, and `.cloud-run/service.yaml`.
+- [x] **Trim historical planning docs:** Removed `docs/prompts/`, `docs/architecture/`, and `docs/BATCH-API-LESSON-GENERATOR-PLAN.md`.
+- [x] **Split `AppContent.jsx`:** Extracted `CourseSidebar.jsx`, `CourseMap.jsx`, and `useCourseProgress.js`.
 - [ ] **Record & link Course Video Walkthroughs:** Drop Google Drive or YouTube links into the Module 1 `Video Walkthrough` placeholder of each Course Doc (`AGY-101`–`AGY-441`) so `VideoEmbed` lights up automatically.
 - [ ] **Modernize sibling ADK Development track (`adk-101`–`adk-404`):** Audit and refresh ADK courses + embed companion Google Slides decks in Module 1 (mirroring the AGY Flight School pattern).
-- [ ] **Optional Simplifications (awaiting approval):**
-  - Consolidate/prune `scripts/gemini_proxy.js` vs `functions/theme-proxy/` (avoid maintaining two copies of the theme proxy).
-  - Remove legacy `cloudbuild.yaml` & `.cloud-run/service.yaml` if GitHub Actions (`deploy-cloudrun.yml`) is the sole deploy path.
-  - Archive or trim historical phase prompt/planning docs (`docs/prompts/`, `docs/architecture/phase4_*`, `docs/BATCH-API-LESSON-GENERATOR-PLAN.md`).
-  - Consolidate `src/components/AppContent.jsx` (911 lines) into smaller focused modules (sidebar, progress hook, course map) when next touching UI features.
 

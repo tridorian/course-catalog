@@ -142,4 +142,56 @@ describe('sync-docs syncCourse', () => {
     expect(moduleObj.title).toBe('01-Course Introduction');
     expect(moduleObj.blocks[0].content).toBe('Welcome to the course!');
   });
+
+  it('should resolve truncated Google Docs tab titles from the first non-truncated H1', async () => {
+    const docData = {
+      tabs: [
+        {
+          tabProperties: { title: '[Config]' },
+          documentTab: {
+            body: {
+              content: [
+                mockParagraph('course_id: agy-421'),
+                mockParagraph('title: AGY-421: Guardrailed Architecture'),
+                mockParagraph('status: Active')
+              ]
+            }
+          }
+        },
+        {
+          tabProperties: { title: '[Intro]' },
+          documentTab: {
+            body: {
+              content: [
+                mockParagraph('# [Intro]', 'HEADING_1'),
+                mockParagraph('Governance overview.')
+              ]
+            }
+          }
+        },
+        {
+          tabProperties: { title: '[2. Codifying Architectural Standards in AGENT...]' },
+          documentTab: {
+            body: {
+              content: [
+                mockParagraph('# [2. Codifying Architectural Standards in AGENT...]', 'HEADING_1'),
+                mockParagraph('2. Codifying Architectural Standards in AGENTS.md', 'HEADING_1'),
+                mockParagraph('Define repo rules clearly.')
+              ]
+            }
+          }
+        }
+      ]
+    };
+
+    mockDocs.documents.get.mockResolvedValue({ data: docData });
+    fs.existsSync.mockReturnValue(false);
+
+    await syncCourse(mockDocs, 'doc-421', 'agentic-engineering', 'agy-421');
+
+    const moduleWrite = fs.writeFileSync.mock.calls.find(call => call[0].includes('codifying-architectural-standards-in-agents-md.json'));
+    expect(moduleWrite).toBeDefined();
+    const moduleObj = JSON.parse(moduleWrite[1]);
+    expect(moduleObj.title).toBe('2. Codifying Architectural Standards in AGENTS.md');
+  });
 });

@@ -298,8 +298,21 @@ async function syncCourse(docs, docId, targetTrackId, targetCourseId) {
     } else if (title === '[Intro]') {
       intro = parseIntroTab(content);
     } else if (title.startsWith('[') && title.endsWith(']')) {
-      const moduleName = title.slice(1, -1);
+      let moduleName = title.slice(1, -1);
       const blocks = parseTabContent(content);
+
+      // If Google Docs tab title was truncated at 47 chars ("..."), resolve the full
+      // title from the first non-truncated H1 heading inside the tab body.
+      if (moduleName.endsWith('...')) {
+        const cleanHeading = blocks.find(b => {
+          if (b.type !== 'h1' || !b.content) return false;
+          const stripped = b.content.replace(/^#\s*/, '').replace(/^\[(.*)\]$/, '$1').trim();
+          return stripped.length > 0 && !stripped.endsWith('...');
+        });
+        if (cleanHeading) {
+          moduleName = cleanHeading.content.replace(/^#\s*/, '').replace(/^\[(.*)\]$/, '$1').trim();
+        }
+      }
       
       // Clean up slides/video from paragraphs if they should be their own blocks
       blocks.forEach((block, index) => {
@@ -365,16 +378,32 @@ async function syncCourse(docs, docId, targetTrackId, targetCourseId) {
   const metadataPath = path.join(courseDir, 'metadata.json');
   updateFileIfChanged(metadataPath, JSON.stringify(metadata, null, 2));
 
+  // Preserve existing module filenames when syncing truncated tab titles
+  const manifestPath = path.join(courseDir, 'manifest.json');
+  let existingManifestModules = [];
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (Array.isArray(parsed.modules)) existingManifestModules = parsed.modules;
+    } catch {
+      // Ignore malformed existing manifest
+    }
+  }
+
   // Write modules
   const manifestModules = [];
   modules.forEach((mod, index) => {
     const id = (index + 1).toString();
-    const fileName = `${id.padStart(2, '0')}-${mod.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+    const existingMod = existingManifestModules.find(m => String(m.id) === id);
+    const resolvedTitle = mod.title.endsWith('...') && existingMod?.title ? existingMod.title : mod.title;
+    const fileName = existingMod?.file
+      ? path.basename(existingMod.file)
+      : `${id.padStart(2, '0')}-${resolvedTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.json`;
     const modulePath = path.join(modulesDir, fileName);
     
     const moduleData = {
       id,
-      title: mod.title,
+      title: resolvedTitle,
       type: classifyModule(mod.blocks),
       blocks: mod.blocks
     };
@@ -383,7 +412,7 @@ async function syncCourse(docs, docId, targetTrackId, targetCourseId) {
     
     manifestModules.push({
       id,
-      title: mod.title,
+      title: resolvedTitle,
       file: `modules/${fileName}`
     });
   });
@@ -393,7 +422,6 @@ async function syncCourse(docs, docId, targetTrackId, targetCourseId) {
     metadata: 'metadata.json',
     modules: manifestModules
   };
-  const manifestPath = path.join(courseDir, 'manifest.json');
   updateFileIfChanged(manifestPath, JSON.stringify(manifest, null, 2));
 
   // Update track.json
