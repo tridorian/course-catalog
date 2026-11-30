@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Enterprise Financial Governance & Quota Management",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-441: Enterprise AI Governance: Quotas, Audit & Compliance"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1g3nm-uN_MCLGSJeZ2l96JdF26_Tju2_ndPFu3KTBpIg/edit",
+      "title": "AGY-441 Course Slide Deck"
     },
     {
       "type": "p",

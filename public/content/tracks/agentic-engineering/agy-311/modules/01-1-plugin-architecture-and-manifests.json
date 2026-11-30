@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Plugin Architecture & plugin.json Manifests",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-311: Custom Enterprise Antigravity Plugins"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1Ny5P7Zc1svs_wYgYMfKMVYDXCf_GNBkIiUc0XTbkEfg/edit",
+      "title": "AGY-311 Course Slide Deck"
     },
     {
       "type": "p",

@@ -26,6 +26,25 @@ describe('ModuleRenderer', () => {
     expect(screen.getByText('Presentation notes')).toBeInTheDocument();
   });
 
+  it('renders a presentation module with blocks (slide deck + overview + quiz)', () => {
+    const moduleData = {
+      type: 'presentation',
+      title: 'AGY-101 Intro',
+      blocks: [
+        { type: 'h1', content: 'AGY-101 Course Intro' },
+        { type: 'slides', url: 'https://docs.google.com/presentation/d/abc123/edit', title: 'AGY-101 Course Slide Deck' },
+        { type: 'p', content: 'Welcome to Flight School.' }
+      ]
+    };
+    render(<ModuleRenderer module={moduleData} />);
+    expect(screen.getByText('AGY-101 Course Intro')).toBeInTheDocument();
+    expect(screen.getByTitle('AGY-101 Course Slide Deck')).toHaveAttribute(
+      'src',
+      'https://docs.google.com/presentation/d/abc123/embed?start=false&loop=false&delayms=3000'
+    );
+    expect(screen.getByText('Welcome to Flight School.')).toBeInTheDocument();
+  });
+
   it('renders a resource module correctly', () => {
     const moduleData = {
       type: 'resource',

@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Workspace Security Architecture & Boundaries",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-103: Workspace Security, Permissions & Browser QA"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1AoBei2szEABuPXWrKPWmRta-XIxDXv_FfVxOoI7pwkE/edit",
+      "title": "AGY-103 Course Slide Deck"
     },
     {
       "type": "p",

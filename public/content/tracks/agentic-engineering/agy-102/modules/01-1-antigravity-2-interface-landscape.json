@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Antigravity 2.0 Interface Surfaces",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-102: Antigravity 2.0 UI, agy CLI & Basics"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1FjPqyj9BaCQjxzAALIs5ke0v3a_de3Se-ZfV_dbq7cA/edit",
+      "title": "AGY-102 Course Slide Deck"
     },
     {
       "type": "p",

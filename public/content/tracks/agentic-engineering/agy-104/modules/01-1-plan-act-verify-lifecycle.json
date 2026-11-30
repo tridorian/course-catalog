@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. The Plan-Act-Verify Engineering Lifecycle",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-104: Plan, Act, Verify & Context Mastery"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/135MqABKinEmEMthPsUNs4Jy7lIT_FtwgWwHo8EIcVhs/edit",
+      "title": "AGY-104 Course Slide Deck"
     },
     {
       "type": "p",

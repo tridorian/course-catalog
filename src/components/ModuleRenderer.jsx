@@ -16,6 +16,13 @@ const ModuleRenderer = ({ module, sourceFile, onQuizPassed }) => {
           ) : module.url ? (
             <VideoEmbed url={module.url} title={module.title} sourceFile={sourceFile} />
           ) : null}
+          {Array.isArray(module.blocks) && module.blocks.length > 0 && (
+            <ContentRenderer
+              blocks={replaceQuizWithWidget(module.blocks)}
+              sourceFile={sourceFile}
+              onQuizPassed={onQuizPassed}
+            />
+          )}
           {module.notes && (
             <div className="mt-8 bg-muted p-6 rounded-xl border border-border-main">
               <h2 className="text-xl font-bold text-accent-text mb-4">Notes & Transcript</h2>

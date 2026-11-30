@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. MCP Protocol Specification & Transport Layers",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-411: Custom MCP Servers & ADK Backend Agents"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/15RKcT2O6_Ac-VJXWY3CERT3LtBP9u1hvbPX2KQcXnF8/edit",
+      "title": "AGY-411 Course Slide Deck"
     },
     {
       "type": "p",

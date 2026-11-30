@@ -1,11 +1,16 @@
 {
   "id": "1",
   "title": "1. Course Introduction & Antigravity Architecture",
-  "type": "lab",
+  "type": "presentation",
   "blocks": [
     {
       "type": "h1",
       "content": "AGY-101: Setup, ADC Auth & First Activation"
+    },
+    {
+      "type": "slides",
+      "url": "https://docs.google.com/presentation/d/1lMNW-s9igH7TUwfc_d8-VrQiN5jCd35CycdYQZmnLRA/edit",
+      "title": "AGY-101 Course Slide Deck"
     },
     {
       "type": "p",
