@@ -107,3 +107,22 @@ This roadmap outlines the phased development of the platform, following a strict
 - [x] Resolve legacy Antigravity version constraint limitation (update v1.23.2 or lower checks to support v1.23.2+ and sync with agy-easy-install), integrate automated question & option consistency validation in catalog builder, and prune unreferenced legacy modules.
 - [x] Option B: Drive-to-UI Catalog Sync Pipeline (`repository_dispatch` trigger in `content-sync.yml`, secure backend `/sync-catalog` proxy dispatch endpoint in `theme-proxy` & `gemini_proxy.js`, and Admin Panel rich sync card with live workflow link & fallback).
 
+---
+
+## Phase 5: Antigravity Flight School (15-Course Rollout & Repo Hygiene)
+- [x] Modernize Agentic Engineering track to 15 modular L100–L400 courses (`agy-101`–`agy-441`), adding Track D Enterprise Admin (`agy-341`, `agy-441`) and 3rd-party MCP / 109 Plugin Marketplace / Interactive MCP Apps (`SEP-1865`) coverage in `agy-203`.
+- [x] Sync all 15 Google Docs (7 native tabs, `status: Active`, permanent `docId`s preserved) and upload all 15 native Google Slides course decks (permanent `slideId`s recorded in `scripts/sync-config.json`).
+- [x] Fix 1-year browser HTTP caching on `*.json` course manifests (`nginx.conf` + `contentLoader.js` `cache: 'no-cache'`).
+- [x] Embed interactive Google Slides Deck Viewer (`SlideDeckEmbed`) in Module 1 of all 15 AGY courses, fix `ModuleRenderer` block rendering for `presentation` modules, and add YouTube/Drive video embed & placeholder support.
+- [x] Purge all legacy Jules workflows/scripts/docs, `scratch/` artifacts, stale `critique.md`/`retort.md` drafts, unused legacy `app.js`, and one-off migration scripts; prune merged/stale Git branches.
+
+---
+
+## Upcoming / Needs Decision
+- [x] **Harden `scripts/sync-docs.js` tab-title parsing:** Resolve full module titles from each tab's first non-truncated H1 and preserve existing manifest filenames during `Content Sync`.
+- [x] **Eliminate duplicate theme-proxy & redundant deploy manifests:** Removed `scripts/gemini_proxy.js`, `cloudbuild.yaml`, and `.cloud-run/service.yaml`.
+- [x] **Trim historical planning docs:** Removed `docs/prompts/`, `docs/architecture/`, and `docs/BATCH-API-LESSON-GENERATOR-PLAN.md`.
+- [x] **Split `AppContent.jsx`:** Extracted `CourseSidebar.jsx`, `CourseMap.jsx`, and `useCourseProgress.js`.
+- [ ] **Record & link Course Video Walkthroughs:** Drop Google Drive or YouTube links into the Module 1 `Video Walkthrough` placeholder of each Course Doc (`AGY-101`–`AGY-441`) so `VideoEmbed` lights up automatically.
+- [ ] **Modernize sibling ADK Development track (`adk-101`–`adk-404`):** Audit and refresh ADK courses + embed companion Google Slides decks in Module 1 (mirroring the AGY Flight School pattern).
+

@@ -11,7 +11,7 @@ export default defineConfig({
   ],
   esbuild: {
     loader: 'jsx',
-    include: /app\.js$|src\/.*\.jsx?$/,
+    include: /src\/.*\.jsx?$/,
     exclude: [],
   },
   optimizeDeps: {

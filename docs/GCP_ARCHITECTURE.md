@@ -51,7 +51,7 @@ The single-document-with-tabs approach is fully supported by the Google Docs API
 
 ## 6. AI-Driven Updates & Sync Orchestration
 
-To streamline the maintenance and generation of course content, the sync process will be designed to be triggered autonomously by AI agents (e.g., Jules or AGY).
+To streamline the maintenance and generation of course content, the sync process is designed to be triggered autonomously by Google Antigravity (`agy`) agents and GitHub Actions.
 
 *   **Cloud Function / Webhook:** The sync engine will expose a secure Cloud Function endpoint.
 *   **MCP Integration:** We will create an MCP (Model Context Protocol) server wrapping this endpoint.

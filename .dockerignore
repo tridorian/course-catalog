@@ -7,7 +7,4 @@ dist
 *.log
 *.md
 cache
-scratch
 docs
-jules_sessions_raw.txt
-jules_sessions_updated.txt

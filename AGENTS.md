@@ -152,17 +152,6 @@ The following files must be kept in sync with code changes:
 
 ## 4. Development Workflow
 
-### Configuring Jules Environment Setup
-
-Jules runs codebase tasks within an isolated VM. To optimize VM startup times and cache dependencies (like `puppeteer` for screenshots), use the provided setup script:
-
-1. Go to the codebase configuration on the **Jules Web Interface** (https://jules.google).
-2. Set the **Initial Setup** command field to:
-   ```bash
-   ./scripts/setup-jules.sh
-   ```
-3. Click **Run and Snapshot** to validate the script and create a cached environment snapshot.
-
 ### Starting the Dev Server
 
 ```bash
@@ -292,9 +281,7 @@ The app uses `BrowserRouter` (for Google Cloud Run deployment):
 
 4. **Test mock manifests** — When writing tests, the mock manifest must use `file` (not `path`) for module entries to match what `App.jsx` reads: `mod.file`.
 
-5. **Google Drive Document Duplication** — The course doc creation scripts (`create-course-docs.js` and `create-adk-docs.js`) originally queried only the top-level track folder. If `reorganize-drive.js` had moved a course document to its level subfolder (e.g. `L100`), the creation scripts would fail to find it, causing duplicates to be created in the top-level folder. Both scripts now check Drive by ID first (from `sync-config.json`) and fallback to checking both the track folder and its subfolders by name.
-
-6. **Triggering Jules on GitHub Issues** — Natively, the Jules GitHub app listens for the **`jules` label** on issues rather than comment tags. Alternatively, teams can configure custom workflows using GitHub Actions to trigger Jules on `@jules` comment tags. See the comprehensive [Jules Integration & Triggering Guide](file:///var/home/wtg/Repos/course-catalog/docs/JULES.md) for setup instructions.
+5. **Permanent Google Drive Document & Slide IDs** — All 15 Agentic Engineering courses (`agy-101`–`agy-441`) and 16 ADK courses map to permanent `docId` (and `slideId`) entries in `scripts/sync-config.json`. Always update existing Google Docs and Google Slides **in place** via `gwscli` rather than uploading duplicate files.
 
 ---
 
@@ -303,10 +290,10 @@ The app uses `BrowserRouter` (for Google Cloud Run deployment):
 | Phase | Status | Description |
 |-------|--------|-------------|
 | 1: Core Hierarchy | ✅ Complete | 4-tier content loading + schema validation |
-| 2: Multi-Type Modules | ✅ Complete | Lab, Presentation, Resource renderers |
+| 2: Multi-Type Modules | ✅ Complete | Lab, Presentation (Slides/Video), Resource renderers |
 | 3: Dynamic Navigation | ✅ Complete | Deep linking, breadcrumbs, course map |
-| Bug Fix: Navigation | ✅ Complete | ID type mismatch + multi-course support |
-| 4: State Persistence & Auth | ✅ Complete | Google Identity Services, session persistence, 20% preview gating, Drive sync |
-| Maintenance | 🔲 Ongoing | A11y, search, track-level index |
+| 4: State Persistence & Auth | ✅ Complete | Google Identity Services, Drive progress sync, 20% preview gating |
+| 5: Flight School & Hygiene | ✅ Complete | 15-course AGY L100–L400 catalog, Track D Admin, Module 1 embedded Slide Deck Viewer, JSON cache revalidation, Jules & dead-code purge |
+| Next | 🔲 Planned | See `TODO.md` for upcoming simplification & video walkthrough items |
 
 See [TODO.md](./TODO.md) for the detailed checklist.
