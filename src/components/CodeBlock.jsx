@@ -13,7 +13,7 @@ const highlightCode = (code, lang) => {
       // Comments
       .replace(/(^|[^:])(#.*)$/gm, '$1<span class="text-zinc-500 font-normal">$2</span>')
       // Command prefixes/executables
-      .replace(/\b(npm|npx|node|git|cd|mkdir|rm|cp|mv|sudo|apt|curl|wget|docker|gcloud|jules|python|python3|pip|cat|grep|ls|chmod)\b/g, '<span class="text-sky-400 font-bold">$1</span>')
+      .replace(/\b(npm|npx|node|git|cd|mkdir|rm|cp|mv|sudo|apt|curl|wget|docker|gcloud|agy|gwscli|python|python3|pip|cat|grep|ls|chmod)\b/g, '<span class="text-sky-400 font-bold">$1</span>')
       // Subcommands/arguments
       .replace(/\b(install|run|start|dev|build|test|commit|push|pull|checkout|clone|status|add|init|deploy|auth|login|new|config|save)\b/g, '<span class="text-emerald-400">$1</span>');
   }
