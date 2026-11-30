@@ -18,7 +18,7 @@
     {
       "type": "list",
       "items": [
-        "**Stage 1: Pilot & Lighthouse Teams (Weeks 1-4)**: Deploy to 25 high-performing engineers on greenfield services; establish baseline productivity metrics.",
+        "**Stage 1: Pilot & Lighthouse Teams (Weeks 1-4)**: Deploy to 25 high-performing engineers on greenfield services and establish baseline productivity metrics.",
         "**Stage 2: Champion Network Enablement (Weeks 5-8)**: Train 2 Champions per engineering department on advanced prompt design, debugging, and governance.",
         "**Stage 3: Multi-BU Expansion (Weeks 9-16)**: Scale across business units with automated quota provisioning and department cost centers.",
         "**Stage 4: Institutional Governance (Weeks 17+)**: Quarterly review of Model Armor policies, BigQuery ROI dashboards, and SOC 2 evidence packages."

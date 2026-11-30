@@ -18,15 +18,15 @@
     {
       "type": "list",
       "items": [
-        "`/help` — Display commands, shortcuts, and key navigation.",
-        "`/antigravity-guide` — Query official Antigravity documentation.",
-        "`/config` — Open interactive settings editor overlay.",
-        "`/model` — Switch preferred reasoning models.",
-        "`/effort` — Tune active model reasoning effort level.",
-        "`/credits` — View available AI balance and billing status.",
-        "`/usage` — Check active model token quotas and consumption.",
-        "`/changelog` — Inspect interactive release notes and new features.",
-        "`/logout` — Disconnect profile and purge credentials from keyring."
+        "`/help`: Display commands, shortcuts, and key navigation.",
+        "`/antigravity-guide`: Query official Antigravity documentation.",
+        "`/config`: Open interactive settings editor overlay.",
+        "`/model`: Switch preferred reasoning models.",
+        "`/effort`: Tune active model reasoning effort level.",
+        "`/credits`: View available AI balance and billing status.",
+        "`/usage`: Check active model token quotas and consumption.",
+        "`/changelog`: Inspect interactive release notes and new features.",
+        "`/logout`: Disconnect profile and purge credentials from keyring."
       ]
     },
     {

@@ -8,7 +8,7 @@
     {
       "icon": "🏢",
       "title": "Admin Console & WIF SSO",
-      "description": "Provision Gemini Enterprise seats and configure seamless WIF/ADC identity federation."
+      "description": "Provision Gemini Enterprise seats and configure direct WIF/ADC identity federation."
     },
     {
       "icon": "🛡️",

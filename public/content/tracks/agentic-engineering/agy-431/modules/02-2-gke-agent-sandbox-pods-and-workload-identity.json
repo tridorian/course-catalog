@@ -9,7 +9,7 @@
     },
     {
       "type": "p",
-      "content": "Leverage Google Kubernetes Engine (GKE) with gVisor (`sandbox.gke.io/runtime: gvisor`) and Workload Identity Federation for multi-tenant agent execution."
+      "content": "Use Google Kubernetes Engine (GKE) with gVisor (`sandbox.gke.io/runtime: gvisor`) and Workload Identity Federation for multi-tenant agent execution."
     },
     {
       "type": "code",

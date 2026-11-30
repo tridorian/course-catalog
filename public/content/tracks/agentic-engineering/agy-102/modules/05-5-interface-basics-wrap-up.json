@@ -18,14 +18,14 @@
     {
       "type": "list",
       "items": [
-        "`/add-dir <path>` — Add directories to active workspace.",
-        "`/codesearch <query>` — Fast workspace-wide regex/keyword code search.",
-        "`/open <path>` — Open file in default system editor.",
-        "`/copy [n|btw]` — Copy response or side query to clipboard.",
-        "`/statusline` — Configure status bar visual metrics.",
-        "`/keybindings` — Customize shortcut bindings.",
-        "`/title [on|off]` — Toggle dynamic terminal tab titles.",
-        "`/voice [live|dictate]` — Hands-free spoken interaction."
+        "`/add-dir <path>`: Add directories to active workspace.",
+        "`/codesearch <query>`: Fast workspace-wide regex/keyword code search.",
+        "`/open <path>`: Open file in default system editor.",
+        "`/copy [n|btw]`: Copy response or side query to clipboard.",
+        "`/statusline`: Configure status bar visual metrics.",
+        "`/keybindings`: Customize shortcut bindings.",
+        "`/title [on|off]`: Toggle dynamic terminal tab titles.",
+        "`/voice [live|dictate]`: Hands-free spoken interaction."
       ]
     },
     {

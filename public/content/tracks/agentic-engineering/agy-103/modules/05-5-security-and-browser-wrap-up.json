@@ -18,10 +18,10 @@
     {
       "type": "list",
       "items": [
-        "`/permissions` — Interactive permissions and security rule editor.",
-        "`/browser <task>` — Delegate web browsing, testing, and debugging to browser subagent.",
-        "`/tasks` — Monitor and manage background shell processes.",
-        "`/generative_ui` — Generate interactive web widgets, diagrams, and dashboards."
+        "`/permissions`: Interactive permissions and security rule editor.",
+        "`/browser <task>`: Delegate web browsing, testing, and debugging to browser subagent.",
+        "`/tasks`: Monitor and manage background shell processes.",
+        "`/generative_ui`: Generate interactive web widgets, diagrams, and dashboards."
       ]
     },
     {

@@ -9,7 +9,7 @@
     },
     {
       "type": "p",
-      "content": "Write unambiguous, testable constraints in `AGENTS.md` (or `.gemini.md`) to guide autonomous agents."
+      "content": "Write unambiguous, testable constraints in `AGENTS.md` to guide autonomous agents."
     },
     {
       "type": "code",

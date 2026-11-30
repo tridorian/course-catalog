@@ -18,10 +18,10 @@
     {
       "type": "list",
       "items": [
-        "`/remote-control [on|off]` — Toggle cryptographic remote pairing for terminal sessions.",
-        "`/automation` — Interactive hosted automation designer in Antigravity App.",
-        "`/schedule <when> <task>` — One-shot timer or recurring cron schedule.",
-        "`/fork` — Clone conversation thread into a new parallel branch."
+        "`/remote-control [on|off]`: Toggle cryptographic remote pairing for terminal sessions.",
+        "`/automation`: Interactive hosted automation designer in Antigravity App.",
+        "`/schedule <when> <task>`: One-shot timer or recurring cron schedule.",
+        "`/fork`: Clone conversation thread into a new parallel branch."
       ]
     },
     {

@@ -3,7 +3,7 @@
   "title": "AGY-104: Plan, Act, Verify & Context Mastery",
   "version": "2.0.0",
   "author": "tridorian Labs & Google Cloud",
-  "description": "Master the Plan-Act-Verify lifecycle. Run structured interviews with /grill-me, inspect implementation artifacts and visual diffs, leverage /btw background queries, and control token context.",
+  "description": "Master the Plan-Act-Verify lifecycle. Run structured interviews with /grill-me, inspect implementation artifacts and visual diffs, use /btw background queries, and control token context.",
   "features": [
     {
       "icon": "📋",

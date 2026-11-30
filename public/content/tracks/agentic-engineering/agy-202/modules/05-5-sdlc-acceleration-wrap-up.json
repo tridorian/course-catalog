@@ -18,11 +18,11 @@
     {
       "type": "list",
       "items": [
-        "`/goal <objective>` — Autonomous goal execution until verified complete.",
-        "`/boost <task>` — Deep multi-agent reasoning for complex bugs.",
-        "`/diff` — Interactive workspace change viewer.",
-        "`/rewind` — Conversation and code rollback.",
-        "`/learn [instruction]` — Persist corrections into workspace rules and skills."
+        "`/goal <objective>`: Autonomous goal execution until verified complete.",
+        "`/boost <task>`: Deep multi-agent reasoning for complex bugs.",
+        "`/diff`: Interactive workspace change viewer.",
+        "`/rewind`: Conversation and code rollback.",
+        "`/learn [instruction]`: Persist corrections into workspace rules and skills."
       ]
     },
     {

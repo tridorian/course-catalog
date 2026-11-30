@@ -31,7 +31,7 @@
     },
     {
       "type": "p",
-      "content": "Codify repository constraints into `AGENTS.md` (or `.gemini.md`) so all agents follow organizational standards automatically."
+      "content": "Codify repository constraints into `AGENTS.md` so all agents follow organizational standards automatically."
     }
   ]
 }

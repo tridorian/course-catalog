@@ -36,7 +36,7 @@
     {
       "id": "agy-104",
       "title": "AGY-104: Plan, Act, Verify & Context Mastery",
-      "description": "Master the Plan-Act-Verify lifecycle. Run structured interviews with /grill-me, inspect implementation artifacts and visual diffs, leverage /btw background queries, and control token context.",
+      "description": "Master the Plan-Act-Verify lifecycle. Run structured interviews with /grill-me, inspect implementation artifacts and visual diffs, use /btw background queries, and control token context.",
       "modules": 5,
       "icon": "GitMerge",
       "level": "L100",
@@ -65,13 +65,13 @@
     },
     {
       "id": "agy-203",
-      "title": "AGY-203: GA Google Workspace MCP, gwscli & google/skills",
-      "description": "Integrate Google Workspace using the official gwscli, Model Context Protocol server configuration, all 9 GA /mcp/v1 endpoints, and production Agent Skills over MCP.",
+      "title": "AGY-203: Workspace MCP, 3rd-Party Marketplace & MCP Apps",
+      "description": "Integrate Google Workspace (9 GA /mcp/v1 endpoints, gwscli), 3rd-party MCP servers, 109 Plugin Marketplace partners (81 3P), interactive MCP Apps (SEP-1865), and google/skills.",
       "modules": 5,
       "icon": "Code",
       "level": "L200",
       "duration": 90,
-      "tags": ["Integrations", "MCP", "gwscli", "Google Workspace"]
+      "tags": ["Integrations", "MCP", "Marketplace", "MCP Apps", "gwscli", "Google Workspace"]
     },
     {
       "id": "agy-311",
