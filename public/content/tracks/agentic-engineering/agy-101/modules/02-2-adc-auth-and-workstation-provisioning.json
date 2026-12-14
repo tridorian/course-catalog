@@ -1,8 +1,12 @@
 {
   "id": "2",
-  "title": "2. Google Cloud ADC Authentication & Grounded Guidance",
+  "title": "Workstation Provisioning & ADC Authentication",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [2. Google Cloud ADC Authentication & Grounded...]"
+    },
     {
       "type": "h1",
       "content": "Workstation Provisioning & ADC Authentication"
@@ -17,8 +21,13 @@
     },
     {
       "type": "code",
-      "language": "bash",
-      "content": "agy login\ngcloud auth application-default login\ngcloud config set project YOUR_ENTERPRISE_PROJECT_ID"
+      "content": "agy login && gcloud auth application-default login",
+      "language": "bash"
+    },
+    {
+      "type": "code",
+      "content": "gcloud config set project YOUR_ENTERPRISE_PROJECT_ID",
+      "language": "bash"
     },
     {
       "type": "p",
@@ -26,12 +35,17 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/help\n/antigravity-guide How do I configure ADC authentication in corporate environments?"
+      "content": "/help",
+      "language": "bash"
     },
     {
-      "type": "info",
-      "content": "The `/antigravity-guide` command queries official Antigravity documentation to provide grounded, authoritative answers directly inside your session."
+      "type": "code",
+      "content": "/antigravity-guide How do I configure ADC authentication in corporate environments?",
+      "language": "bash"
+    },
+    {
+      "type": "p",
+      "content": "Note: The `/antigravity-guide` command queries official Antigravity documentation to provide grounded, authoritative answers directly inside your session."
     },
     {
       "type": "h3",
@@ -39,7 +53,27 @@
     },
     {
       "type": "p",
-      "content": "Question 1: How does `/antigravity-guide` assist developers during setup?\n- A) It runs unverified web scraping queries.\n- B) It provides answers strictly grounded in official Google Antigravity technical documentation.\n- C) It resets the developer workstation.\n- D) It purchases cloud credits automatically.\n\nFeedback: Option B is correct. `/antigravity-guide` ensures answers are accurate and grounded in current docs."
+      "content": "Question 1: How does `/antigravity-guide` assist developers during setup?"
+    },
+    {
+      "type": "p",
+      "content": "- A) It runs unverified web scraping queries."
+    },
+    {
+      "type": "p",
+      "content": "- B) It provides answers strictly grounded in official Google Antigravity technical documentation."
+    },
+    {
+      "type": "p",
+      "content": "- C) It resets the developer workstation."
+    },
+    {
+      "type": "p",
+      "content": "- D) It purchases cloud credits automatically."
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. `/antigravity-guide` ensures answers are accurate and grounded in current docs."
     }
   ]
 }

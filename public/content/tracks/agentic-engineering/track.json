@@ -8,10 +8,15 @@
       "title": "AGY-101: Setup, ADC Auth & First Activation",
       "description": "Establish a hardened developer workstation, configure Google Cloud Application Default Credentials (ADC), navigate initial activation, and master core CLI settings and account commands.",
       "modules": 5,
-      "icon": "Download",
+      "icon": "BookOpen",
       "level": "L100",
       "duration": 60,
-      "tags": ["Foundations", "Setup", "Security", "ADC Auth"]
+      "tags": [
+        "Foundations",
+        "Setup",
+        "Security",
+        "ADC Auth"
+      ]
     },
     {
       "id": "agy-102",
@@ -21,7 +26,12 @@
       "icon": "Layout",
       "level": "L100",
       "duration": 45,
-      "tags": ["Foundations", "UI", "CLI", "Navigation"]
+      "tags": [
+        "Foundations",
+        "UI",
+        "CLI",
+        "Navigation"
+      ]
     },
     {
       "id": "agy-103",
@@ -31,7 +41,12 @@
       "icon": "FolderLock",
       "level": "L100",
       "duration": 60,
-      "tags": ["Foundations", "Security", "Permissions", "Browser"]
+      "tags": [
+        "Foundations",
+        "Security",
+        "Permissions",
+        "Browser"
+      ]
     },
     {
       "id": "agy-104",
@@ -41,7 +56,12 @@
       "icon": "GitMerge",
       "level": "L100",
       "duration": 75,
-      "tags": ["Foundations", "Planning", "Context", "Diff"]
+      "tags": [
+        "Foundations",
+        "Planning",
+        "Context",
+        "Diff"
+      ]
     },
     {
       "id": "agy-201",
@@ -51,7 +71,12 @@
       "icon": "Play",
       "level": "L200",
       "duration": 90,
-      "tags": ["Advanced", "Remote", "Automation", "Scheduling"]
+      "tags": [
+        "Advanced",
+        "Remote",
+        "Automation",
+        "Scheduling"
+      ]
     },
     {
       "id": "agy-202",
@@ -61,7 +86,12 @@
       "icon": "Terminal",
       "level": "L200",
       "duration": 90,
-      "tags": ["Advanced", "CLI", "Reasoning", "SDLC"]
+      "tags": [
+        "Advanced",
+        "CLI",
+        "Reasoning",
+        "SDLC"
+      ]
     },
     {
       "id": "agy-203",
@@ -71,7 +101,14 @@
       "icon": "Code",
       "level": "L200",
       "duration": 90,
-      "tags": ["Integrations", "MCP", "Marketplace", "MCP Apps", "gwscli", "Google Workspace"]
+      "tags": [
+        "Integrations",
+        "MCP",
+        "Marketplace",
+        "MCP Apps",
+        "gwscli",
+        "Google Workspace"
+      ]
     },
     {
       "id": "agy-311",
@@ -81,7 +118,12 @@
       "icon": "Cpu",
       "level": "L300",
       "duration": 105,
-      "tags": ["Track A: Builders", "Plugins", "Hooks", "MCP Apps"]
+      "tags": [
+        "Track A: Builders",
+        "Plugins",
+        "Hooks",
+        "MCP Apps"
+      ]
     },
     {
       "id": "agy-411",
@@ -91,7 +133,12 @@
       "icon": "Server",
       "level": "L400",
       "duration": 120,
-      "tags": ["Track A: Builders", "MCP Servers", "Cloud Run", "ADK"]
+      "tags": [
+        "Track A: Builders",
+        "MCP Servers",
+        "Cloud Run",
+        "ADK"
+      ]
     },
     {
       "id": "agy-321",
@@ -101,7 +148,12 @@
       "icon": "Layers",
       "level": "L300",
       "duration": 105,
-      "tags": ["Track B: Architects", "Swarms", "Workflows", "Multi-Agent"]
+      "tags": [
+        "Track B: Architects",
+        "Swarms",
+        "Workflows",
+        "Multi-Agent"
+      ]
     },
     {
       "id": "agy-421",
@@ -111,7 +163,12 @@
       "icon": "ShieldCheck",
       "level": "L400",
       "duration": 120,
-      "tags": ["Track B: Architects", "Governance", "CodeMender", "AppSec"]
+      "tags": [
+        "Track B: Architects",
+        "Governance",
+        "CodeMender",
+        "AppSec"
+      ]
     },
     {
       "id": "agy-331",
@@ -121,7 +178,12 @@
       "icon": "Box",
       "level": "L300",
       "duration": 105,
-      "tags": ["Track C: Platform", "Containers", "Sandboxing", "Zero-Trust"]
+      "tags": [
+        "Track C: Platform",
+        "Containers",
+        "Sandboxing",
+        "Zero-Trust"
+      ]
     },
     {
       "id": "agy-431",
@@ -131,7 +193,12 @@
       "icon": "Cloud",
       "level": "L400",
       "duration": 120,
-      "tags": ["Track C: Platform", "GKE", "Gemma 4", "CI/CD Scale"]
+      "tags": [
+        "Track C: Platform",
+        "GKE",
+        "Gemma 4",
+        "CI/CD Scale"
+      ]
     },
     {
       "id": "agy-341",
@@ -141,7 +208,13 @@
       "icon": "Users",
       "level": "L300",
       "duration": 105,
-      "tags": ["Track D: Enterprise Admins", "Admin Console", "SSO", "WIF", "Compliance"]
+      "tags": [
+        "Track D: Enterprise Admins",
+        "Admin Console",
+        "SSO",
+        "WIF",
+        "Compliance"
+      ]
     },
     {
       "id": "agy-441",
@@ -151,7 +224,13 @@
       "icon": "Scale",
       "level": "L400",
       "duration": 120,
-      "tags": ["Track D: Enterprise Admins", "Governance", "Model Armor", "Audit", "SOC2"]
+      "tags": [
+        "Track D: Enterprise Admins",
+        "Governance",
+        "Model Armor",
+        "Audit",
+        "SOC2"
+      ]
     }
   ]
 }

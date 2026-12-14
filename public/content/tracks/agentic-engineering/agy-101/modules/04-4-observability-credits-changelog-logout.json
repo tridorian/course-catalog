@@ -1,8 +1,12 @@
 {
   "id": "4",
-  "title": "4. Lab: Account Observability, Changelog & Clean Logout",
+  "title": "Observability, Telemetry & Secure Logout",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [4. Lab: Account Observability, Changelog & Cl...]"
+    },
     {
       "type": "h1",
       "content": "Observability, Telemetry & Secure Logout"
@@ -21,8 +25,13 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/usage\n/credits\nagy usage"
+      "content": "/usage",
+      "language": "bash"
+    },
+    {
+      "type": "code",
+      "content": "/credits",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -34,8 +43,8 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/changelog\nagy changelog"
+      "content": "/changelog",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -47,12 +56,12 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/logout\nagy logout"
+      "content": "/logout",
+      "language": "bash"
     },
     {
-      "type": "info",
-      "content": "The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
+      "type": "p",
+      "content": "Note: The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
     },
     {
       "type": "h3",
@@ -60,7 +69,27 @@
     },
     {
       "type": "p",
-      "content": "Question 1: What should you run after finishing work on a shared or remote machine to prevent credential reuse?\n- A) /changelog\n- B) /logout\n- C) /credits\n- D) /config\n\nFeedback: Option B is correct. `/logout` (or `agy logout`) clears saved authentication tokens from the system keyring."
+      "content": "Question 1: What should you run after finishing work on a shared or remote machine to prevent credential reuse?"
+    },
+    {
+      "type": "p",
+      "content": "- A) /changelog"
+    },
+    {
+      "type": "p",
+      "content": "- B) /logout"
+    },
+    {
+      "type": "p",
+      "content": "- C) /credits"
+    },
+    {
+      "type": "p",
+      "content": "- D) /config"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. /logout (or agy logout) clears saved authentication tokens from the system keyring."
     }
   ]
 }

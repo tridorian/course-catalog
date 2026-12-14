@@ -1,8 +1,12 @@
 {
   "id": "3",
-  "title": "3. Lab: Mission Control Configuration & Model Tuning",
+  "title": "Settings Editor, Model Selection & Effort Tuning",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [3. Lab: Mission Control Configuration & Model...]"
+    },
     {
       "type": "h1",
       "content": "Settings Editor, Model Selection & Effort Tuning"
@@ -21,8 +25,8 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/config"
+      "content": "/config",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -34,8 +38,13 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "agy models\n/model\n/model gemini-4-hydrogen-medium"
+      "content": "/model",
+      "language": "bash"
+    },
+    {
+      "type": "code",
+      "content": "/model gemini-4-hydrogen-medium",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -47,12 +56,12 @@
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/effort high"
+      "content": "/effort high",
+      "language": "bash"
     },
     {
-      "type": "warning",
-      "content": "Setting `/effort xhigh` or `/effort max` increases token latency and consumption. Reserve them for complex refactoring and multi-file architecture tasks."
+      "type": "p",
+      "content": "Warning: Setting `/effort xhigh` or `/effort max` increases token latency and consumption. Reserve them for complex refactoring and multi-file architecture tasks."
     },
     {
       "type": "h3",
@@ -60,7 +69,27 @@
     },
     {
       "type": "p",
-      "content": "Question 1: Which reasoning effort levels are supported by Antigravity CLI (`/effort` / `--effort`)?\n- A) Only low and high\n- B) none, low, medium, high, xhigh, and max\n- C) minimal, standard, and turbo\n- D) 1 through 10\n\nFeedback: Option B is correct. Antigravity supports none, low, medium, high, xhigh, and max so you can balance speed against deep reasoning."
+      "content": "Question 1: Which reasoning effort levels are supported by Antigravity CLI (/effort / --effort)?"
+    },
+    {
+      "type": "p",
+      "content": "- A) Only low and high"
+    },
+    {
+      "type": "p",
+      "content": "- B) none, low, medium, high, xhigh, and max"
+    },
+    {
+      "type": "p",
+      "content": "- C) minimal, standard, and turbo"
+    },
+    {
+      "type": "p",
+      "content": "- D) 1 through 10"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. Antigravity supports none, low, medium, high, xhigh, and max so you can balance speed against deep reasoning."
     }
   ]
 }

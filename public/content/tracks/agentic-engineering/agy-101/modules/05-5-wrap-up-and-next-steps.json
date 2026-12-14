@@ -1,8 +1,12 @@
 {
   "id": "5",
-  "title": "5. Foundations Summary & Certification Checklist",
+  "title": "AGY-101 Summary & Knowledge Verification",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [5. Foundations Summary & Certification Checkl...]"
+    },
     {
       "type": "h1",
       "content": "AGY-101 Summary & Knowledge Verification"
@@ -35,11 +39,51 @@
     },
     {
       "type": "p",
-      "content": "Question 1: Which command allows you to view detailed token quotas and active consumption metrics?\n- A) /changelog\n- B) /usage\n- C) /model\n- D) /config\n\nFeedback: Option B is correct. `/usage` (or `agy usage`) displays real-time token breakdown and quota health."
+      "content": "Question 1: Which command allows you to view detailed token quotas and active consumption metrics?"
     },
     {
       "type": "p",
-      "content": "Question 2: Where does `/config` persist your Antigravity CLI settings on disk?\n- A) ~/.gemini/antigravity-cli/settings.json\n- B) /etc/antigravity.conf\n- C) ~/.bashrc\n- D) /tmp/agy-config.yaml\n\nFeedback: Option A is correct. `/config` reads and writes `~/.gemini/antigravity-cli/settings.json`."
+      "content": "- A) /changelog"
+    },
+    {
+      "type": "p",
+      "content": "- B) /usage"
+    },
+    {
+      "type": "p",
+      "content": "- C) /model"
+    },
+    {
+      "type": "p",
+      "content": "- D) /config"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. `/usage` (or `agy usage`) displays real-time token breakdown and quota health."
+    },
+    {
+      "type": "p",
+      "content": "Question 2: Where does /config persist your Antigravity CLI settings on disk?"
+    },
+    {
+      "type": "p",
+      "content": "- A) ~/.gemini/antigravity-cli/settings.json"
+    },
+    {
+      "type": "p",
+      "content": "- B) /etc/antigravity.conf"
+    },
+    {
+      "type": "p",
+      "content": "- C) ~/.bashrc"
+    },
+    {
+      "type": "p",
+      "content": "- D) /tmp/agy-config.yaml"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option A is correct. /config reads and writes ~/.gemini/antigravity-cli/settings.json."
     }
   ]
 }

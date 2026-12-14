@@ -3,27 +3,27 @@
   "modules": [
     {
       "id": "1",
-      "title": "1. Course Introduction & Antigravity Architecture",
+      "title": "Video Walkthrough: [Paste Google Drive or YouTube video link here (auto-embeds in Course Catalog on sync)]",
       "file": "modules/01-1-course-introduction-and-architecture.json"
     },
     {
       "id": "2",
-      "title": "2. Google Cloud ADC Authentication & Grounded Guidance",
+      "title": "Workstation Provisioning & ADC Authentication",
       "file": "modules/02-2-adc-auth-and-workstation-provisioning.json"
     },
     {
       "id": "3",
-      "title": "3. Lab: Mission Control Configuration & Model Tuning",
+      "title": "Settings Editor, Model Selection & Effort Tuning",
       "file": "modules/03-3-config-editor-model-selection-effort.json"
     },
     {
       "id": "4",
-      "title": "4. Lab: Account Observability, Changelog & Clean Logout",
+      "title": "Observability, Telemetry & Secure Logout",
       "file": "modules/04-4-observability-credits-changelog-logout.json"
     },
     {
       "id": "5",
-      "title": "5. Foundations Summary & Certification Checklist",
+      "title": "AGY-101 Summary & Knowledge Verification",
       "file": "modules/05-5-wrap-up-and-next-steps.json"
     }
   ]
