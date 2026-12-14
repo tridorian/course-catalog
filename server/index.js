@@ -31,15 +31,27 @@ const CONTENT_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-const THEME_SYSTEM_INSTRUCTION = `You are an expert web designer and design tokens generator.
-Generate a custom CSS theme palette matching the user's stylistic description.
+const THEME_SYSTEM_INSTRUCTION = `You are an expert web designer, art director, and design tokens generator.
+Generate a custom CSS theme palette, a creative evocative theme title, a tailored background pattern prompt, and an ambient soundtrack prompt matching the user's stylistic description.
 Ensure high readability and contrast (minimum 4.5:1 text-to-background contrast ratio).
+Never copy the user's prompt verbatim as the theme-name; invent a vivid 2-3 word title (e.g. 'Neon Kyoto Rain', 'Obsidian Espresso', 'Emerald Horizon').
 Return hex values or standard rgba strings matching the schema.`;
 
 const THEME_RESPONSE_SCHEMA = {
   type: 'object',
   properties: {
-    'theme-name': { type: 'string' },
+    'theme-name': {
+      type: 'string',
+      description: "Creative, evocative 2-3 word theme title (e.g. 'Neon Kyoto Rain', 'Obsidian Espresso', 'Midnight Coral'). Never echo the user prompt verbatim.",
+    },
+    'image-prompt': {
+      type: 'string',
+      description: 'Art-directed prompt for a subtle, seamless tileable abstract geometric/textured background matching bg-base and accent-bg, with zero text, letters, numbers, or logos.',
+    },
+    'music-prompt': {
+      type: 'string',
+      description: 'Detailed 30-second seamless looping instrumental ambient focus soundtrack prompt specifying genre, tempo BPM, mood, and strictly generic instrument names (e.g. warm analog synth pads, soft electric piano chords, gentle rain texture). Never include brand names, artist names, song titles, or fictional character names. Strictly instrumental with no vocals.',
+    },
     'bg-base': { type: 'string' },
     'bg-gradient': { type: 'string' },
     'bg-pattern': { type: 'string', enum: ['grid', 'dots', 'stripes', 'waves', 'circuit', 'none'] },
@@ -73,6 +85,8 @@ const THEME_RESPONSE_SCHEMA = {
   },
   required: [
     'theme-name',
+    'image-prompt',
+    'music-prompt',
     'bg-base',
     'bg-gradient',
     'bg-pattern',
@@ -118,10 +132,40 @@ function compareModelVersionsDesc(a, b) {
   return a.localeCompare(b);
 }
 
+function compareThemeModelsDesc(a, b) {
+  const tierRank = (name) => {
+    if (/^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-hydrogen(?:-preview)?$/.test(name)) return 0;
+    if (/^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash(?:-preview)?$/.test(name)) return 1;
+    if (/^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash-lite(?:-preview)?$/.test(name)) return 2;
+    if (/^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-neon(?:-preview)?$/.test(name)) return 3;
+    return 4;
+  };
+  const ta = tierRank(a);
+  const tb = tierRank(b);
+  if (ta !== tb) return ta - tb;
+  return compareModelVersionsDesc(a, b);
+}
+
 function compareImageModelsDesc(a, b) {
   const rankA = a.includes('nano-banana') ? 0 : 1;
   const rankB = b.includes('nano-banana') ? 0 : 1;
   if (rankA !== rankB) return rankA - rankB;
+  return compareModelVersionsDesc(a, b);
+}
+
+function compareMusicModelsDesc(a, b) {
+  const numsA = (a.match(/\d+/g) || []).map(Number);
+  const numsB = (b.match(/\d+/g) || []).map(Number);
+  const len = Math.max(numsA.length, numsB.length);
+  for (let i = 0; i < len; i += 1) {
+    const va = numsA[i] ?? 0;
+    const vb = numsB[i] ?? 0;
+    if (va !== vb) return vb - va;
+  }
+  const tierRank = (name) => (name.includes('clip') ? 0 : name.includes('pro') ? 2 : 1);
+  const ta = tierRank(a);
+  const tb = tierRank(b);
+  if (ta !== tb) return ta - tb;
   return compareModelVersionsDesc(a, b);
 }
 
@@ -412,25 +456,31 @@ export function createServerHandler(options = {}) {
     await Promise.all(
       locs.map(async (loc) => {
         const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
-        const url = `https://${host}/v1beta1/publishers/google/models?pageSize=200`;
-        try {
-          const res = await fetchImpl(url, {
-            method: 'GET',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'x-goog-user-project': projectId,
-            },
-            signal: AbortSignal.timeout(5000),
-          });
-          if (!res.ok) return;
-          const data = await res.json();
-          const list = data.publisherModels || data.models || [];
-          for (const entry of list) {
-            const shortName = String(entry?.name || '').split('/').pop();
-            if (shortName) discoveredNames.add(shortName);
+        let pageToken = '';
+        for (let page = 0; page < 5; page += 1) {
+          const url = `https://${host}/v1beta1/publishers/google/models?pageSize=200${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
+          try {
+            const res = await fetchImpl(url, {
+              method: 'GET',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'x-goog-user-project': projectId,
+              },
+              signal: AbortSignal.timeout(5000),
+            });
+            if (!res.ok) break;
+            const data = await res.json();
+            const list = data.publisherModels || data.models || [];
+            for (const entry of list) {
+              const shortName = String(entry?.name || '').split('/').pop();
+              if (shortName) discoveredNames.add(shortName);
+            }
+            pageToken = data.nextPageToken || '';
+            if (!pageToken) break;
+          } catch {
+            // Best-effort discovery
+            break;
           }
-        } catch {
-          // Best-effort discovery
         }
       }),
     );
@@ -438,18 +488,22 @@ export function createServerHandler(options = {}) {
     const names = [...discoveredNames];
     const result = {
       theme: names
-        .filter((n) => /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash(?:-preview)?$/.test(n))
-        .sort(compareModelVersionsDesc),
+        .filter(
+          (n) =>
+            /^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-(?:hydrogen|neon|carbon)(?:-preview)?$/.test(n) ||
+            /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash(?:-lite)?(?:-preview)?$/.test(n),
+        )
+        .sort(compareThemeModelsDesc),
       image: names
         .filter(
           (n) =>
             /^gemini-nano-banana-[\d.]+(?:-[a-z0-9-]+)?$/.test(n) ||
-            /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-(?:flash|pro)-image(?:-preview)?$/.test(n),
+            /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-(?:flash(?:-lite)?|pro)-image(?:-preview)?$/.test(n),
         )
         .sort(compareImageModelsDesc),
       music: names
-        .filter((n) => /^lyria-([3-9]|[1-9]\d+)(?:-[a-z0-9-]+)?$/.test(n) && !n.includes('realtime'))
-        .sort(compareModelVersionsDesc),
+        .filter((n) => /^lyria-([3-9]|[1-9]\d+)(?:\.\d+)?(?:-[a-z0-9-]+)?$/.test(n) && !n.includes('realtime'))
+        .sort(compareMusicModelsDesc),
     };
 
     discoveryCache = { models: result, expiresAt: now + DISCOVERY_CACHE_MS };
@@ -552,6 +606,11 @@ export function createServerHandler(options = {}) {
     const { data, model } = await callInteractionWithFallback('image', imageOverrides, {
       input: imgPrompt,
       response_modalities: ['image'],
+      generation_config: {
+        image_config: {
+          aspect_ratio: '16:9',
+        },
+      },
     });
     const parts = extractInteractionParts(data);
     const imgPart = parts.find((p) => p?.type === 'image' && p?.data);
@@ -563,10 +622,34 @@ export function createServerHandler(options = {}) {
   }
 
   async function handleGenerateMusic(prompt) {
-    const musicPrompt = `Seamless looping instrumental background music track, no spoken vocals. Genre, style, instrumentation, and mood matching: ${prompt}`;
-    const { data, model } = await callInteractionWithFallback('music', musicOverrides, {
-      input: musicPrompt,
-    });
+    const musicPrompt = `Seamless looping instrumental ambient focus soundtrack, rich harmonic progression, smooth transitions at start and end, strictly instrumental with no spoken vocals. Style & instrumentation: ${prompt}`;
+    const safeFallbackPrompt =
+      'Seamless 30-second looping instrumental ambient focus soundtrack, warm analog synthesizer pads, soft electric piano chords, gentle rhythmic pulse, 86 BPM, strictly instrumental with no vocals.';
+    let result;
+    try {
+      result = await callInteractionWithFallback(
+        'music',
+        musicOverrides,
+        {
+          input: musicPrompt,
+        },
+        60_000,
+      );
+    } catch (err) {
+      if (err.statusCode === 400 && /recitation|copyright/i.test(err.message)) {
+        result = await callInteractionWithFallback(
+          'music',
+          musicOverrides,
+          {
+            input: safeFallbackPrompt,
+          },
+          60_000,
+        );
+      } else {
+        throw err;
+      }
+    }
+    const { data, model } = result;
     const parts = extractInteractionParts(data);
     const audioPart = parts.find((p) => p?.type === 'audio' && p?.data);
     if (!audioPart?.data) {

@@ -243,10 +243,10 @@ const GlobalControls = ({ theme, setTheme }) => {
       localStorage.setItem('tridorian_last_theme_gen_time', Date.now().toString());
 
       addLog("Step 2/3: Dispatching background image request to Vertex AI Interactions API (auto-discovered image model)...");
-      addLog(`[Imagen] Requesting 1:1 aspect ratio JPEG texture. Timeout threshold: 30 seconds.`);
+      addLog(`[Imagen] Requesting 16:9 aspect ratio JPEG texture. Timeout threshold: 30 seconds.`);
       setGenStatus("Synthesizing theme background image (Imagen AI)...");
       try {
-        const bgImageUrl = await generateImageWithImagen(prompt, apiKey);
+        const bgImageUrl = await generateImageWithImagen(themeVars['image-prompt'] || prompt, apiKey);
         addLog(`[Imagen] ✅ Background image generated successfully! Received compressed base64 payload size: ${bgImageUrl.length} characters.`);
         themeVars['bg-pattern-image-url'] = bgImageUrl;
         saveCustomTheme(themeVars, true);
@@ -258,12 +258,13 @@ const GlobalControls = ({ theme, setTheme }) => {
       }
 
       addLog("Step 3/3: Dispatching audio loop request to Vertex AI Interactions API (auto-discovered Lyria model)...");
-      addLog(`[Lyria] Prompting for a 30-second seamless looping instrumental track. Timeout threshold: 30 seconds.`);
+      addLog(`[Lyria] Prompting for a 30-second seamless looping instrumental track. Timeout threshold: 60 seconds.`);
       setGenStatus("Synthesizing ambient music track (Lyria AI)...");
       try {
-        const audioDataUrl = await generateMusicWithLyria(prompt, apiKey);
+        const audioDataUrl = await generateMusicWithLyria(themeVars['music-prompt'] || prompt, apiKey);
         addLog(`[Lyria] ✅ Audio loop generated successfully! Received base64 payload size: ${audioDataUrl.length} characters.`);
-        
+
+        themeAudio.cacheCustomThemeAudio?.(themeVars.id, audioDataUrl);
         addLog("[Storage] Saving audio loop to localStorage cache...");
         const saveAudio = safeLocalStorageSet(`tridorian_custom_theme_audio_${themeVars.id}`, audioDataUrl);
         try {
