@@ -16,6 +16,14 @@ functions.http('themeProxy', async (req, res) => {
     return;
   }
 
+  // Fail closed unless an explicit shared secret Bearer token is configured and matched
+  const expectedSecret = process.env.THEME_PROXY_SHARED_SECRET;
+  const authHeader = req.get('authorization') || '';
+  if (!expectedSecret || authHeader !== `Bearer ${expectedSecret}`) {
+    res.status(403).json({ error: 'Forbidden' });
+    return;
+  }
+
   // Check path
   const path = (req.path || req.url || '').split('?')[0];
   const match = path.match(/\/(generate-theme|generate-music|generate-image|sync-catalog)$/);
