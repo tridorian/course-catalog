@@ -22,35 +22,55 @@ on:
         description: 'Target Course ID (required if docId is provided)'
         required: false
 
+permissions:
+  contents: read
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: '${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}'
+          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          create_credentials_file: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run sync script
         env:
-          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          DOC_ID: ${{ github.event.inputs.docId }}
+          TRACK_ID: ${{ github.event.inputs.trackId }}
+          COURSE_ID: ${{ github.event.inputs.courseId }}
         run: |
-          if [ "${{ github.event.inputs.docId }}" != "" ]; then
-            # Temporary config for manual run
-            echo '[{"docId": "${{ github.event.inputs.docId }}", "trackId": "${{ github.event.inputs.trackId }}", "courseId": "${{ github.event.inputs.courseId }}"}]' > scripts/sync-config.temp.json
-            mv scripts/sync-config.temp.json scripts/sync-config.json
+          if [ -n "${DOC_ID}" ]; then
+            node -e '
+              const fs = require("fs");
+              fs.writeFileSync("scripts/sync-config.json", JSON.stringify([{
+                docId: process.env.DOC_ID,
+                trackId: process.env.TRACK_ID || "",
+                courseId: process.env.COURSE_ID || ""
+              }]));
+            '
           fi
           node scripts/sync-docs.js
 
       - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
         with:
           commit_message: "chore: automated content sync from Google Drive"
           file_pattern: 'public/content/**'
