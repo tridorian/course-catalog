@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Palette, Check, Volume2, VolumeX, Sparkles, Cpu, Trash2, Sliders, Grid } from 'lucide-react';
 import * as themeAudio from '../services/themeAudio';
-import { saveCustomTheme, getCustomTheme, getCustomThemes, deleteCustomTheme, setActiveCustomTheme, safeLocalStorageSet } from '../services/customTheme';
+import { saveCustomTheme, getCustomTheme, getCustomThemes, deleteCustomTheme, setActiveCustomTheme, safeLocalStorageSet, sanitizeThemeColor } from '../services/customTheme';
 import { generateThemeWithGemini, generateMusicWithLyria, generateImageWithImagen } from '../services/themeGenerator';
 
 const THEME_OPTIONS = [
@@ -452,11 +452,15 @@ const GlobalControls = ({ theme, setTheme }) => {
                 })
                 .map((opt) => {
                   const isActive = theme === 'custom' && activeCustomTheme && activeCustomTheme.id === opt.id;
-                const swatches = opt.swatches || [
-                  opt['bg-base'] || '#080c08',
-                  opt['accent-bg'] || '#20B870',
-                  opt['text-main'] || '#f0fdf4'
-                ];
+                const swatches = (
+                  opt.swatches || [
+                    opt['bg-base'] || '#080c08',
+                    opt['accent-bg'] || '#20B870',
+                    opt['text-main'] || '#f0fdf4'
+                  ]
+                )
+                  .map((c) => sanitizeThemeColor(c, '#20b870'))
+                  .slice(0, 3);
                 return (
                   <div key={opt.id} className="w-full flex items-center gap-1 group px-1">
                     <button

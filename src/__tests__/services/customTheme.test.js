@@ -325,6 +325,35 @@ describe('Custom Theme Service', () => {
       expect(resolvedThemes.map(t => t.id)).toContain('theme_1');
       expect(resolvedThemes.map(t => t.id)).toContain('theme_2');
     });
+
+    it('auto-repairs double-hash hex strings, rgba panels, and bare shadow-accent in injectCustomThemeStyles', () => {
+      injectCustomThemeStyles({
+        id: 'otaru_frost',
+        'theme-name': 'Otaru Frost',
+        'bg-base': '##060D1A',
+        'bg-gradient': 'radial-gradient(circle, ##38BDF8 0%, ##060D1A 70%)',
+        'bg-panel': 'rgba(11, 22, 41, 0.88)',
+        'bg-muted': '##10203A',
+        'bg-elevated': '##152A4A',
+        'text-main': '##EBF5FF',
+        'text-muted': '##94B4D6',
+        'border-main': '##1E3A5F',
+        'border-subtle': '##132642',
+        'accent-bg': '##38BDF8',
+        'accent-fg': '##041221',
+        'accent-text': '##7DD3FC',
+        'accent-muted': 'rgba(56, 189, 248, 0.14)',
+        'accent-border': 'rgba(125, 211, 252, 0.35)',
+        'shadow-accent': 'rgba(56, 189, 248, 0.25)',
+      });
+
+      const styleTag = document.getElementById('tridorian-custom-theme');
+      expect(styleTag).not.toBeNull();
+      expect(styleTag.textContent).not.toContain('##');
+      expect(styleTag.textContent).toContain('--bg-base: #060d1a;');
+      expect(styleTag.textContent).toContain('--accent-bg: #38bdf8;');
+      expect(styleTag.textContent).toContain('--shadow-accent: 0 0 15px rgba(56, 189, 248, 0.25);');
+    });
   });
 });
 
