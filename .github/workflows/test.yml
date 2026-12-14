@@ -30,3 +30,31 @@ jobs:
 
       - name: Run test suite
         run: npx vitest run
+
+  container-smoke:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Build Docker image
+        run: docker build --build-arg VITE_GOOGLE_CLIENT_ID="smoke-test" -t course-catalog-smoke .
+
+      - name: Start container and verify health + auth gate
+        run: |
+          docker run -d --name cc-smoke -p 18080:8080 course-catalog-smoke
+          for _i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:18080/healthz | grep -q '"status":"ok"'; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18080/healthz | grep -q '"status":"ok"'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:18080/api/generate-theme -H 'Content-Type: application/json' -d '{"prompt":"smoke"}')
+          echo "Unauthenticated /api/generate-theme HTTP status: $code"
+          test "$code" = "401"
+
+      - name: Cleanup smoke container
+        if: always()
+        run: docker rm -f cc-smoke || true
