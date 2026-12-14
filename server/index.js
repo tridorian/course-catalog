@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_PROMPT_CHARS = 500;
 const ONE_HOUR_MS = 60 * 60 * 1000;
+const DISCOVERY_CACHE_MS = 6 * ONE_HOUR_MS;
 const TOKEN_CACHE_MAX_MS = 60 * 1000;
 const METADATA_TOKEN_URL =
   'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
@@ -31,39 +32,113 @@ const CONTENT_TYPES = {
 };
 
 const THEME_SYSTEM_INSTRUCTION = `You are an expert web designer and design tokens generator.
-Generate a custom CSS theme palette in JSON format matching the user's stylistic description.
-Return raw JSON only, no markdown blocks, no code blocks, no text wrapper.
+Generate a custom CSS theme palette matching the user's stylistic description.
 Ensure high readability and contrast (minimum 4.5:1 text-to-background contrast ratio).
-Specify these exact keys with hex values or standard rgba strings, plus a music configuration:
-{
-  "theme-name": "A short, cool, and creative name for this theme based on the prompt (e.g. 'Cyberpunk Oasis', 'Ethereal Forest', 'Midnight Neon')",
-  "bg-base": "hex color for general page background",
-  "bg-gradient": "linear-gradient CSS string (e.g. 'linear-gradient(135deg, #050805 0%, #020402 100%)' using bg-base and a slightly darker or lighter shade)",
-  "bg-pattern": "one of: grid, dots, stripes, waves, circuit, none",
-  "bg-panel": "hex color for card panels",
-  "bg-muted": "hex color for code block background",
-  "bg-elevated": "hex color for hover states",
-  "text-main": "high-contrast hex color for primary text",
-  "text-muted": "high-contrast hex color for secondary text",
-  "border-main": "hex color for primary borders",
-  "border-subtle": "hex color for dividers",
-  "accent-bg": "hex color for primary brand background",
-  "accent-fg": "hex color for text ON accent background (black or white)",
-  "accent-text": "hex color for accent text (must be readable on bg-panel)",
-  "accent-muted": "rgba string with 0.08 opacity matching accent-bg",
-  "accent-border": "rgba string with 0.25 opacity matching accent-bg",
-  "shadow-accent": "box shadow string, e.g. '0 0 15px rgba(..., 0.2)'",
-  "swatches": ["bg-base", "accent-bg", "text-main"],
-  "music": {
-    "scale": "one of: major pentatonic, minor pentatonic, dorian, phrygian, mixolydian",
-    "tempo": 240,
-    "waveform": "one of: sine, triangle, sawtooth, square",
-    "pattern": [0, 2, 4, 7, 9, 7],
-    "instrument": "one of: bell, synth, pad, chiptune",
-    "droneType": "one of: sawtooth, triangle, sine",
-    "density": 0.5
+Return hex values or standard rgba strings matching the schema.`;
+
+const THEME_RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    'theme-name': { type: 'string' },
+    'bg-base': { type: 'string' },
+    'bg-gradient': { type: 'string' },
+    'bg-pattern': { type: 'string', enum: ['grid', 'dots', 'stripes', 'waves', 'circuit', 'none'] },
+    'bg-panel': { type: 'string' },
+    'bg-muted': { type: 'string' },
+    'bg-elevated': { type: 'string' },
+    'text-main': { type: 'string' },
+    'text-muted': { type: 'string' },
+    'border-main': { type: 'string' },
+    'border-subtle': { type: 'string' },
+    'accent-bg': { type: 'string' },
+    'accent-fg': { type: 'string' },
+    'accent-text': { type: 'string' },
+    'accent-muted': { type: 'string' },
+    'accent-border': { type: 'string' },
+    'shadow-accent': { type: 'string' },
+    swatches: { type: 'array', items: { type: 'string' } },
+    music: {
+      type: 'object',
+      properties: {
+        scale: { type: 'string' },
+        tempo: { type: 'number' },
+        waveform: { type: 'string' },
+        pattern: { type: 'array', items: { type: 'number' } },
+        instrument: { type: 'string' },
+        droneType: { type: 'string' },
+        density: { type: 'number' },
+      },
+      required: ['scale', 'tempo', 'waveform', 'pattern', 'instrument', 'droneType', 'density'],
+    },
+  },
+  required: [
+    'theme-name',
+    'bg-base',
+    'bg-gradient',
+    'bg-pattern',
+    'bg-panel',
+    'bg-muted',
+    'bg-elevated',
+    'text-main',
+    'text-muted',
+    'border-main',
+    'border-subtle',
+    'accent-bg',
+    'accent-fg',
+    'accent-text',
+    'accent-muted',
+    'accent-border',
+    'shadow-accent',
+    'swatches',
+    'music',
+  ],
+};
+
+function parseModelList(raw) {
+  return String(raw || '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
+}
+
+function compareModelVersionsDesc(a, b) {
+  const numsA = (a.match(/\d+/g) || []).map(Number);
+  const numsB = (b.match(/\d+/g) || []).map(Number);
+  const len = Math.max(numsA.length, numsB.length);
+  for (let i = 0; i < len; i += 1) {
+    const va = numsA[i] ?? 0;
+    const vb = numsB[i] ?? 0;
+    if (va !== vb) return vb - va;
   }
-}`;
+  const penalty = (name) =>
+    (name.includes('preview') ? 1 : 0) + (name.includes('lite') ? 2 : 0);
+  const pa = penalty(a);
+  const pb = penalty(b);
+  if (pa !== pb) return pa - pb;
+  return a.localeCompare(b);
+}
+
+function compareImageModelsDesc(a, b) {
+  const rankA = a.includes('nano-banana') ? 0 : 1;
+  const rankB = b.includes('nano-banana') ? 0 : 1;
+  if (rankA !== rankB) return rankA - rankB;
+  return compareModelVersionsDesc(a, b);
+}
+
+function extractInteractionParts(data) {
+  const parts = [];
+  if (Array.isArray(data?.outputs)) {
+    parts.push(...data.outputs);
+  }
+  if (Array.isArray(data?.steps)) {
+    for (const step of data.steps) {
+      if (Array.isArray(step?.content)) {
+        parts.push(...step.content);
+      }
+    }
+  }
+  return parts;
+}
 
 function sendJson(res, status, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload);
@@ -132,35 +207,6 @@ function createHttpError(statusCode, error, message) {
   err.statusCode = statusCode;
   err.errorCode = error;
   return err;
-}
-
-const DEFAULT_THEME_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-const DEFAULT_IMAGE_MODELS = ['gemini-2.5-flash-image', 'imagen-3.0-fast-generate-001', 'imagen-3.0-generate-002'];
-const DEFAULT_MUSIC_MODELS = ['lyria-3-clip-preview', 'lyria-002'];
-const DISCOVERY_CACHE_MS = 6 * ONE_HOUR_MS;
-
-function parseModelList(raw) {
-  return String(raw || '')
-    .split(',')
-    .map((m) => m.trim())
-    .filter(Boolean);
-}
-
-function compareModelVersionsDesc(a, b) {
-  const numsA = (a.match(/\d+/g) || []).map(Number);
-  const numsB = (b.match(/\d+/g) || []).map(Number);
-  const len = Math.max(numsA.length, numsB.length);
-  for (let i = 0; i < len; i += 1) {
-    const va = numsA[i] ?? 0;
-    const vb = numsB[i] ?? 0;
-    if (va !== vb) return vb - va;
-  }
-  const penalty = (name) =>
-    (name.includes('preview') ? 1 : 0) + (name.includes('lite') ? 2 : 0);
-  const pa = penalty(a);
-  const pb = penalty(b);
-  if (pa !== pb) return pa - pb;
-  return a.localeCompare(b);
 }
 
 export function createServerHandler(options = {}) {
@@ -334,10 +380,12 @@ export function createServerHandler(options = {}) {
 
   const getAdcTokenImpl = options.getAdcToken || defaultGetAdcToken;
 
-  function isModelRetirementError(status, errText = '') {
+  function isModelIncompatibleError(status, errText = '') {
     if (status === 404 || status === 410) return true;
     if (status === 400) {
-      return /not found|deprecated|retired|no longer available|unsupported model|not supported by the interactions api/i.test(errText);
+      return /not found|deprecated|retired|no longer available|unsupported model|not supported by the interactions api/i.test(
+        errText,
+      );
     }
     return false;
   }
@@ -359,7 +407,7 @@ export function createServerHandler(options = {}) {
       return empty;
     }
 
-    const locs = location === 'global' ? ['global'] : [location, 'global'];
+    const locs = location === 'global' ? ['global'] : ['global', location];
     const discoveredNames = new Set();
     await Promise.all(
       locs.map(async (loc) => {
@@ -382,7 +430,7 @@ export function createServerHandler(options = {}) {
             if (shortName) discoveredNames.add(shortName);
           }
         } catch {
-          // Discovery is best-effort; static defaults remain active
+          // Best-effort discovery
         }
       }),
     );
@@ -390,18 +438,17 @@ export function createServerHandler(options = {}) {
     const names = [...discoveredNames];
     const result = {
       theme: names
-        .filter((n) => /^gemini-[\d.]+-flash(?:-lite|-preview)?$/.test(n))
+        .filter((n) => /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash(?:-preview)?$/.test(n))
         .sort(compareModelVersionsDesc),
       image: names
         .filter(
           (n) =>
-            /^gemini-[\d.]+-(?:flash|pro)(?:-lite)?-image(?:-preview)?$/.test(n) ||
             /^gemini-nano-banana-[\d.]+(?:-[a-z0-9-]+)?$/.test(n) ||
-            /^imagen-[\d.]+(?:-fast)?-generate-\d+$/.test(n),
+            /^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-(?:flash|pro)-image(?:-preview)?$/.test(n),
         )
-        .sort(compareModelVersionsDesc),
+        .sort(compareImageModelsDesc),
       music: names
-        .filter((n) => /^lyria-[\d.]+(?:-[a-z0-9-]+)?$/.test(n) && !n.includes('realtime'))
+        .filter((n) => /^lyria-([3-9]|[1-9]\d+)(?:-[a-z0-9-]+)?$/.test(n) && !n.includes('realtime'))
         .sort(compareModelVersionsDesc),
     };
 
@@ -409,14 +456,15 @@ export function createServerHandler(options = {}) {
     return result;
   }
 
-  async function resolveCandidates(capability, overrides, defaults) {
+  async function resolveCandidates(capability, overrides) {
     const discovered = await discoverVertexModels();
-    const merged = [...overrides, ...(discovered[capability] || []), ...defaults];
-    return [...new Set(merged)];
+    return [...new Set([...overrides, ...(discovered[capability] || [])])];
   }
 
-  async function callVertexJson(url, body, timeoutMs = 30_000) {
+  async function callVertexInteraction(model, loc, body, timeoutMs = 30_000) {
     const token = await getAdcTokenImpl();
+    const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
+    const url = `https://${host}/v1beta1/projects/${encodeURIComponent(projectId)}/locations/${encodeURIComponent(loc)}/interactions`;
     const res = await fetchImpl(url, {
       method: 'POST',
       headers: {
@@ -424,153 +472,108 @@ export function createServerHandler(options = {}) {
         Authorization: `Bearer ${token}`,
         'x-goog-user-project': projectId,
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ model, ...body, store: false }),
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       const errText = await res.text();
-      const err = createHttpError(res.status, 'VERTEX_AI_ERROR', `Vertex AI error (${res.status}): ${errText}`);
-      err.isRetirement = isModelRetirementError(res.status, errText);
+      const err = createHttpError(
+        res.status,
+        'VERTEX_AI_ERROR',
+        `Vertex AI Interactions error (${res.status}): ${errText}`,
+      );
+      err.isIncompatible = isModelIncompatibleError(res.status, errText);
       throw err;
     }
     return res.json();
   }
 
-  function callVertex(model, loc, action, body, timeoutMs = 30_000) {
-    const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
-    const url = `https://${host}/v1/projects/${encodeURIComponent(projectId)}/locations/${encodeURIComponent(loc)}/publishers/google/models/${model}:${action}`;
-    return callVertexJson(url, body, timeoutMs);
-  }
+  async function callInteractionWithFallback(capability, overrides, body, timeoutMs = 30_000) {
+    const models = await resolveCandidates(capability, overrides);
+    if (models.length === 0) {
+      throw createHttpError(
+        503,
+        'NO_AVAILABLE_MODEL',
+        `No compatible Vertex AI Interactions model discovered for ${capability}.`,
+      );
+    }
 
-  function callVertexInteraction(model, loc, body, timeoutMs = 30_000) {
-    const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
-    const url = `https://${host}/v1beta1/projects/${encodeURIComponent(projectId)}/locations/${encodeURIComponent(loc)}/interactions`;
-    return callVertexJson(url, { model, ...body }, timeoutMs);
-  }
-
-  async function callVertexWithFallback(capability, models, invokeFn, preferredLocations = null) {
     const now = nowFn();
     const cached = workingModelCache.get(capability);
     if (cached && cached.expiresAt > now) {
       try {
-        const data = await invokeFn(cached.model, cached.loc);
+        const data = await callVertexInteraction(cached.model, cached.loc, body, timeoutMs);
         return { data, model: cached.model };
       } catch (err) {
-        if (!err.isRetirement) throw err;
+        if (!err.isIncompatible) throw err;
         workingModelCache.delete(capability);
       }
     }
 
-    const locations =
-      preferredLocations || (location === 'global' ? ['global'] : [location, 'global']);
+    const locations = location === 'global' ? ['global'] : ['global', location];
     let lastErr = null;
     for (const model of models) {
       for (const loc of locations) {
         try {
-          const data = await invokeFn(model, loc);
+          const data = await callVertexInteraction(model, loc, body, timeoutMs);
           workingModelCache.set(capability, { model, loc, expiresAt: now + ONE_HOUR_MS });
           return { data, model };
         } catch (err) {
-          if (!err.isRetirement) throw err;
+          if (!err.isIncompatible) throw err;
           lastErr = err;
         }
       }
     }
-    throw lastErr || createHttpError(503, 'NO_AVAILABLE_MODEL', `No available Vertex AI model for ${capability}.`);
+    throw (
+      lastErr ||
+      createHttpError(503, 'NO_AVAILABLE_MODEL', `No available Vertex AI model for ${capability}.`)
+    );
   }
 
   async function handleGenerateTheme(prompt) {
-    const models = await resolveCandidates('theme', themeOverrides, DEFAULT_THEME_MODELS);
-    const body = {
-      contents: [{ role: 'user', parts: [{ text: `Generate a theme for: ${prompt}` }] }],
-      systemInstruction: { parts: [{ text: THEME_SYSTEM_INSTRUCTION }] },
-      generationConfig: {
-        temperature: 0.7,
-        responseMimeType: 'application/json',
-      },
-    };
-    const { data, model } = await callVertexWithFallback('theme', models, (m, loc) =>
-      callVertex(m, loc, 'generateContent', body),
-    );
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    const cleaned = text.trim().replace(/^```(?:json)?\n?/i, '').replace(/```$/i, '').trim();
+    const { data, model } = await callInteractionWithFallback('theme', themeOverrides, {
+      input: `Generate a theme for: ${prompt}`,
+      system_instruction: THEME_SYSTEM_INSTRUCTION,
+      response_mime_type: 'application/json',
+      response_format: THEME_RESPONSE_SCHEMA,
+    });
+    const parts = extractInteractionParts(data);
+    const textPart = parts.find((p) => p?.type === 'text' && typeof p.text === 'string');
+    const rawText = textPart?.text || '';
+    const cleaned = rawText.trim().replace(/^```(?:json)?\n?/i, '').replace(/```$/i, '').trim();
+    if (!cleaned) {
+      throw createHttpError(502, 'EMPTY_THEME', 'No theme JSON returned from Interactions API.');
+    }
     return { payload: JSON.parse(cleaned), model };
   }
 
   async function handleGenerateImage(prompt) {
-    const models = await resolveCandidates('image', imageOverrides, DEFAULT_IMAGE_MODELS);
     const imgPrompt = `A subtle, premium, seamless and tileable abstract repeating background pattern/texture overlay for a web app dashboard. Theme/Style: ${prompt}. Purely visual pattern of abstract shapes, geometry, lines or textures. ABSOLUTELY NO text, NO words, NO letters, NO numbers, NO typography, NO labels. Extremely clean, low contrast, elegant, decorative only.`;
-
-    const { data, model } = await callVertexWithFallback('image', models, (m, loc) => {
-      if (m.startsWith('gemini-')) {
-        return callVertex(m, loc, 'generateContent', {
-          contents: [{ role: 'user', parts: [{ text: imgPrompt }] }],
-          generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
-        });
-      }
-      return callVertex(m, loc, 'predict', {
-        instances: [{ prompt: imgPrompt }],
-        parameters: {
-          sampleCount: 1,
-          aspectRatio: '1:1',
-          outputOptions: { mimeType: 'image/jpeg' },
-        },
-      });
+    const { data, model } = await callInteractionWithFallback('image', imageOverrides, {
+      input: imgPrompt,
+      response_modalities: ['image'],
     });
-
-    const pred = data.predictions?.[0];
-    if (pred?.bytesBase64Encoded) {
-      const mimeType = pred.mimeType || 'image/jpeg';
-      return { payload: { imageDataUrl: `data:${mimeType};base64,${pred.bytesBase64Encoded}` }, model };
+    const parts = extractInteractionParts(data);
+    const imgPart = parts.find((p) => p?.type === 'image' && p?.data);
+    if (!imgPart?.data) {
+      throw createHttpError(502, 'EMPTY_IMAGE', 'No image data returned from Interactions API.');
     }
-    const imagePart = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-    if (imagePart?.inlineData?.data) {
-      const mimeType = imagePart.inlineData.mimeType || 'image/png';
-      return { payload: { imageDataUrl: `data:${mimeType};base64,${imagePart.inlineData.data}` }, model };
-    }
-    throw createHttpError(502, 'EMPTY_IMAGE', 'No image data returned from Vertex AI.');
+    const mimeType = imgPart.mime_type || imgPart.mimeType || 'image/png';
+    return { payload: { imageDataUrl: `data:${mimeType};base64,${imgPart.data}` }, model };
   }
 
   async function handleGenerateMusic(prompt) {
-    const models = await resolveCandidates('music', musicOverrides, DEFAULT_MUSIC_MODELS);
     const musicPrompt = `Seamless looping instrumental background music track, no spoken vocals. Genre, style, instrumentation, and mood matching: ${prompt}`;
-    const preferredLocs = location === 'global' ? ['global'] : ['global', location];
-
-    const { data, model } = await callVertexWithFallback(
-      'music',
-      models,
-      (m, loc) => {
-        if (m.startsWith('lyria-002')) {
-          return callVertex(m, loc, 'predict', {
-            instances: [{ prompt: musicPrompt }],
-            parameters: { sample_count: 1 },
-          });
-        }
-        return callVertexInteraction(m, loc, {
-          input: musicPrompt,
-          store: false,
-        });
-      },
-      preferredLocs,
-    );
-
-    const audioOut = data.outputs?.find((o) => o?.type === 'audio' && o?.data);
-    if (audioOut?.data) {
-      const mimeType = audioOut.mime_type || audioOut.mimeType || 'audio/mpeg';
-      return { payload: { audioDataUrl: `data:${mimeType};base64,${audioOut.data}` }, model };
+    const { data, model } = await callInteractionWithFallback('music', musicOverrides, {
+      input: musicPrompt,
+    });
+    const parts = extractInteractionParts(data);
+    const audioPart = parts.find((p) => p?.type === 'audio' && p?.data);
+    if (!audioPart?.data) {
+      throw createHttpError(503, 'MUSIC_UNAVAILABLE', 'No audio data returned from Interactions API.');
     }
-    const pred = data.predictions?.[0];
-    const predB64 = pred?.bytesBase64Encoded || pred?.audioContent;
-    if (predB64) {
-      const mimeType = pred.mimeType || 'audio/wav';
-      return { payload: { audioDataUrl: `data:${mimeType};base64,${predB64}` }, model };
-    }
-    const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
-    if (part?.inlineData?.data) {
-      const mimeType = part.inlineData.mimeType || 'audio/mpeg';
-      return { payload: { audioDataUrl: `data:${mimeType};base64,${part.inlineData.data}` }, model };
-    }
-    throw createHttpError(503, 'MUSIC_UNAVAILABLE', 'No audio data returned from Vertex AI Lyria.');
+    const mimeType = audioPart.mime_type || audioPart.mimeType || 'audio/mpeg';
+    return { payload: { audioDataUrl: `data:${mimeType};base64,${audioPart.data}` }, model };
   }
 
   async function serveStatic(reqPath, res) {
@@ -646,16 +649,20 @@ export function createServerHandler(options = {}) {
         try {
           await authenticateCaller(req);
           const [theme, image, music] = await Promise.all([
-            resolveCandidates('theme', themeOverrides, DEFAULT_THEME_MODELS),
-            resolveCandidates('image', imageOverrides, DEFAULT_IMAGE_MODELS),
-            resolveCandidates('music', musicOverrides, DEFAULT_MUSIC_MODELS),
+            resolveCandidates('theme', themeOverrides),
+            resolveCandidates('image', imageOverrides),
+            resolveCandidates('music', musicOverrides),
           ]);
           sendJson(res, 200, { theme, image, music });
         } catch (err) {
-          sendJson(res, err.statusCode || 500, { error: err.errorCode || 'INTERNAL_ERROR', message: err.message });
+          sendJson(res, err.statusCode || 500, {
+            error: err.errorCode || 'INTERNAL_ERROR',
+            message: err.message,
+          });
         }
         return;
       }
+
       if (!['generate-theme', 'generate-image', 'generate-music'].includes(endpoint)) {
         sendJson(res, 404, { error: 'NOT_FOUND' });
         return;

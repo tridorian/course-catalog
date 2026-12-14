@@ -220,7 +220,7 @@ const GlobalControls = ({ theme, setTheme }) => {
     }
 
     try {
-      addLog("Step 1/3: Calling Vertex AI (gemini-2.5-flash) to generate custom color palette & styling tokens...");
+      addLog("Step 1/3: Calling Vertex AI Interactions API (auto-discovered model) to generate custom color palette & styling tokens...");
       const themeVars = await generateThemeWithGemini(prompt, apiKey);
       addLog(`[Gemini] ✅ Colors generated successfully! Created theme: "${themeVars['theme-name']}"`);
       addLog(`[Gemini] Theme Variables:`);
@@ -242,7 +242,7 @@ const GlobalControls = ({ theme, setTheme }) => {
       saveCustomTheme(themeVars, true);
       localStorage.setItem('tridorian_last_theme_gen_time', Date.now().toString());
 
-      addLog("Step 2/3: Dispatching background image request to Vertex AI Imagen (imagen-3.0-fast-generate-001)...");
+      addLog("Step 2/3: Dispatching background image request to Vertex AI Interactions API (auto-discovered image model)...");
       addLog(`[Imagen] Requesting 1:1 aspect ratio JPEG texture. Timeout threshold: 30 seconds.`);
       setGenStatus("Synthesizing theme background image (Imagen AI)...");
       try {
@@ -257,7 +257,7 @@ const GlobalControls = ({ theme, setTheme }) => {
         console.warn("Failed to generate background image with Imagen, falling back to pre-built textures:", err);
       }
 
-      addLog("Step 3/3: Dispatching audio loop request to Vertex AI Lyria (lyria-002)...");
+      addLog("Step 3/3: Dispatching audio loop request to Vertex AI Interactions API (auto-discovered Lyria model)...");
       addLog(`[Lyria] Prompting for a 30-second seamless looping instrumental track. Timeout threshold: 30 seconds.`);
       setGenStatus("Synthesizing ambient music track (Lyria AI)...");
       try {

@@ -6,11 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { createServerHandler } from '../../../server/index.js';
 
-describe('zero-key Vertex AI server (server/index.js)', () => {
+describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
   let tmpDist;
   let server;
   let baseUrl;
-  let vertexCalls;
+  let apiCalls;
   let tokenMap;
   let userCap;
 
@@ -26,9 +26,6 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       googleClientId: 'expected-client-id',
       maxReqPerUserHour: userCap,
       maxReqGlobalHour: 20,
-      enableDiscovery: false,
-      imageModels: 'imagen-3.0-fast-generate-001',
-      musicModels: 'lyria-002',
       verifyToken: async (tok) => {
         const info = tokenMap[tok];
         if (!info) {
@@ -41,15 +38,38 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       },
       getAdcToken: async () => 'mock-adc-token',
       fetchImpl: async (url, init) => {
-        vertexCalls.push({ url, init });
-        if (url.includes('gemini-2.5-flash:generateContent')) {
+        apiCalls.push({ url, init });
+        if (init?.method === 'GET' && url.includes('/v1beta1/publishers/google/models')) {
           return new Response(
             JSON.stringify({
-              candidates: [
-                {
-                  content: {
-                    parts: [
+              publisherModels: [
+                { name: 'publishers/google/models/gemini-2.5-flash' },
+                { name: 'publishers/google/models/gemini-3.7-flash' },
+                { name: 'publishers/google/models/gemini-3.8-flash' },
+                { name: 'publishers/google/models/gemini-3.1-flash-image' },
+                { name: 'publishers/google/models/gemini-nano-banana-3' },
+                { name: 'publishers/google/models/imageclassification-proprietary-vit' },
+                { name: 'publishers/google/models/lyria-002' },
+                { name: 'publishers/google/models/lyria-realtime' },
+                { name: 'publishers/google/models/lyria-3-clip-preview' },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } },
+          );
+        }
+        if (url.includes('/v1beta1/projects/') && url.endsWith('/interactions')) {
+          const body = JSON.parse(init.body);
+          if (body.model === 'gemini-3.8-flash' || body.model === 'gemini-3.7-flash') {
+            return new Response(
+              JSON.stringify({
+                status: 'completed',
+                steps: [
+                  { type: 'thought', signature: 'sig' },
+                  {
+                    type: 'model_output',
+                    content: [
                       {
+                        type: 'text',
                         text: JSON.stringify({
                           'theme-name': 'Tridorian Emerald',
                           'bg-base': '#0a1410',
@@ -59,27 +79,34 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
                       },
                     ],
                   },
-                },
-              ],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        if (url.includes('imagen-3.0-fast-generate-001:predict')) {
-          return new Response(
-            JSON.stringify({
-              predictions: [{ bytesBase64Encoded: 'aW1nZGF0YQ==', mimeType: 'image/jpeg' }],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        if (url.includes('lyria-002:predict')) {
-          return new Response(
-            JSON.stringify({
-              predictions: [{ bytesBase64Encoded: 'YXVkaW9kYXRh', mimeType: 'audio/wav' }],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
+                ],
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            );
+          }
+          if (body.model === 'gemini-nano-banana-3') {
+            return new Response(
+              JSON.stringify({
+                status: 'completed',
+                steps: [
+                  {
+                    type: 'model_output',
+                    content: [{ type: 'image', mime_type: 'image/png', data: 'aW1nZGF0YQ==' }],
+                  },
+                ],
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            );
+          }
+          if (body.model === 'lyria-3-clip-preview') {
+            return new Response(
+              JSON.stringify({
+                status: 'completed',
+                outputs: [{ type: 'audio', mime_type: 'audio/mpeg', data: 'YXVkaW9kYXRh' }],
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            );
+          }
         }
         return new Response('Not Found', { status: 404 });
       },
@@ -95,7 +122,7 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
     tmpDist = await fs.mkdtemp(path.join(os.tmpdir(), 'cc-server-test-'));
     await fs.writeFile(path.join(tmpDist, 'index.html'), '<!doctype html><html><body>SPA</body></html>');
     await fs.writeFile(path.join(tmpDist, 'data.json'), '{"ok":true}');
-    vertexCalls = [];
+    apiCalls = [];
     userCap = 12;
     tokenMap = {
       'valid-tridorian': {
@@ -158,8 +185,10 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'forest' }),
     });
     expect(res.status).toBe(401);
-    const body = await res.json();
-    expect(body.error).toBe('AUTH_REQUIRED');
+    expect((await res.json()).error).toBe('AUTH_REQUIRED');
+
+    const unauthModels = await fetch(`${baseUrl}/api/models`);
+    expect(unauthModels.status).toBe(401);
   });
 
   it('rejects non-tridorian domains, unverified emails, and wrong client audience with 403', async () => {
@@ -204,13 +233,27 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
     expect(syncRes.status).toBe(404);
   });
 
-  it('calls Vertex AI gemini-2.5-flash, imagen-3.0-fast, and lyria-002 with ADC token and zero API keys', async () => {
+  it('discovers >=3 models dynamically (excluding 2.5 / lyria-002 / noise) and runs all 3 modalities via Interactions API', async () => {
+    const modelsRes = await fetch(`${baseUrl}/api/models`, {
+      headers: { Authorization: 'Bearer valid-tridorian' },
+    });
+    expect(modelsRes.status).toBe(200);
+    const modelsJson = await modelsRes.json();
+    expect(modelsJson.theme).toEqual(['gemini-3.8-flash', 'gemini-3.7-flash']);
+    expect(modelsJson.image[0]).toBe('gemini-nano-banana-3');
+    expect(modelsJson.music).toEqual(['lyria-3-clip-preview']);
+    expect(modelsJson.theme).not.toContain('gemini-2.5-flash');
+    expect(modelsJson.music).not.toContain('lyria-002');
+    expect(modelsJson.music).not.toContain('lyria-realtime');
+    expect(modelsJson.image).not.toContain('imageclassification-proprietary-vit');
+
     const themeRes = await fetch(`${baseUrl}/api/generate-theme`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(themeRes.status).toBe(200);
+    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-3.8-flash');
     expect((await themeRes.json())['theme-name']).toBe('Tridorian Emerald');
 
     const imgRes = await fetch(`${baseUrl}/api/generate-image`, {
@@ -219,7 +262,8 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(imgRes.status).toBe(200);
-    expect((await imgRes.json()).imageDataUrl).toBe('data:image/jpeg;base64,aW1nZGF0YQ==');
+    expect(imgRes.headers.get('x-vertex-model')).toBe('gemini-nano-banana-3');
+    expect((await imgRes.json()).imageDataUrl).toBe('data:image/png;base64,aW1nZGF0YQ==');
 
     const musicRes = await fetch(`${baseUrl}/api/generate-music`, {
       method: 'POST',
@@ -227,13 +271,16 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(musicRes.status).toBe(200);
-    expect((await musicRes.json()).audioDataUrl).toBe('data:audio/wav;base64,YXVkaW9kYXRh');
+    expect(musicRes.headers.get('x-vertex-model')).toBe('lyria-3-clip-preview');
+    expect((await musicRes.json()).audioDataUrl).toBe('data:audio/mpeg;base64,YXVkaW9kYXRh');
 
-    expect(vertexCalls.length).toBe(3);
-    for (const call of vertexCalls) {
-      expect(call.url).toContain('aiplatform.googleapis.com');
+    const interactionCalls = apiCalls.filter((c) => c.url.endsWith('/interactions'));
+    expect(interactionCalls.length).toBe(3);
+    for (const call of interactionCalls) {
+      expect(call.url).toContain('aiplatform.googleapis.com/v1beta1/projects/');
       expect(call.url).not.toContain('key=');
       expect(call.init.headers.Authorization).toBe('Bearer mock-adc-token');
+      expect(JSON.parse(call.init.body).store).toBe(false);
     }
   });
 
@@ -259,19 +306,27 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
     expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0);
   });
 
-  it('falls back to secondary model on 404 retirement, caches winner, and stops immediately on 429', async () => {
-    const calledUrls = [];
+  it('falls back on Interactions incompatibility, caches winner, and stops immediately on 429', async () => {
+    const calledBodies = [];
     await startServer({
-      themeModels: 'gemini-2.5-flash,gemini-2.5-flash-lite',
-      fetchImpl: async (url) => {
-        calledUrls.push(url);
-        if (url.includes('gemini-2.5-flash:')) {
-          return new Response(JSON.stringify({ error: { message: 'Model retired' } }), { status: 404 });
-        }
-        if (url.includes('gemini-2.5-flash-lite:')) {
+      enableDiscovery: false,
+      themeModels: 'gemini-3.8-flash,gemini-3.7-flash',
+      fetchImpl: async (url, init) => {
+        const parsed = JSON.parse(init.body);
+        calledBodies.push({ url, model: parsed.model });
+        if (parsed.model === 'gemini-3.8-flash') {
           return new Response(
             JSON.stringify({
-              candidates: [{ content: { parts: [{ text: JSON.stringify({ 'theme-name': 'Fallback Mint' }) }] } }],
+              error: { message: "Model 'gemini-3.8-flash' is not supported by the Interactions API." },
+            }),
+            { status: 400 },
+          );
+        }
+        if (parsed.model === 'gemini-3.7-flash') {
+          return new Response(
+            JSON.stringify({
+              status: 'completed',
+              outputs: [{ type: 'text', text: JSON.stringify({ 'theme-name': 'Fallback 3.7' }) }],
             }),
             { status: 200, headers: { 'Content-Type': 'application/json' } },
           );
@@ -286,9 +341,9 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'mint' }),
     });
     expect(first.status).toBe(200);
-    expect(first.headers.get('x-vertex-model')).toBe('gemini-2.5-flash-lite');
-    expect((await first.json())['theme-name']).toBe('Fallback Mint');
-    expect(calledUrls.length).toBe(3); // primary us-central1 (404), primary global (404), fallback us-central1 (200)
+    expect(first.headers.get('x-vertex-model')).toBe('gemini-3.7-flash');
+    expect((await first.json())['theme-name']).toBe('Fallback 3.7');
+    expect(calledBodies.length).toBe(3); // primary global (400), primary regional (400), fallback global (200)
 
     const second = await fetch(`${baseUrl}/api/generate-theme`, {
       method: 'POST',
@@ -296,13 +351,14 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'mint 2' }),
     });
     expect(second.status).toBe(200);
-    expect(calledUrls.length).toBe(4); // cached winner used directly in 1 call
+    expect(calledBodies.length).toBe(4); // cached winner called directly
 
-    const nonRetireUrls = [];
+    const rateCalls = [];
     await startServer({
-      themeModels: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      enableDiscovery: false,
+      themeModels: 'gemini-3.8-flash,gemini-3.7-flash',
       fetchImpl: async (url) => {
-        nonRetireUrls.push(url);
+        rateCalls.push(url);
         return new Response('Quota exceeded', { status: 429 });
       },
     });
@@ -312,114 +368,6 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'mint 3' }),
     });
     expect(rateErr.status).toBe(429);
-    expect(nonRetireUrls.length).toBe(1);
-  });
-
-  it('discovers newest Vertex AI models dynamically via publishers/google/models and uses Interactions API for Lyria 3+', async () => {
-    const calls = [];
-    await startServer({
-      enableDiscovery: true,
-      themeModels: '',
-      imageModels: '',
-      musicModels: '',
-      fetchImpl: async (url, init) => {
-        calls.push({ url, init });
-        if (init?.method === 'GET' && url.includes('/v1beta1/publishers/google/models')) {
-          return new Response(
-            JSON.stringify({
-              publisherModels: [
-                { name: 'publishers/google/models/gemini-2.5-flash' },
-                { name: 'publishers/google/models/gemini-4.0-flash' },
-                { name: 'publishers/google/models/gemini-2.5-flash-tts' },
-                { name: 'publishers/google/models/imageclassification-proprietary-vit' },
-                { name: 'publishers/google/models/gemini-4.0-flash-image' },
-                { name: 'publishers/google/models/lyria-realtime' },
-                { name: 'publishers/google/models/lyria-4-clip-preview' },
-              ],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        if (url.includes('gemini-4.0-flash:generateContent')) {
-          return new Response(
-            JSON.stringify({
-              candidates: [{ content: { parts: [{ text: JSON.stringify({ 'theme-name': 'Dynamic v4' }) }] } }],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        if (url.includes('gemini-4.0-flash-image:generateContent')) {
-          return new Response(
-            JSON.stringify({
-              candidates: [
-                {
-                  content: {
-                    parts: [{ inlineData: { mimeType: 'image/png', data: 'ZHluYW1pY2ltZw==' } }],
-                  },
-                },
-              ],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        if (url.includes('/v1beta1/projects/') && url.endsWith('/interactions')) {
-          return new Response(
-            JSON.stringify({
-              status: 'completed',
-              outputs: [{ type: 'audio', mime_type: 'audio/mpeg', data: 'ZHluYW1pY2F1ZGlv' }],
-            }),
-            { status: 200, headers: { 'Content-Type': 'application/json' } },
-          );
-        }
-        return new Response('Not Found', { status: 404 });
-      },
-    });
-
-    const unauthModels = await fetch(`${baseUrl}/api/models`);
-    expect(unauthModels.status).toBe(401);
-
-    const modelsRes = await fetch(`${baseUrl}/api/models`, {
-      headers: { Authorization: 'Bearer valid-tridorian' },
-    });
-    expect(modelsRes.status).toBe(200);
-    const modelsJson = await modelsRes.json();
-    expect(modelsJson.theme[0]).toBe('gemini-4.0-flash');
-    expect(modelsJson.image[0]).toBe('gemini-4.0-flash-image');
-    expect(modelsJson.music[0]).toBe('lyria-4-clip-preview');
-    expect(modelsJson.theme).not.toContain('gemini-2.5-flash-tts');
-    expect(modelsJson.image).not.toContain('imageclassification-proprietary-vit');
-    expect(modelsJson.music).not.toContain('lyria-realtime');
-
-    const themeRes = await fetch(`${baseUrl}/api/generate-theme`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
-      body: JSON.stringify({ prompt: 'future' }),
-    });
-    expect(themeRes.status).toBe(200);
-    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-4.0-flash');
-
-    const imgRes = await fetch(`${baseUrl}/api/generate-image`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
-      body: JSON.stringify({ prompt: 'future' }),
-    });
-    expect(imgRes.status).toBe(200);
-    expect(imgRes.headers.get('x-vertex-model')).toBe('gemini-4.0-flash-image');
-    expect((await imgRes.json()).imageDataUrl).toBe('data:image/png;base64,ZHluYW1pY2ltZw==');
-
-    const musicRes = await fetch(`${baseUrl}/api/generate-music`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
-      body: JSON.stringify({ prompt: 'future' }),
-    });
-    expect(musicRes.status).toBe(200);
-    expect(musicRes.headers.get('x-vertex-model')).toBe('lyria-4-clip-preview');
-    expect((await musicRes.json()).audioDataUrl).toBe('data:audio/mpeg;base64,ZHluYW1pY2F1ZGlv');
-
-    const interactionCall = calls.find((c) => c.url.endsWith('/interactions'));
-    expect(interactionCall).toBeTruthy();
-    const sentBody = JSON.parse(interactionCall.init.body);
-    expect(sentBody.model).toBe('lyria-4-clip-preview');
-    expect(sentBody.store).toBe(false);
+    expect(rateCalls.length).toBe(1);
   });
 });
