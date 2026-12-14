@@ -54,6 +54,5 @@ jobs:
           service: '${{ env.SERVICE_NAME }}'
           region: '${{ env.REGION }}'
           image: '${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REGISTRY_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}'
-          # Intentionally public static Nginx SPA (/api/ proxy disabled in nginx.conf).
-          # Configure vars.CLOUD_RUN_RUNTIME_SA to avoid running on the default Compute SA.
-          flags: '--allow-unauthenticated${{ vars.CLOUD_RUN_RUNTIME_SA && format('' --service-account={0}'', vars.CLOUD_RUN_RUNTIME_SA) || '''' }}'
+          # Public SPA with @tridorian.com-authenticated /api/* Vertex AI backend (zero static API keys)
+          flags: '--allow-unauthenticated --service-account=${{ vars.CLOUD_RUN_RUNTIME_SA || format(''theme-generator-sa@{0}.iam.gserviceaccount.com'', secrets.GCP_PROJECT_ID) }} --max-instances=2 --concurrency=20 --memory=512Mi --cpu=1 --set-env-vars=GOOGLE_CLOUD_PROJECT=${{ secrets.GCP_PROJECT_ID }},LOCATION=${{ env.REGION }},ALLOWED_DOMAINS=tridorian.com,GOOGLE_CLIENT_ID=${{ secrets.VITE_GOOGLE_CLIENT_ID }}'
