@@ -677,72 +677,32 @@ const GlobalControls = ({ theme, setTheme }) => {
       {/* 4. AI Theme Generator Prompt Modal */}
       {showGenerator && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-panel border border-border-main rounded-xl p-6 max-w-3xl w-full shadow-[0_0_50px_rgba(0,0,0,0.5)] font-sans max-h-[95vh] overflow-y-auto">
-            <h3 className="text-lg font-bold text-main mb-2">AI Theme Generator</h3>
+          <div className="bg-panel border border-border-main rounded-xl p-6 max-w-2xl w-full shadow-[0_0_50px_rgba(0,0,0,0.5)] font-sans max-h-[95vh] overflow-y-auto">
+            <h3 className="text-lg font-bold text-main mb-1">AI Theme Generator</h3>
             <p className="text-text-muted text-xs mb-4">
-              Enter a design style to generate custom colors & synthesizer loops using Gemini.
+              Describe a mood or color palette to generate a custom theme, background pattern, and ambient loop.
             </p>
-            
+
             <div className="space-y-4">
-              {/* API Key Status / Entry */}
-              {isProxyActive ? (
-                <div className="space-y-3">
-                  <div className="p-3 rounded-lg border flex flex-col gap-2" style={{ backgroundColor: 'var(--accent-muted)', borderColor: 'var(--accent-border)' }}>
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#26D07C] animate-pulse shrink-0"></span>
-                        <span className="text-[10px] font-mono uppercase font-bold text-accent-text">GCP Backend Proxy Active</span>
-                      </div>
-                      <span className="text-[9px] text-[#26D07C] font-mono uppercase tracking-wider bg-[#26D07C]/10 px-2 py-0.5 rounded border border-[#26D07C]/20">Auto Proxy</span>
-                    </div>
-                    <p className="text-[10px] text-text-muted leading-relaxed">
-                      Theme generation routes through the Cloud Function proxy. If proxy permissions are not configured or return 403, you can enter a direct Gemini API key below.
-                    </p>
-                  </div>
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="text-[10px] font-mono uppercase text-text-muted">Personal Gemini API Key (Optional Override)</label>
-                      <a
-                        href="https://aistudio.google.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] text-accent-text hover:underline"
-                      >
-                        Get a Key
-                      </a>
-                    </div>
-                    <input
-                      type="password"
-                      placeholder="Enter personal Gemini API key"
-                      value={apiKey}
-                      onChange={(e) => setApiKey(e.target.value)}
-                      className="w-full px-3 py-1.5 bg-muted border border-border-main rounded-lg text-xs text-main placeholder-text-muted/50 focus:outline-none focus:border-accent"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <label className="text-[10px] font-mono uppercase text-text-muted">Gemini API Key</label>
-                    <a
-                      href="https://aistudio.google.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[10px] text-accent-text hover:underline"
-                    >
-                      Get a Key
-                    </a>
-                  </div>
-                  <input
-                    type="password"
-                    placeholder="Enter API Key (pre-fills if saved)"
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                    className="w-full px-3 py-2 bg-muted border border-border-main rounded-lg text-sm text-main placeholder-text-muted/50 focus:outline-none focus:border-accent"
-                  />
-                </div>
-              )}
-              
+              {/* Starter Vibe Chips */}
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { label: 'Midnight Emerald', value: 'Midnight emerald forest with crisp mint accents and calm synth pads' },
+                  { label: 'Warm Kyoto Paper', value: 'Warm cream washi paper with charcoal ink and subtle terracotta accents' },
+                  { label: 'Cyberpunk Sunset', value: 'Deep twilight indigo with electric coral and warm amber highlights' },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    disabled={isGenerating}
+                    onClick={() => setPrompt(preset.value)}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-muted hover:bg-elevated border border-border-main hover:border-accent-border text-text-muted hover:text-main transition-colors disabled:opacity-50"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
               {/* Theme Prompt */}
               <div>
                 <label className="block text-[10px] font-mono uppercase text-text-muted mb-1">Theme Prompt</label>
@@ -750,7 +710,7 @@ const GlobalControls = ({ theme, setTheme }) => {
                   placeholder="e.g. Cyberpunk neon orange and deep purple, Autumn forest warm browns and greens, Soft minimalist slate blue..."
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  rows="2"
+                  rows="3"
                   className="w-full px-3 py-2 bg-muted border border-border-main rounded-lg text-sm text-main placeholder-text-muted/50 focus:outline-none focus:border-accent resize-none"
                 />
               </div>
@@ -763,12 +723,39 @@ const GlobalControls = ({ theme, setTheme }) => {
               >
                 {isGenerating ? (genStatus || "Generating...") : "Generate Theme Colors & Music"}
               </button>
-              
+
+              {/* Optional Personal API Key (collapsed by default when backend proxy is active) */}
+              <details className="rounded-lg border border-border-subtle bg-muted/40 px-3 py-2">
+                <summary className="text-[11px] font-mono text-text-muted cursor-pointer select-none hover:text-main">
+                  {isProxyActive ? 'Advanced: Use personal Gemini API key' : 'Gemini API Key'}
+                </summary>
+                <div className="mt-2 space-y-1.5">
+                  <div className="flex justify-between items-center">
+                    <label className="text-[10px] font-mono uppercase text-text-muted">Personal Gemini API Key (Optional)</label>
+                    <a
+                      href="https://aistudio.google.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] text-accent-text hover:underline"
+                    >
+                      Get a Key
+                    </a>
+                  </div>
+                  <input
+                    type="password"
+                    placeholder="Enter API Key (optional)"
+                    value={apiKey}
+                    onChange={(e) => setApiKey(e.target.value)}
+                    className="w-full px-3 py-1.5 bg-muted border border-border-main rounded-lg text-xs text-main placeholder-text-muted/50 focus:outline-none focus:border-accent"
+                  />
+                </div>
+              </details>
+
               {/* Real-time Terminal Log Console */}
               {(isGenerating || genLogs.length > 0) && (
-                <div className="mt-4 p-3 bg-black border border-border-main rounded-lg font-mono text-[10px] leading-relaxed text-[#26D07C] max-h-96 overflow-y-auto space-y-1">
+                <div className="p-3 bg-black border border-border-main rounded-lg font-mono text-[10px] leading-relaxed text-[#26D07C] max-h-64 overflow-y-auto space-y-1">
                   <div className="text-[10px] text-gray-500 uppercase tracking-wider pb-1 border-b border-border-subtle mb-1 flex justify-between items-center">
-                    <span>Theme Generation Logs</span>
+                    <span>Generation Progress</span>
                     {isGenerating && <span className="animate-pulse text-amber-500">● RUNNING</span>}
                   </div>
                   {genLogs.map((log, i) => (
@@ -785,7 +772,7 @@ const GlobalControls = ({ theme, setTheme }) => {
                   )}
                 </div>
               )}
-              
+
               {/* Actions */}
               <div className="flex items-center justify-between gap-3 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
                 <button type="button" onClick={handleDemoReset} className="text-[10px] font-mono text-text-muted hover:text-accent-text transition-colors opacity-60 hover:opacity-100 shrink-0" title="Clear theme cooldown timer for live demonstrations">⚡ Demo Reset</button>

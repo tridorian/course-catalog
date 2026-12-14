@@ -161,6 +161,38 @@ describe('googleAuth', () => {
 
       await expect(googleAuth.signIn()).rejects.toEqual({ error: 'access_denied' });
     });
+
+    it('should deduplicate concurrent signIn calls and use silent hint when session email is stored', async () => {
+      localStorage.setItem(
+        'tridorian_user_session',
+        JSON.stringify({ user: { email: 'taylor@tridorian.com' }, token: 'old-token' }),
+      );
+
+      const mockTokenClient = { requestAccessToken: vi.fn() };
+      window.google.accounts.oauth2.initTokenClient.mockReturnValue(mockTokenClient);
+
+      const initPromise = googleAuth.initGoogleAuth('test-id');
+      document.querySelector('script').onload();
+      await initPromise;
+
+      const p1 = googleAuth.signIn();
+      const p2 = googleAuth.signIn();
+      expect(mockTokenClient.requestAccessToken).toHaveBeenCalledTimes(1);
+      expect(mockTokenClient.requestAccessToken).toHaveBeenCalledWith({
+        prompt: '',
+        hint: 'taylor@tridorian.com',
+      });
+
+      mockTokenClient.callback({ access_token: 'refreshed-token', expires_in: 3600 });
+      const [r1, r2] = await Promise.all([p1, p2]);
+      expect(r1.access_token).toBe('refreshed-token');
+      expect(r2.access_token).toBe('refreshed-token');
+
+      const stored = JSON.parse(localStorage.getItem('tridorian_user_session'));
+      expect(stored.token).toBe('refreshed-token');
+      expect(stored.tokenExpiresAt).toBeGreaterThan(Date.now());
+      localStorage.removeItem('tridorian_user_session');
+    });
   });
 
   describe('signOut', () => {

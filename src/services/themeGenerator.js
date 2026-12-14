@@ -1,6 +1,6 @@
 // src/services/themeGenerator.js
 // Integrates with Gemini API to generate custom color theme JSON variables.
-import { getAccessToken } from './googleAuth';
+import { getAccessToken, isAuthReady, signIn } from './googleAuth';
 import { APP_CONFIG } from '../config';
 
 function getValidApiKey(userApiKey = '') {
@@ -39,10 +39,16 @@ function getProxyUrl() {
   return (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_PROXY_URL) || '/api';
 }
 
-async function postToBackendProxy(endpoint, promptText) {
-  const gAuthToken = getAccessToken();
+async function postToBackendProxy(endpoint, promptText, allowRetry = true) {
+  let gAuthToken = getAccessToken();
   if (!gAuthToken) {
-    throw new Error('AUTH_REQUIRED');
+    if (allowRetry && isAuthReady()) {
+      await signIn();
+      gAuthToken = getAccessToken();
+    }
+    if (!gAuthToken) {
+      throw new Error('AUTH_REQUIRED');
+    }
   }
   const url = `${getProxyUrl().replace(/\/$/, '')}/${endpoint}`;
   const response = await fetch(url, {
@@ -53,6 +59,10 @@ async function postToBackendProxy(endpoint, promptText) {
     },
     body: JSON.stringify({ prompt: promptText }),
   });
+  if (response.status === 401 && allowRetry && isAuthReady()) {
+    await signIn();
+    return postToBackendProxy(endpoint, promptText, false);
+  }
   if (!response.ok) {
     const errText = await response.text();
     throw new Error(`Proxy error: ${response.status} - ${errText}`);
