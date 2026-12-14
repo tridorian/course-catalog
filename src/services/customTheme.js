@@ -36,7 +36,8 @@ export function safeLocalStorageSet(key, value) {
             }
 
             // Filter out themes that are active
-            let candidates = themes.filter(t => t.id !== activeId);
+            let remainingThemes = [...themes];
+            let candidates = remainingThemes.filter(t => t.id !== activeId);
             
             while (candidates.length > 0) {
               // Sort candidates by generatedAt (oldest first)
@@ -45,9 +46,10 @@ export function safeLocalStorageSet(key, value) {
               console.warn(`[Storage] Evicting older custom theme to clear space: ${oldest['theme-name']} (${oldest.id})`);
               
               // Remove this candidate from list
-              const newThemes = themes.filter(t => t.id !== oldest.id);
-              localStorage.setItem('tridorian_custom_themes_list', JSON.stringify(newThemes));
+              remainingThemes = remainingThemes.filter(t => t.id !== oldest.id);
+              localStorage.setItem('tridorian_custom_themes_list', JSON.stringify(remainingThemes));
               localStorage.removeItem(`tridorian_custom_theme_audio_${oldest.id}`);
+              localStorage.removeItem(`tridorian_custom_theme_image_${oldest.id}`);
               
               // Update candidates list
               candidates = candidates.filter(t => t.id !== oldest.id);

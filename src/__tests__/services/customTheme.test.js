@@ -247,6 +247,43 @@ describe('Custom Theme Service', () => {
       // Active theme should NOT be evicted
       expect(getCustomTheme().id).toBe('theme_active');
     });
+
+    it('should evict both audio and image keys for multiple inactive themes when quota is exceeded', () => {
+      const oldest = { id: 'theme_oldest', 'theme-name': 'Oldest', generatedAt: '2026-01-01T00:00:00.000Z' };
+      const older = { id: 'theme_older', 'theme-name': 'Older', generatedAt: '2026-01-02T00:00:00.000Z' };
+      const active = { id: 'theme_active', 'theme-name': 'Active', generatedAt: '2026-01-03T00:00:00.000Z' };
+
+      localStorage.setItem('tridorian_custom_themes_list', JSON.stringify([oldest, older, active]));
+      localStorage.setItem('tridorian_custom_theme_vars', JSON.stringify(active));
+      localStorage.setItem('tridorian_custom_theme_audio_theme_oldest', 'audio1');
+      localStorage.setItem('tridorian_custom_theme_image_theme_oldest', 'image1');
+      localStorage.setItem('tridorian_custom_theme_audio_theme_older', 'audio2');
+      localStorage.setItem('tridorian_custom_theme_image_theme_older', 'image2');
+
+      const originalSetItem = localStorage.setItem;
+      let attempts = 0;
+      localStorage.setItem = vi.fn((key, value) => {
+        if (key === 'heavy_key') {
+          attempts += 1;
+          if (attempts <= 2) {
+            const err = new Error('QuotaExceededError');
+            err.name = 'QuotaExceededError';
+            throw err;
+          }
+        }
+        return originalSetItem.call(localStorage, key, value);
+      });
+
+      const result = safeLocalStorageSet('heavy_key', 'payload');
+      localStorage.setItem = originalSetItem;
+
+      expect(result).toBe(true);
+      expect(localStorage.getItem('tridorian_custom_theme_audio_theme_oldest')).toBeNull();
+      expect(localStorage.getItem('tridorian_custom_theme_image_theme_oldest')).toBeNull();
+      expect(localStorage.getItem('tridorian_custom_theme_audio_theme_older')).toBeNull();
+      expect(localStorage.getItem('tridorian_custom_theme_image_theme_older')).toBeNull();
+      expect(getCustomThemes().map((t) => t.id)).toEqual(['theme_active']);
+    });
   });
 
   describe('Robust fallback and parsing error handling', () => {

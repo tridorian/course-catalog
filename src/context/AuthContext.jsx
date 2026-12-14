@@ -254,7 +254,8 @@ export const AuthProvider = ({ children }) => {
       const sessionPayload = {
         user: userData,
         role: userRole,
-        token: accessToken || null
+        token: accessToken || null,
+        tokenExpiresAt: Date.now() + Math.max(60, Number(authRes?.expires_in) || 3600) * 1000,
       };
 
       try {

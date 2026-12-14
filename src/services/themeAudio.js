@@ -7,6 +7,7 @@ let currentLoopId = null;
 let isUnlocked = false;
 let audioElement = null;
 let hasAudioSource = false;
+const memoryAudioCache = new Map();
 
 // Persistent preference keys
 const VOL_KEY = 'tridorian_audio_volume';
@@ -22,10 +23,16 @@ function initAudio() {
   audioElement = new Audio();
   audioElement.loop = true;
   audioElement.crossOrigin = "anonymous";
-  
+
   // Set initial volume & mute
   audioElement.volume = state.volume;
   audioElement.muted = state.isMuted;
+}
+
+export function cacheCustomThemeAudio(themeId, audioDataUrl) {
+  if (themeId && audioDataUrl) {
+    memoryAudioCache.set(themeId, audioDataUrl);
+  }
 }
 
 export function playThemeMusic(themeId) {
@@ -33,7 +40,12 @@ export function playThemeMusic(themeId) {
     initAudio();
     isUnlocked = true;
 
-    if (currentLoopId === themeId) {
+    const customVars = themeId === 'custom' ? getCustomTheme() : null;
+    const resolvedLoopId = themeId === 'custom' && customVars?.id
+      ? `custom:${customVars.id}`
+      : themeId;
+
+    if (currentLoopId === resolvedLoopId) {
       if (audioElement && audioElement.paused && hasAudioSource) {
         const playPromise = audioElement.play();
         if (playPromise !== undefined && typeof playPromise.catch === 'function') {
@@ -45,7 +57,7 @@ export function playThemeMusic(themeId) {
       return;
     }
 
-    currentLoopId = themeId;
+    currentLoopId = resolvedLoopId;
     audioElement.pause();
 
     let src = '';
@@ -64,14 +76,17 @@ export function playThemeMusic(themeId) {
     } else if (themeId === 'genesis') {
       src = '/audio/eva01_loop.mp3';
     } else if (themeId === 'custom') {
-      const customVars = getCustomTheme();
-      src = customVars?.id 
-        ? (localStorage.getItem(`tridorian_custom_theme_audio_${customVars.id}`) || localStorage.getItem('tridorian_custom_theme_audio'))
+      src = customVars?.id
+        ? (
+            memoryAudioCache.get(customVars.id) ||
+            localStorage.getItem(`tridorian_custom_theme_audio_${customVars.id}`) ||
+            localStorage.getItem('tridorian_custom_theme_audio')
+          )
         : localStorage.getItem('tridorian_custom_theme_audio');
     }
 
     if (src) {
-      console.log(`[Theme Audio] Loading high-fidelity music loop for ${themeId}: ${src.slice(0, 100)}`);
+      console.log(`[Theme Audio] Loading high-fidelity music loop for ${resolvedLoopId}: ${src.slice(0, 100)}`);
       audioElement.src = src;
       hasAudioSource = true;
       const playPromise = audioElement.play();
@@ -81,7 +96,7 @@ export function playThemeMusic(themeId) {
         });
       }
     } else {
-      console.log(`[Theme Audio] No loop file found for theme: ${themeId}. Playback stopped.`);
+      console.log(`[Theme Audio] No loop file found for theme: ${resolvedLoopId}. Playback stopped.`);
       audioElement.src = '';
       hasAudioSource = false;
     }

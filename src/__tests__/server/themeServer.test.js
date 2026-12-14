@@ -40,18 +40,34 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
       fetchImpl: async (url, init) => {
         apiCalls.push({ url, init });
         if (init?.method === 'GET' && url.includes('/v1beta1/publishers/google/models')) {
+          if (url.includes('pageToken=page-2')) {
+            return new Response(
+              JSON.stringify({
+                publisherModels: [
+                  { name: 'publishers/google/models/lyria-002' },
+                  { name: 'publishers/google/models/lyria-realtime' },
+                  { name: 'publishers/google/models/lyria-3-pro-preview' },
+                  { name: 'publishers/google/models/lyria-3-clip-preview' },
+                  { name: 'publishers/google/models/lyria-3.5' },
+                ],
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } },
+            );
+          }
           return new Response(
             JSON.stringify({
+              nextPageToken: 'page-2',
               publisherModels: [
                 { name: 'publishers/google/models/gemini-2.5-flash' },
+                { name: 'publishers/google/models/gemini-3.5-flash-lite' },
                 { name: 'publishers/google/models/gemini-3.7-flash' },
                 { name: 'publishers/google/models/gemini-3.8-flash' },
-                { name: 'publishers/google/models/gemini-3.1-flash-image' },
+                { name: 'publishers/google/models/gemini-4-carbon' },
+                { name: 'publishers/google/models/gemini-4-neon' },
+                { name: 'publishers/google/models/gemini-4-hydrogen' },
+                { name: 'publishers/google/models/gemini-3.1-flash-lite-image' },
                 { name: 'publishers/google/models/gemini-nano-banana-3' },
                 { name: 'publishers/google/models/imageclassification-proprietary-vit' },
-                { name: 'publishers/google/models/lyria-002' },
-                { name: 'publishers/google/models/lyria-realtime' },
-                { name: 'publishers/google/models/lyria-3-clip-preview' },
               ],
             }),
             { status: 200, headers: { 'Content-Type': 'application/json' } },
@@ -59,7 +75,11 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
         }
         if (url.includes('/v1beta1/projects/') && url.endsWith('/interactions')) {
           const body = JSON.parse(init.body);
-          if (body.model === 'gemini-3.8-flash' || body.model === 'gemini-3.7-flash') {
+          if (
+            body.model === 'gemini-4-hydrogen' ||
+            body.model === 'gemini-3.8-flash' ||
+            body.model === 'gemini-3.7-flash'
+          ) {
             return new Response(
               JSON.stringify({
                 status: 'completed',
@@ -98,7 +118,11 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
               { status: 200, headers: { 'Content-Type': 'application/json' } },
             );
           }
-          if (body.model === 'lyria-3-clip-preview') {
+          if (
+            body.model === 'lyria-3.5' ||
+            body.model === 'lyria-3-pro-preview' ||
+            body.model === 'lyria-3-clip-preview'
+          ) {
             return new Response(
               JSON.stringify({
                 status: 'completed',
@@ -239,9 +263,18 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
     });
     expect(modelsRes.status).toBe(200);
     const modelsJson = await modelsRes.json();
-    expect(modelsJson.theme).toEqual(['gemini-3.8-flash', 'gemini-3.7-flash']);
+    expect(modelsJson.theme[0]).toBe('gemini-4-hydrogen');
+    expect(modelsJson.theme).toEqual([
+      'gemini-4-hydrogen',
+      'gemini-3.8-flash',
+      'gemini-3.7-flash',
+      'gemini-3.5-flash-lite',
+      'gemini-4-neon',
+      'gemini-4-carbon',
+    ]);
     expect(modelsJson.image[0]).toBe('gemini-nano-banana-3');
-    expect(modelsJson.music).toEqual(['lyria-3-clip-preview']);
+    expect(modelsJson.image).toContain('gemini-3.1-flash-lite-image');
+    expect(modelsJson.music).toEqual(['lyria-3.5', 'lyria-3-clip-preview', 'lyria-3-pro-preview']);
     expect(modelsJson.theme).not.toContain('gemini-2.5-flash');
     expect(modelsJson.music).not.toContain('lyria-002');
     expect(modelsJson.music).not.toContain('lyria-realtime');
@@ -253,8 +286,17 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(themeRes.status).toBe(200);
-    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-3.8-flash');
+    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-4-hydrogen');
     expect((await themeRes.json())['theme-name']).toBe('Tridorian Emerald');
+    const themeReq = JSON.parse(
+      apiCalls.find((c) => c.url.endsWith('/interactions') && JSON.parse(c.init.body).model === 'gemini-4-hydrogen').init.body,
+    );
+    expect(themeReq.generation_config?.thinking_level).toBeUndefined();
+    expect(themeReq.response_format.properties['theme-name'].description).toBeTruthy();
+    expect(themeReq.response_format.properties['music-prompt'].description).not.toContain('Rhodes');
+    expect(themeReq.response_format.required).toEqual(
+      expect.arrayContaining(['theme-name', 'image-prompt', 'music-prompt']),
+    );
 
     const imgRes = await fetch(`${baseUrl}/api/generate-image`, {
       method: 'POST',
@@ -264,6 +306,11 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
     expect(imgRes.status).toBe(200);
     expect(imgRes.headers.get('x-vertex-model')).toBe('gemini-nano-banana-3');
     expect((await imgRes.json()).imageDataUrl).toBe('data:image/png;base64,aW1nZGF0YQ==');
+    const imgReq = JSON.parse(
+      apiCalls.find((c) => c.url.endsWith('/interactions') && JSON.parse(c.init.body).model === 'gemini-nano-banana-3').init.body,
+    );
+    expect(imgReq.response_modalities).toEqual(['image']);
+    expect(imgReq.generation_config?.image_config?.aspect_ratio).toBe('16:9');
 
     const musicRes = await fetch(`${baseUrl}/api/generate-music`, {
       method: 'POST',
@@ -271,7 +318,7 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(musicRes.status).toBe(200);
-    expect(musicRes.headers.get('x-vertex-model')).toBe('lyria-3-clip-preview');
+    expect(musicRes.headers.get('x-vertex-model')).toBe('lyria-3.5');
     expect((await musicRes.json()).audioDataUrl).toBe('data:audio/mpeg;base64,YXVkaW9kYXRh');
 
     const interactionCalls = apiCalls.filter((c) => c.url.endsWith('/interactions'));
@@ -369,5 +416,57 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
     });
     expect(rateErr.status).toBe(429);
     expect(rateCalls.length).toBe(1);
+  });
+
+  it('ranks lyria-3-clip-preview ahead of lyria-3-pro-preview and retries with generic prompt on recitation 400', async () => {
+    const musicPrompts = [];
+    await startServer({
+      enableDiscovery: true,
+      fetchImpl: async (url, init) => {
+        if (init?.method === 'GET' && url.includes('/v1beta1/publishers/google/models')) {
+          return new Response(
+            JSON.stringify({
+              publisherModels: [
+                { name: 'publishers/google/models/lyria-3-pro-preview' },
+                { name: 'publishers/google/models/lyria-3-clip-preview' },
+              ],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } },
+          );
+        }
+        const body = JSON.parse(init.body);
+        musicPrompts.push({ model: body.model, input: body.input });
+        if (musicPrompts.length === 1) {
+          return new Response(
+            JSON.stringify({
+              error: {
+                code: 'recitation',
+                message: 'Request blocked due to copyright/recitation content.',
+              },
+            }),
+            { status: 400 },
+          );
+        }
+        return new Response(
+          JSON.stringify({
+            status: 'completed',
+            outputs: [{ type: 'audio', mime_type: 'audio/mpeg', data: 'cmV0cnlvaw==' }],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      },
+    });
+
+    const res = await fetch(`${baseUrl}/api/generate-music`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
+      body: JSON.stringify({ prompt: 'branded electric keyboard groove' }),
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-vertex-model')).toBe('lyria-3-clip-preview');
+    expect((await res.json()).audioDataUrl).toBe('data:audio/mpeg;base64,cmV0cnlvaw==');
+    expect(musicPrompts.length).toBe(2);
+    expect(musicPrompts[0].model).toBe('lyria-3-clip-preview');
+    expect(musicPrompts[1].input).toContain('warm analog synthesizer pads');
   });
 });
