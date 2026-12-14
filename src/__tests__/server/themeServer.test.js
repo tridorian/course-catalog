@@ -76,6 +76,7 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
         if (url.includes('/v1beta1/projects/') && url.endsWith('/interactions')) {
           const body = JSON.parse(init.body);
           if (
+            body.model === 'gemini-3.5-flash-lite' ||
             body.model === 'gemini-4-hydrogen' ||
             body.model === 'gemini-3.8-flash' ||
             body.model === 'gemini-3.7-flash'
@@ -263,12 +264,12 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
     });
     expect(modelsRes.status).toBe(200);
     const modelsJson = await modelsRes.json();
-    expect(modelsJson.theme[0]).toBe('gemini-4-hydrogen');
+    expect(modelsJson.theme[0]).toBe('gemini-3.5-flash-lite');
     expect(modelsJson.theme).toEqual([
-      'gemini-4-hydrogen',
+      'gemini-3.5-flash-lite',
       'gemini-3.8-flash',
       'gemini-3.7-flash',
-      'gemini-3.5-flash-lite',
+      'gemini-4-hydrogen',
       'gemini-4-neon',
       'gemini-4-carbon',
     ]);
@@ -286,10 +287,10 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
       body: JSON.stringify({ prompt: 'emerald dark' }),
     });
     expect(themeRes.status).toBe(200);
-    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-4-hydrogen');
+    expect(themeRes.headers.get('x-vertex-model')).toBe('gemini-3.5-flash-lite');
     expect((await themeRes.json())['theme-name']).toBe('Tridorian Emerald');
     const themeReq = JSON.parse(
-      apiCalls.find((c) => c.url.endsWith('/interactions') && JSON.parse(c.init.body).model === 'gemini-4-hydrogen').init.body,
+      apiCalls.find((c) => c.url.endsWith('/interactions') && JSON.parse(c.init.body).model === 'gemini-3.5-flash-lite').init.body,
     );
     expect(themeReq.generation_config?.thinking_level).toBeUndefined();
     expect(themeReq.response_format.properties['theme-name'].description).toBeTruthy();
@@ -468,5 +469,61 @@ describe('zero-key Vertex AI Interactions server (server/index.js)', () => {
     expect(musicPrompts.length).toBe(2);
     expect(musicPrompts[0].model).toBe('lyria-3-clip-preview');
     expect(musicPrompts[1].input).toContain('warm analog synthesizer pads');
+  });
+
+  it('normalizes double-hash hex strings, rgba panels, opaque accent-muted, bare shadows, and 5 swatches', async () => {
+    await startServer({
+      enableDiscovery: false,
+      themeModels: 'gemini-3.5-flash-lite',
+      fetchImpl: async () =>
+        new Response(
+          JSON.stringify({
+            status: 'completed',
+            outputs: [
+              {
+                type: 'text',
+                text: JSON.stringify({
+                  'theme-name': 'Glacial Starlight Night',
+                  'bg-base': '##060D1A',
+                  'bg-gradient': 'radial-gradient(circle, ##38BDF8 0%, ##060D1A 70%)',
+                  'bg-panel': 'rgba(11, 22, 41, 0.88)',
+                  'bg-muted': '##10203A',
+                  'bg-elevated': '##152A4A',
+                  'text-main': '##EBF5FF',
+                  'text-muted': '##94B4D6',
+                  'border-main': '##1E3A5F',
+                  'border-subtle': '##132642',
+                  'accent-bg': '##38BDF8',
+                  'accent-fg': '##041221',
+                  'accent-text': '##7DD3FC',
+                  'accent-muted': '#0369a1',
+                  'accent-border': '##7DD3FC',
+                  'shadow-accent': 'rgba(56, 189, 248, 0.25)',
+                  swatches: ['##060D1A', '##0B1629', '##38BDF8', '##7DD3FC', '##EBF5FF'],
+                }),
+              },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+    });
+
+    const res = await fetch(`${baseUrl}/api/generate-theme`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
+      body: JSON.stringify({ prompt: 'icy night' }),
+    });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body['bg-base']).toBe('#060d1a');
+    expect(body['bg-panel']).toBe('#0b1629');
+    expect(body['accent-bg']).toBe('#38bdf8');
+    expect(body['text-main']).toBe('#ebf5ff');
+    expect(body['bg-gradient']).toBe('radial-gradient(circle, #38BDF8 0%, #060D1A 70%)');
+    expect(body['accent-muted']).toBe('rgba(56, 189, 248, 0.12)');
+    expect(body['accent-border']).toBe('rgba(56, 189, 248, 0.3)');
+    expect(body['shadow-accent']).toBe('0 0 15px rgba(56, 189, 248, 0.25)');
+    expect(body.swatches).toEqual(['#060d1a', '#0b1629', '#38bdf8']);
+    expect(JSON.stringify(body)).not.toContain('##');
   });
 });

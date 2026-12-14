@@ -52,23 +52,72 @@ const THEME_RESPONSE_SCHEMA = {
       type: 'string',
       description: 'Detailed 30-second seamless looping instrumental ambient focus soundtrack prompt specifying genre, tempo BPM, mood, and strictly generic instrument names (e.g. warm analog synth pads, soft electric piano chords, gentle rain texture). Never include brand names, artist names, song titles, or fictional character names. Strictly instrumental with no vocals.',
     },
-    'bg-base': { type: 'string' },
-    'bg-gradient': { type: 'string' },
+    'bg-base': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for the page background (e.g. #0a0f1d). Never use double ##.',
+    },
+    'bg-gradient': {
+      type: 'string',
+      description: "Valid CSS linear-gradient(...) or radial-gradient(...) using single-# hex or rgba colors matching bg-base (or 'none').",
+    },
     'bg-pattern': { type: 'string', enum: ['grid', 'dots', 'stripes', 'waves', 'circuit', 'none'] },
-    'bg-panel': { type: 'string' },
-    'bg-muted': { type: 'string' },
-    'bg-elevated': { type: 'string' },
-    'text-main': { type: 'string' },
-    'text-muted': { type: 'string' },
-    'border-main': { type: 'string' },
-    'border-subtle': { type: 'string' },
-    'accent-bg': { type: 'string' },
-    'accent-fg': { type: 'string' },
-    'accent-text': { type: 'string' },
-    'accent-muted': { type: 'string' },
-    'accent-border': { type: 'string' },
-    'shadow-accent': { type: 'string' },
-    swatches: { type: 'array', items: { type: 'string' } },
+    'bg-panel': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for card/panel surfaces (e.g. #14203a).',
+    },
+    'bg-muted': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for secondary/muted surfaces (e.g. #1a2a4c).',
+    },
+    'bg-elevated': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for elevated/hover surfaces (e.g. #1f335c).',
+    },
+    'text-main': {
+      type: 'string',
+      description: 'High-contrast solid 6-digit hex color with a single # prefix for primary text (>= 7:1 contrast against bg-panel).',
+    },
+    'text-muted': {
+      type: 'string',
+      description: 'Readable solid 6-digit hex color with a single # prefix for secondary text (>= 4.5:1 contrast against bg-panel).',
+    },
+    'border-main': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for primary borders.',
+    },
+    'border-subtle': {
+      type: 'string',
+      description: 'Solid 6-digit hex color with a single # prefix for subtle divider borders.',
+    },
+    'accent-bg': {
+      type: 'string',
+      description: 'Vibrant 6-digit hex color with a single # prefix for primary buttons and active accents (e.g. #38bdf8).',
+    },
+    'accent-fg': {
+      type: 'string',
+      description: 'High-contrast 6-digit hex color with a single # prefix for text on accent-bg (#000000 or #ffffff).',
+    },
+    'accent-text': {
+      type: 'string',
+      description: 'Readable 6-digit hex color with a single # prefix for accent text on bg-panel.',
+    },
+    'accent-muted': {
+      type: 'string',
+      description: 'Translucent CSS rgba(r, g, b, 0.12) tint matching accent-bg (never an opaque hex color).',
+    },
+    'accent-border': {
+      type: 'string',
+      description: 'Translucent CSS rgba(r, g, b, 0.3) border color matching accent-bg.',
+    },
+    'shadow-accent': {
+      type: 'string',
+      description: 'Valid CSS box-shadow value with offsets and blur (e.g. 0 0 15px rgba(56, 189, 248, 0.25)).',
+    },
+    swatches: {
+      type: 'array',
+      description: 'Exactly 3 solid 6-digit hex colors with single # prefixes: [bg-base, accent-bg, text-main].',
+      items: { type: 'string' },
+    },
     music: {
       type: 'object',
       properties: {
@@ -132,11 +181,127 @@ function compareModelVersionsDesc(a, b) {
   return a.localeCompare(b);
 }
 
+function normalizeHexColor(value, fallback) {
+  if (typeof value !== 'string') return fallback;
+  const trimmed = value.trim();
+  const hexBody = trimmed.replace(/^#+\s*/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(hexBody)) {
+    const expanded = hexBody
+      .split('')
+      .map((c) => c + c)
+      .join('')
+      .toLowerCase();
+    return `#${expanded}`;
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(hexBody)) {
+    return `#${hexBody.toLowerCase()}`;
+  }
+  const rgbMatch = trimmed.match(
+    /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/i,
+  );
+  if (rgbMatch) {
+    const toHex = (n) => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0');
+    return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
+  }
+  return fallback;
+}
+
+function hexToRgba(hex, alpha) {
+  const clean = normalizeHexColor(hex, '#26d07c').slice(1);
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function parseRgbaAlpha(value) {
+  if (typeof value !== 'string') return null;
+  const match = value
+    .trim()
+    .match(/^rgba\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*([\d.]+)\s*\)$/i);
+  if (!match) return null;
+  const alpha = Number(match[4]);
+  return Number.isFinite(alpha) ? { alpha, formatted: `rgba(${match[1]}, ${match[2]}, ${match[3]}, ${alpha})` } : null;
+}
+
+function normalizeThemePayload(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  const normalized = { ...raw };
+  const hexDefaults = {
+    'bg-base': '#080c08',
+    'bg-panel': '#0d180f',
+    'bg-muted': '#122517',
+    'bg-elevated': '#1a3321',
+    'text-main': '#f0fdf4',
+    'text-muted': '#86efac',
+    'border-main': '#1f3d25',
+    'border-subtle': '#132817',
+    'accent-bg': '#26d07c',
+    'accent-fg': '#04120b',
+    'accent-text': '#4ade80',
+  };
+
+  for (const [key, fallback] of Object.entries(hexDefaults)) {
+    normalized[key] = normalizeHexColor(normalized[key], fallback);
+  }
+
+  const accentBg = normalized['accent-bg'];
+
+  if (typeof normalized['bg-gradient'] === 'string') {
+    const grad = normalized['bg-gradient'].trim().replace(/##+([0-9a-fA-F]{3,6})/g, '#$1');
+    normalized['bg-gradient'] = /^(linear-gradient|radial-gradient|conic-gradient)\(/i.test(grad) || grad === 'none'
+      ? grad
+      : 'none';
+  } else {
+    normalized['bg-gradient'] = 'none';
+  }
+
+  const mutedRgba = parseRgbaAlpha(normalized['accent-muted']);
+  normalized['accent-muted'] = mutedRgba && mutedRgba.alpha > 0 && mutedRgba.alpha <= 0.35
+    ? mutedRgba.formatted
+    : hexToRgba(accentBg, 0.12);
+
+  const borderRgba = parseRgbaAlpha(normalized['accent-border']);
+  normalized['accent-border'] = borderRgba && borderRgba.alpha > 0 && borderRgba.alpha <= 0.6
+    ? borderRgba.formatted
+    : hexToRgba(accentBg, 0.3);
+
+  const defaultShadow = `0 0 15px ${hexToRgba(accentBg, 0.25)}`;
+  if (typeof normalized['shadow-accent'] === 'string') {
+    const shadow = normalized['shadow-accent'].trim().replace(/##+([0-9a-fA-F]{3,6})/g, '#$1');
+    if (/^-?\d/.test(shadow)) {
+      normalized['shadow-accent'] = shadow;
+    } else if (/^(rgba?\(|#[0-9a-fA-F]{3,6}$)/i.test(shadow)) {
+      normalized['shadow-accent'] = `0 0 15px ${shadow}`;
+    } else {
+      normalized['shadow-accent'] = defaultShadow;
+    }
+  } else {
+    normalized['shadow-accent'] = defaultShadow;
+  }
+
+  const rawSwatches = Array.isArray(normalized.swatches) ? normalized.swatches : [];
+  const cleanSwatches = [];
+  for (const entry of rawSwatches) {
+    const hex = normalizeHexColor(entry, '');
+    if (hex && !cleanSwatches.includes(hex)) {
+      cleanSwatches.push(hex);
+    }
+    if (cleanSwatches.length >= 3) break;
+  }
+  normalized.swatches =
+    cleanSwatches.length === 3
+      ? cleanSwatches
+      : [normalized['bg-base'], accentBg, normalized['text-main']];
+
+  return normalized;
+}
+
 function compareThemeModelsDesc(a, b) {
   const tierRank = (name) => {
-    if (/^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-hydrogen(?:-preview)?$/.test(name)) return 0;
+    if (/^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash-lite(?:-preview)?$/.test(name)) return 0;
     if (/^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash(?:-preview)?$/.test(name)) return 1;
-    if (/^gemini-([3-9]|[1-9]\d+)(?:\.\d+)?-flash-lite(?:-preview)?$/.test(name)) return 2;
+    if (/^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-hydrogen(?:-preview)?$/.test(name)) return 2;
     if (/^gemini-([4-9]|[1-9]\d+)(?:\.\d+)?-neon(?:-preview)?$/.test(name)) return 3;
     return 4;
   };
@@ -598,7 +763,7 @@ export function createServerHandler(options = {}) {
     if (!cleaned) {
       throw createHttpError(502, 'EMPTY_THEME', 'No theme JSON returned from Interactions API.');
     }
-    return { payload: JSON.parse(cleaned), model };
+    return { payload: normalizeThemePayload(JSON.parse(cleaned)), model };
   }
 
   async function handleGenerateImage(prompt) {

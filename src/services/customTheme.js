@@ -323,25 +323,64 @@ function isDarkColor(hex) {
   return true;
 }
 
-// Helper to parse hex to RGB
+// Helper to parse hex or rgb/rgba to RGB
 export function hexToRgb(hex) {
   if (!hex || typeof hex !== 'string') return null;
-  const cleanHex = hex.replace('#', '').trim();
-  if (cleanHex.length === 3) {
+  const trimmed = hex.trim();
+  const cleanHex = trimmed.replace(/^#+\s*/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(cleanHex)) {
     return {
       r: parseInt(cleanHex[0] + cleanHex[0], 16),
       g: parseInt(cleanHex[1] + cleanHex[1], 16),
       b: parseInt(cleanHex[2] + cleanHex[2], 16)
     };
   }
-  if (cleanHex.length === 6) {
+  if (/^[0-9a-fA-F]{6}$/.test(cleanHex)) {
     return {
       r: parseInt(cleanHex.substring(0, 2), 16),
       g: parseInt(cleanHex.substring(2, 4), 16),
       b: parseInt(cleanHex.substring(4, 6), 16)
     };
   }
+  const rgbMatch = trimmed.match(
+    /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/i
+  );
+  if (rgbMatch) {
+    return {
+      r: Math.max(0, Math.min(255, Number(rgbMatch[1]))),
+      g: Math.max(0, Math.min(255, Number(rgbMatch[2]))),
+      b: Math.max(0, Math.min(255, Number(rgbMatch[3])))
+    };
+  }
   return null;
+}
+
+export function sanitizeThemeColor(val, fallback) {
+  if (typeof val !== 'string') return fallback;
+  const trimmed = val.trim();
+  const cleanHex = trimmed.replace(/^#+\s*/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(cleanHex)) {
+    return `#${cleanHex[0]}${cleanHex[0]}${cleanHex[1]}${cleanHex[1]}${cleanHex[2]}${cleanHex[2]}`.toLowerCase();
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(cleanHex)) {
+    return `#${cleanHex.toLowerCase()}`;
+  }
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*[\d.]+)?\s*\)$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return fallback;
+}
+
+export function sanitizeBoxShadow(val, accentHex) {
+  const rgb = hexToRgb(accentHex) || { r: 34, g: 197, b: 94 };
+  const fallback = `0 0 15px rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.2)`;
+  if (typeof val !== 'string') return fallback;
+  const cleaned = val.trim().replace(/##+([0-9a-fA-F]{3,6})/g, '#$1');
+  if (/^-?\d/.test(cleaned)) return cleaned;
+  if (/^(rgba?\(|#[0-9a-fA-F]{3,6}$)/i.test(cleaned)) {
+    return `0 0 15px ${cleaned}`;
+  }
+  return fallback;
 }
 
 // Helper to convert RGB to Hex
@@ -466,15 +505,18 @@ export function injectCustomThemeStyles(vars) {
     document.head.appendChild(styleTag);
   }
 
-  const bgPanel = vars['bg-panel'] || '#0d180f';
-  const bgBase = vars['bg-base'] || '#080c08';
-  const accentBg = vars['accent-bg'] || '#22c55e';
+  const bgPanel = sanitizeThemeColor(vars['bg-panel'], '#0d180f');
+  const bgBase = sanitizeThemeColor(vars['bg-base'], '#080c08');
+  const accentBg = sanitizeThemeColor(vars['accent-bg'], '#22c55e');
+  const bgGradient = typeof vars['bg-gradient'] === 'string'
+    ? vars['bg-gradient'].trim().replace(/##+([0-9a-fA-F]{3,6})/g, '#$1')
+    : 'none';
 
   // Enforce WCAG AAA 7.0:1 contrast ratio programmatically for readability
-  const textMain = enforceContrast(vars['text-main'] || '#f0fdf4', bgPanel, 7.0);
-  const textMuted = enforceContrast(vars['text-muted'] || '#86efac', bgPanel, 7.0);
-  const accentText = enforceContrast(vars['accent-text'] || '#4ade80', bgPanel, 7.0);
-  const accentFg = enforceContrast(vars['accent-fg'] || '#ffffff', accentBg, 5.0);
+  const textMain = enforceContrast(sanitizeThemeColor(vars['text-main'], '#f0fdf4'), bgPanel, 7.0);
+  const textMuted = enforceContrast(sanitizeThemeColor(vars['text-muted'], '#86efac'), bgPanel, 7.0);
+  const accentText = enforceContrast(sanitizeThemeColor(vars['accent-text'], '#4ade80'), bgPanel, 7.0);
+  const accentFg = enforceContrast(sanitizeThemeColor(vars['accent-fg'], '#ffffff'), accentBg, 5.0);
 
   const isLight = textMain ? isDarkColor(textMain) : false;
 
@@ -541,20 +583,20 @@ export function injectCustomThemeStyles(vars) {
     .theme-custom {
       color-scheme: ${isLight ? 'light' : 'dark'};
       --bg-base: ${bgBase};
-      --bg-gradient: ${vars['bg-gradient'] || 'none'};
+      --bg-gradient: ${bgGradient || 'none'};
       --bg-panel: ${bgPanel};
-      --bg-muted: ${vars['bg-muted'] || '#122517'};
-      --bg-elevated: ${vars['bg-elevated'] || '#1a3321'};
+      --bg-muted: ${sanitizeThemeColor(vars['bg-muted'], '#122517')};
+      --bg-elevated: ${sanitizeThemeColor(vars['bg-elevated'], '#1a3321')};
       --text-main: ${textMain};
       --text-muted: ${textMuted};
-      --border-main: ${vars['border-main'] || '#1f3d25'};
-      --border-subtle: ${vars['border-subtle'] || '#132817'};
+      --border-main: ${sanitizeThemeColor(vars['border-main'], '#1f3d25')};
+      --border-subtle: ${sanitizeThemeColor(vars['border-subtle'], '#132817')};
       --accent-bg: ${accentBg};
       --accent-fg: ${accentFg};
       --accent-text: ${accentText};
-      --accent-muted: ${vars['accent-muted'] || 'rgba(34, 197, 94, 0.08)'};
-      --accent-border: ${vars['accent-border'] || 'rgba(34, 197, 94, 0.25)'};
-      --shadow-accent: ${vars['shadow-accent'] || '0 0 15px rgba(34, 197, 94, 0.2)'};
+      --accent-muted: ${sanitizeThemeColor(vars['accent-muted'], 'rgba(34, 197, 94, 0.08)')};
+      --accent-border: ${sanitizeThemeColor(vars['accent-border'], 'rgba(34, 197, 94, 0.25)')};
+      --shadow-accent: ${sanitizeBoxShadow(vars['shadow-accent'], accentBg)};
       --quiz-correct-bg: ${quizCorrectBg};
       --quiz-correct-text: ${quizCorrectText};
       --quiz-correct-border: ${quizCorrectBorder};
