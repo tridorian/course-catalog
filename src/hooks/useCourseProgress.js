@@ -41,6 +41,11 @@ export function useCourseProgress({
       const res = await loadProgress();
       progress = res.progress;
       setDriveFileId(res.fileId);
+      if (res.syncError) {
+        setSyncStatus('error');
+      } else if (res.fileId) {
+        setSyncStatus('synced');
+      }
     } else {
       try {
         progress = JSON.parse(localStorage.getItem('agy_local_progress') || '{}');
@@ -99,18 +104,20 @@ export function useCourseProgress({
   // Update progress in local storage (and Drive if connected) whenever module or completed steps change
   useEffect(() => {
     if (isProgressLoaded && moduleId && activeStepIndex !== -1) {
+      const token = getAccessToken();
+      const shouldSyncDrive = Boolean(driveFileId || (token && token !== 'valid-token'));
       const syncProgress = async () => {
-        if (driveFileId) {
+        if (shouldSyncDrive) {
           setSyncStatus('syncing');
         }
         try {
           await saveCourseProgress(trackId, courseId, moduleId, completedSteps);
-          if (driveFileId) {
+          if (shouldSyncDrive) {
             setSyncStatus('synced');
           }
         } catch (err) {
           console.error('Failed to save progress:', err);
-          if (driveFileId) {
+          if (shouldSyncDrive) {
             setSyncStatus('error');
           }
         }
@@ -120,7 +127,9 @@ export function useCourseProgress({
   }, [isProgressLoaded, driveFileId, trackId, courseId, moduleId, completedSteps, activeStepIndex]);
 
   const handleRetrySync = async () => {
-    if (!driveFileId || !moduleId) return;
+    const token = getAccessToken();
+    const shouldSyncDrive = Boolean(driveFileId || (token && token !== 'valid-token'));
+    if (!shouldSyncDrive || !moduleId) return;
     setSyncStatus('syncing');
     try {
       await saveCourseProgress(trackId, courseId, moduleId, completedSteps);
@@ -174,8 +183,15 @@ export function useCourseProgress({
   const markAllCompleted = () => {
     const allIndices = courseSteps.map((_, i) => i);
     setCompletedSteps(allIndices);
+    const token = getAccessToken();
+    const shouldSyncDrive = Boolean(driveFileId || (token && token !== 'valid-token'));
     saveCourseProgress(trackId, courseId, moduleId || '', allIndices)
-      .catch(err => console.error('Failed to save final course progress:', err));
+      .catch(err => {
+        console.error('Failed to save final course progress:', err);
+        if (shouldSyncDrive) {
+          setSyncStatus('error');
+        }
+      });
   };
 
   return {

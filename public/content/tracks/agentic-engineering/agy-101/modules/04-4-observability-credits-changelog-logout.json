@@ -17,12 +17,12 @@
     },
     {
       "type": "p",
-      "content": "Inspect active quota and token metrics with `/usage` (alias `/quota`) and verify remaining cloud balance with `/credits`."
+      "content": "Inspect active quota and token metrics with `/usage` (or `agy usage` from the shell) and verify remaining AI credit balance with `/credits`."
     },
     {
       "type": "code",
       "language": "text",
-      "content": "/usage\n/credits"
+      "content": "/usage\n/credits\nagy usage"
     },
     {
       "type": "h2",
@@ -30,12 +30,12 @@
     },
     {
       "type": "p",
-      "content": "Keep your environment aligned with upstream platform updates by launching the interactive release notes viewer:"
+      "content": "Keep your environment aligned with upstream platform updates by launching the interactive release notes viewer (or running `agy changelog` from the shell):"
     },
     {
       "type": "code",
       "language": "text",
-      "content": "/changelog"
+      "content": "/changelog\nagy changelog"
     },
     {
       "type": "h2",
@@ -43,16 +43,24 @@
     },
     {
       "type": "p",
-      "content": "When completing work on a shared or remote host, purge authentication tokens and disconnect active profiles using `/logout`."
+      "content": "When completing work on a shared or remote host, purge saved authentication tokens and disconnect active profiles using `/logout` (or `agy logout`)."
     },
     {
       "type": "code",
       "language": "text",
-      "content": "/logout"
+      "content": "/logout\nagy logout"
     },
     {
       "type": "info",
       "content": "The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
+    },
+    {
+      "type": "h3",
+      "content": "Check Your Understanding"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What should you run after finishing work on a shared or remote machine to prevent credential reuse?\n- A) /changelog\n- B) /logout\n- C) /credits\n- D) /config\n\nFeedback: Option B is correct. `/logout` (or `agy logout`) clears saved authentication tokens from the system keyring."
     }
   ]
 }

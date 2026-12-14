@@ -48,6 +48,9 @@ describe('googleDrive service', () => {
           }),
         })
       );
+      const calledUrl = global.fetch.mock.calls[0][0];
+      expect(calledUrl).toContain('spaces=appDataFolder');
+      expect(calledUrl).not.toContain('spaces%20%3D');
     });
 
     it('creates a new file when file is not found', async () => {
@@ -126,6 +129,22 @@ describe('googleDrive service', () => {
         'track1_course1': { activeModuleId: '1' },
         'track1_course2': { activeModuleId: '2' }
       });
+    });
+
+    it('sets syncError when Drive fetch fails while signed in', async () => {
+      getAccessToken.mockReturnValue('fake-token');
+      localStorage.setItem('agy_local_progress', JSON.stringify({ 'track1_course1': { activeModuleId: '1' } }));
+
+      global.fetch.mockResolvedValueOnce({
+        ok: false,
+        status: 400,
+        json: async () => ({ error: { message: 'Invalid Value' } }),
+      });
+
+      const result = await loadProgress();
+      expect(result.fileId).toBeNull();
+      expect(result.syncError).toBe(true);
+      expect(result.progress).toEqual({ 'track1_course1': { activeModuleId: '1' } });
     });
   });
 

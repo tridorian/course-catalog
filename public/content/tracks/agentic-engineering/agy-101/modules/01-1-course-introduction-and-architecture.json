@@ -24,7 +24,7 @@
       "type": "list",
       "items": [
         "**Autonomous Execution Loop**: Antigravity agents operate as full-fledged software engineers that explore, plan, edit, test, and verify.",
-        "**Version Parity**: Requires Antigravity v1.23.2 or higher (v2.0.0+ supported), ensuring modern workspace policy enforcement.",
+        "**Modern CLI & Sandbox**: Antigravity v2.0+ ships with a built-in terminal sandbox, workspace policy enforcement, plugins, and MCP integrations.",
         "**Identity-First Authentication**: Employs Google Cloud ADC and Workload Identity Federation rather than fragile, long-lived API keys."
       ]
     },

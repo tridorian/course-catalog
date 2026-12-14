@@ -94,6 +94,19 @@ export function parseSingleTextBlock(text) {
   };
 }
 
+function findQuizHeaderIndex(blocks) {
+  if (!Array.isArray(blocks)) return -1;
+  return blocks.findIndex((b) => {
+    if (b.type !== 'h1' && b.type !== 'h2' && b.type !== 'h3') return false;
+    const text = (b.content || '').toLowerCase();
+    return (
+      text.includes('check your understanding') ||
+      text.includes('final assessment') ||
+      text.includes('knowledge check')
+    );
+  });
+}
+
 /**
  * Extracts inline quiz questions from a module's raw block array.
  * @param {Array} blocks - The blocks array from a module JSON file.
@@ -102,11 +115,7 @@ export function parseSingleTextBlock(text) {
 export function extractQuizQuestions(blocks) {
   if (!Array.isArray(blocks)) return null;
 
-  // Find Check Your Understanding header block
-  const headerIndex = blocks.findIndex(b => 
-    (b.type === 'h1' || b.type === 'h2' || b.type === 'h3') &&
-    b.content && b.content.toLowerCase().includes('check your understanding')
-  );
+  const headerIndex = findQuizHeaderIndex(blocks);
   if (headerIndex === -1) return null;
 
   const quizBlocks = blocks.slice(headerIndex + 1);
@@ -248,10 +257,7 @@ export function extractQuizQuestions(blocks) {
 export function replaceQuizWithWidget(blocks) {
   if (!Array.isArray(blocks)) return blocks;
 
-  const headerIndex = blocks.findIndex(b => 
-    (b.type === 'h1' || b.type === 'h2' || b.type === 'h3') &&
-    b.content && b.content.toLowerCase().includes('check your understanding')
-  );
+  const headerIndex = findQuizHeaderIndex(blocks);
   if (headerIndex === -1) return blocks;
 
   const questions = extractQuizQuestions(blocks);
