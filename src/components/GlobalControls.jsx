@@ -36,12 +36,10 @@ const GlobalControls = ({ theme, setTheme }) => {
   const [showGenerator, setShowGenerator] = useState(false);
   const [prompt, setPrompt] = useState('');
   const [apiKey, setApiKey] = useState(() => {
-    const LEAKED_KEY = 'AIzaSyCrQVmC1PFEFb-oLAuOQdT7Jr-gb9W-JzY';
     const isValid = (k) => {
       if (!k) return false;
       const trimmed = k.trim();
-      return trimmed !== LEAKED_KEY && 
-             trimmed !== 'your-gemini-api-key-here' && 
+      return trimmed !== 'your-gemini-api-key-here' &&
              !trimmed.startsWith('your-');
     };
 
@@ -222,7 +220,7 @@ const GlobalControls = ({ theme, setTheme }) => {
     }
 
     try {
-      addLog("Step 1/3: Calling Gemini API (gemini-2.0-flash) to generate custom color palette & styling tokens...");
+      addLog("Step 1/3: Calling Vertex AI Interactions API (auto-discovered model) to generate custom color palette & styling tokens...");
       const themeVars = await generateThemeWithGemini(prompt, apiKey);
       addLog(`[Gemini] ✅ Colors generated successfully! Created theme: "${themeVars['theme-name']}"`);
       addLog(`[Gemini] Theme Variables:`);
@@ -244,7 +242,7 @@ const GlobalControls = ({ theme, setTheme }) => {
       saveCustomTheme(themeVars, true);
       localStorage.setItem('tridorian_last_theme_gen_time', Date.now().toString());
 
-      addLog("Step 2/3: Dispatching background image request to Imagen AI (imagen-4.0-generate-001)...");
+      addLog("Step 2/3: Dispatching background image request to Vertex AI Interactions API (auto-discovered image model)...");
       addLog(`[Imagen] Requesting 1:1 aspect ratio JPEG texture. Timeout threshold: 30 seconds.`);
       setGenStatus("Synthesizing theme background image (Imagen AI)...");
       try {
@@ -259,7 +257,7 @@ const GlobalControls = ({ theme, setTheme }) => {
         console.warn("Failed to generate background image with Imagen, falling back to pre-built textures:", err);
       }
 
-      addLog("Step 3/3: Dispatching audio loop request to Lyria AI (lyria-3-clip-preview)...");
+      addLog("Step 3/3: Dispatching audio loop request to Vertex AI Interactions API (auto-discovered Lyria model)...");
       addLog(`[Lyria] Prompting for a 30-second seamless looping instrumental track. Timeout threshold: 30 seconds.`);
       setGenStatus("Synthesizing ambient music track (Lyria AI)...");
       try {
@@ -308,10 +306,12 @@ const GlobalControls = ({ theme, setTheme }) => {
       }, 7000);
     } catch (e) {
       addLog(`❌ Pipeline aborted with error: ${e.message}`);
-      if (e.message === 'API_KEY_REQUIRED') {
-        setGenError("A Gemini API Key is required to run the theme generator.");
-      } else if (e.message.includes('restricted with service accounts') || e.message.includes('PERMISSION_DENIED') || e.message.includes('403')) {
-        setGenError("GCP Service Account authorization returned 403. You can enter your personal Gemini API key below to generate themes directly.");
+      if (e.message === 'AUTH_REQUIRED' || e.message.includes('401')) {
+        setGenError("Sign in with your @tridorian.com Google account (or enter a personal Gemini API key) to generate AI themes.");
+      } else if (e.message === 'API_KEY_REQUIRED') {
+        setGenError("Sign in with your @tridorian.com Google account or enter a Gemini API Key to run the theme generator.");
+      } else if (e.message.includes('DOMAIN_FORBIDDEN') || e.message.includes('PERMISSION_DENIED') || e.message.includes('403')) {
+        setGenError("AI theme backend requires an authorized @tridorian.com Google account (403).");
       } else {
         setGenError(e.message);
       }

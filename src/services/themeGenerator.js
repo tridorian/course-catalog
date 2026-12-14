@@ -4,13 +4,10 @@ import { getAccessToken } from './googleAuth';
 import { APP_CONFIG } from '../config';
 
 function getValidApiKey(userApiKey = '') {
-  const LEAKED_KEY = 'AIzaSyCrQVmC1PFEFb-oLAuOQdT7Jr-gb9W-JzY';
-
   const isValid = (k) => {
     if (!k) return false;
     const trimmed = k.trim();
-    return trimmed !== LEAKED_KEY && 
-           trimmed !== 'your-gemini-api-key-here' && 
+    return trimmed !== 'your-gemini-api-key-here' &&
            !trimmed.startsWith('your-');
   };
 
@@ -38,44 +35,47 @@ function getValidApiKey(userApiKey = '') {
   return '';
 }
 
+function getProxyUrl() {
+  return (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_PROXY_URL) || '/api';
+}
+
+async function postToBackendProxy(endpoint, promptText) {
+  const gAuthToken = getAccessToken();
+  if (!gAuthToken) {
+    throw new Error('AUTH_REQUIRED');
+  }
+  const url = `${getProxyUrl().replace(/\/$/, '')}/${endpoint}`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${gAuthToken}`,
+    },
+    body: JSON.stringify({ prompt: promptText }),
+  });
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`Proxy error: ${response.status} - ${errText}`);
+  }
+  return response.json();
+}
+
 export async function generateThemeWithGemini(promptText, userApiKey = '') {
   const apiKey = getValidApiKey(userApiKey);
-  const proxyUrl = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_PROXY_URL) || '/api';
+  const proxyUrl = getProxyUrl();
 
-  // If user explicitly supplied a valid API key, prefer direct API call
+  // If user did not supply a BYOK key, use the authenticated zero-key Vertex AI backend
   if (!apiKey && proxyUrl) {
-    try {
-      const url = `${proxyUrl.replace(/\/$/, '')}/generate-theme`;
-      console.log(`[Client] [Theme] Routing theme generation request to proxy: ${url}`);
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptText })
-      });
-      if (!response.ok) {
-        const errText = await response.text();
-        console.error(`[Client] [Theme] Proxy request failed: ${response.status} - ${errText}`);
-        throw new Error(`Proxy error: ${response.status} - ${errText}`);
-      }
-      const themeVars = await response.json();
-      console.log(`[Client] [Theme] Proxy returned custom theme successfully!`, themeVars);
-      return themeVars;
-    } catch (proxyErr) {
-      console.warn('[Client] [Theme] Proxy attempt failed, checking for direct credentials:', proxyErr.message);
-      // Fall through to try direct credentials if available
-      if (!apiKey) {
-        throw proxyErr;
-      }
-    }
+    console.log(`[Client] [Theme] Routing theme generation request to authenticated backend: ${proxyUrl}`);
+    const themeVars = await postToBackendProxy('generate-theme', promptText);
+    console.log(`[Client] [Theme] Backend returned custom theme successfully!`, themeVars);
+    return themeVars;
   }
 
   const gAuthToken = getAccessToken();
 
   if (!apiKey && !gAuthToken) {
     const rawKey = (userApiKey || (typeof localStorage !== 'undefined' ? localStorage.getItem('tridorian_gemini_api_key') : '') || '').trim();
-    if (rawKey === 'AIzaSyCrQVmC1PFEFb-oLAuOQdT7Jr-gb9W-JzY') {
-      throw new Error('API key was reported as leaked. Please use a different Gemini API key or sign in with Google.');
-    }
     if (rawKey === 'your-gemini-api-key-here' || rawKey.startsWith('your-')) {
       throw new Error('Please replace the placeholder API key with a valid Gemini API key or sign in with Google.');
     }
@@ -174,34 +174,20 @@ Specify these exact keys with hex values or standard rgba strings, plus a music 
 }
 
 export async function generateMusicWithLyria(promptText, userApiKey = '') {
-  const proxyUrl = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_PROXY_URL) || '/api';
+  const apiKey = getValidApiKey(userApiKey);
+  const proxyUrl = getProxyUrl();
 
-  if (proxyUrl) {
-    const url = `${proxyUrl.replace(/\/$/, '')}/generate-music`;
-    console.log(`[Client] [Music] Routing music generation request to proxy: ${url}`);
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: promptText })
-    });
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error(`[Client] [Music] Proxy request failed: ${response.status} - ${errText}`);
-      throw new Error(`Proxy error: ${response.status} - ${errText}`);
-    }
-    const data = await response.json();
-    console.log(`[Client] [Music] Proxy returned audio successfully! base64 length: ${data.audioDataUrl?.length || 0}`);
+  if (!apiKey && proxyUrl) {
+    console.log(`[Client] [Music] Routing music generation request to authenticated backend: ${proxyUrl}`);
+    const data = await postToBackendProxy('generate-music', promptText);
+    console.log(`[Client] [Music] Backend returned audio successfully! base64 length: ${data.audioDataUrl?.length || 0}`);
     return data.audioDataUrl;
   }
 
-  const apiKey = getValidApiKey(userApiKey);
   const gAuthToken = getAccessToken();
 
   if (!apiKey && !gAuthToken) {
     const rawKey = (userApiKey || (typeof localStorage !== 'undefined' ? localStorage.getItem('tridorian_gemini_api_key') : '') || '').trim();
-    if (rawKey === 'AIzaSyCrQVmC1PFEFb-oLAuOQdT7Jr-gb9W-JzY') {
-      throw new Error('API key was reported as leaked. Please use a different Gemini API key or sign in with Google.');
-    }
     if (rawKey === 'your-gemini-api-key-here' || rawKey.startsWith('your-')) {
       throw new Error('Please replace the placeholder API key with a valid Gemini API key or sign in with Google.');
     }
@@ -259,34 +245,20 @@ export async function generateMusicWithLyria(promptText, userApiKey = '') {
 }
 
 export async function generateImageWithImagen(promptText, userApiKey = '') {
-  const proxyUrl = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_PROXY_URL) || '/api';
+  const apiKey = getValidApiKey(userApiKey);
+  const proxyUrl = getProxyUrl();
 
-  if (proxyUrl) {
-    const url = `${proxyUrl.replace(/\/$/, '')}/generate-image`;
-    console.log(`[Client] [Image] Routing image generation request to proxy: ${url}`);
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: promptText })
-    });
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error(`[Client] [Image] Proxy request failed: ${response.status} - ${errText}`);
-      throw new Error(`Proxy error: ${response.status} - ${errText}`);
-    }
-    const data = await response.json();
-    console.log(`[Client] [Image] Proxy returned image successfully! base64 length: ${data.imageDataUrl?.length || 0}`);
+  if (!apiKey && proxyUrl) {
+    console.log(`[Client] [Image] Routing image generation request to authenticated backend: ${proxyUrl}`);
+    const data = await postToBackendProxy('generate-image', promptText);
+    console.log(`[Client] [Image] Backend returned image successfully! base64 length: ${data.imageDataUrl?.length || 0}`);
     return data.imageDataUrl;
   }
 
-  const apiKey = getValidApiKey(userApiKey);
   const gAuthToken = getAccessToken();
 
   if (!apiKey && !gAuthToken) {
     const rawKey = (userApiKey || (typeof localStorage !== 'undefined' ? localStorage.getItem('tridorian_gemini_api_key') : '') || '').trim();
-    if (rawKey === 'AIzaSyCrQVmC1PFEFb-oLAuOQdT7Jr-gb9W-JzY') {
-      throw new Error('API key was reported as leaked. Please use a different Gemini API key or sign in with Google.');
-    }
     if (rawKey === 'your-gemini-api-key-here' || rawKey.startsWith('your-')) {
       throw new Error('Please replace the placeholder API key with a valid Gemini API key or sign in with Google.');
     }
