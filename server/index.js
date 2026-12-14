@@ -159,10 +159,28 @@ export function createServerHandler(options = {}) {
     Number(options.maxReqPerUserHour ?? process.env.MAX_REQ_PER_USER_HOUR) || 12;
   const maxReqGlobalHour =
     Number(options.maxReqGlobalHour ?? process.env.MAX_REQ_GLOBAL_HOUR) || 40;
+  const parseModels = (raw, fallback) =>
+    String(raw || fallback)
+      .split(',')
+      .map((m) => m.trim())
+      .filter(Boolean);
+  const themeModels = parseModels(
+    options.themeModels ?? process.env.VERTEX_THEME_MODELS,
+    'gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash',
+  );
+  const imageModels = parseModels(
+    options.imageModels ?? process.env.VERTEX_IMAGE_MODELS,
+    'imagen-3.0-fast-generate-001,imagen-3.0-generate-002',
+  );
+  const musicModels = parseModels(
+    options.musicModels ?? process.env.VERTEX_MUSIC_MODELS,
+    'lyria-002',
+  );
   const nowFn = options.nowFn || Date.now;
 
   const userTokenCache = new Map();
   let adcCache = { token: '', expiresAt: 0 };
+  const workingModelCache = new Map();
   const globalTimestamps = [];
   const userTimestamps = new Map();
 
@@ -299,9 +317,18 @@ export function createServerHandler(options = {}) {
 
   const getAdcTokenImpl = options.getAdcToken || defaultGetAdcToken;
 
-  async function callVertex(model, action, body, timeoutMs = 30_000) {
+  function isModelRetirementError(status, errText = '') {
+    if (status === 404 || status === 410) return true;
+    if (status === 400) {
+      return /not found|deprecated|retired|no longer available|unsupported model/i.test(errText);
+    }
+    return false;
+  }
+
+  async function callVertex(model, loc, action, body, timeoutMs = 30_000) {
     const token = await getAdcTokenImpl();
-    const url = `https://${location}-aiplatform.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/locations/${encodeURIComponent(location)}/publishers/google/models/${model}:${action}`;
+    const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
+    const url = `https://${host}/v1/projects/${encodeURIComponent(projectId)}/locations/${encodeURIComponent(loc)}/publishers/google/models/${model}:${action}`;
     const res = await fetchImpl(url, {
       method: 'POST',
       headers: {
@@ -313,13 +340,45 @@ export function createServerHandler(options = {}) {
     });
     if (!res.ok) {
       const errText = await res.text();
-      throw createHttpError(res.status, 'VERTEX_AI_ERROR', `Vertex AI error (${res.status}): ${errText}`);
+      const err = createHttpError(res.status, 'VERTEX_AI_ERROR', `Vertex AI error (${res.status}): ${errText}`);
+      err.isRetirement = isModelRetirementError(res.status, errText);
+      throw err;
     }
     return res.json();
   }
 
+  async function callVertexWithFallback(capability, models, action, body, timeoutMs = 30_000) {
+    const now = nowFn();
+    const cached = workingModelCache.get(capability);
+    if (cached && cached.expiresAt > now) {
+      try {
+        const data = await callVertex(cached.model, cached.loc, action, body, timeoutMs);
+        return { data, model: cached.model };
+      } catch (err) {
+        if (!err.isRetirement) throw err;
+        workingModelCache.delete(capability);
+      }
+    }
+
+    const locations = location === 'global' ? ['global'] : [location, 'global'];
+    let lastErr = null;
+    for (const model of models) {
+      for (const loc of locations) {
+        try {
+          const data = await callVertex(model, loc, action, body, timeoutMs);
+          workingModelCache.set(capability, { model, loc, expiresAt: now + ONE_HOUR_MS });
+          return { data, model };
+        } catch (err) {
+          if (!err.isRetirement) throw err;
+          lastErr = err;
+        }
+      }
+    }
+    throw lastErr || createHttpError(503, 'NO_AVAILABLE_MODEL', `No available Vertex AI model for ${capability}.`);
+  }
+
   async function handleGenerateTheme(prompt) {
-    const data = await callVertex('gemini-2.5-flash', 'generateContent', {
+    const { data, model } = await callVertexWithFallback('theme', themeModels, 'generateContent', {
       contents: [{ role: 'user', parts: [{ text: `Generate a theme for: ${prompt}` }] }],
       systemInstruction: { parts: [{ text: THEME_SYSTEM_INSTRUCTION }] },
       generationConfig: {
@@ -329,11 +388,11 @@ export function createServerHandler(options = {}) {
     });
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
     const cleaned = text.trim().replace(/^```(?:json)?\n?/i, '').replace(/```$/i, '').trim();
-    return JSON.parse(cleaned);
+    return { payload: JSON.parse(cleaned), model };
   }
 
   async function handleGenerateImage(prompt) {
-    const data = await callVertex('imagen-3.0-fast-generate-001', 'predict', {
+    const { data, model } = await callVertexWithFallback('image', imageModels, 'predict', {
       instances: [
         {
           prompt: `A subtle, premium, seamless and tileable abstract repeating background pattern/texture overlay for a web app dashboard. Theme/Style: ${prompt}. Purely visual pattern of abstract shapes, geometry, lines or textures. ABSOLUTELY NO text, NO words, NO letters, NO numbers, NO typography, NO labels. Extremely clean, low contrast, elegant, decorative only.`,
@@ -350,11 +409,11 @@ export function createServerHandler(options = {}) {
       throw createHttpError(502, 'EMPTY_IMAGE', 'No image data returned from Vertex AI Imagen.');
     }
     const mimeType = pred.mimeType || 'image/jpeg';
-    return { imageDataUrl: `data:${mimeType};base64,${pred.bytesBase64Encoded}` };
+    return { payload: { imageDataUrl: `data:${mimeType};base64,${pred.bytesBase64Encoded}` }, model };
   }
 
   async function handleGenerateMusic(prompt) {
-    const data = await callVertex('lyria-002', 'predict', {
+    const { data, model } = await callVertexWithFallback('music', musicModels, 'predict', {
       instances: [
         {
           prompt: `Seamless looping instrumental background music track, no spoken vocals. Genre, style, instrumentation, and mood matching: ${prompt}`,
@@ -368,7 +427,7 @@ export function createServerHandler(options = {}) {
       throw createHttpError(503, 'MUSIC_UNAVAILABLE', 'No audio data returned from Vertex AI Lyria.');
     }
     const mimeType = pred.mimeType || 'audio/wav';
-    return { audioDataUrl: `data:${mimeType};base64,${b64}` };
+    return { payload: { audioDataUrl: `data:${mimeType};base64,${b64}` }, model };
   }
 
   async function serveStatic(reqPath, res) {
@@ -469,17 +528,17 @@ export function createServerHandler(options = {}) {
         }
 
         if (endpoint === 'generate-theme') {
-          const themeVars = await handleGenerateTheme(prompt);
-          sendJson(res, 200, themeVars);
+          const { payload, model } = await handleGenerateTheme(prompt);
+          sendJson(res, 200, payload, { 'X-Vertex-Model': model });
           return;
         }
         if (endpoint === 'generate-image') {
-          const imageRes = await handleGenerateImage(prompt);
-          sendJson(res, 200, imageRes);
+          const { payload, model } = await handleGenerateImage(prompt);
+          sendJson(res, 200, payload, { 'X-Vertex-Model': model });
           return;
         }
-        const musicRes = await handleGenerateMusic(prompt);
-        sendJson(res, 200, musicRes);
+        const { payload, model } = await handleGenerateMusic(prompt);
+        sendJson(res, 200, payload, { 'X-Vertex-Model': model });
         return;
       } catch (err) {
         const status = err.statusCode || 500;

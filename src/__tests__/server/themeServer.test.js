@@ -255,4 +255,60 @@ describe('zero-key Vertex AI server (server/index.js)', () => {
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0);
   });
+
+  it('falls back to secondary model on 404 retirement, caches winner, and stops immediately on 429', async () => {
+    const calledUrls = [];
+    await startServer({
+      themeModels: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      fetchImpl: async (url) => {
+        calledUrls.push(url);
+        if (url.includes('gemini-2.5-flash:')) {
+          return new Response(JSON.stringify({ error: { message: 'Model retired' } }), { status: 404 });
+        }
+        if (url.includes('gemini-2.5-flash-lite:')) {
+          return new Response(
+            JSON.stringify({
+              candidates: [{ content: { parts: [{ text: JSON.stringify({ 'theme-name': 'Fallback Mint' }) }] } }],
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } },
+          );
+        }
+        return new Response('Not Found', { status: 404 });
+      },
+    });
+
+    const first = await fetch(`${baseUrl}/api/generate-theme`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
+      body: JSON.stringify({ prompt: 'mint' }),
+    });
+    expect(first.status).toBe(200);
+    expect(first.headers.get('x-vertex-model')).toBe('gemini-2.5-flash-lite');
+    expect((await first.json())['theme-name']).toBe('Fallback Mint');
+    expect(calledUrls.length).toBe(3); // primary us-central1 (404), primary global (404), fallback us-central1 (200)
+
+    const second = await fetch(`${baseUrl}/api/generate-theme`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
+      body: JSON.stringify({ prompt: 'mint 2' }),
+    });
+    expect(second.status).toBe(200);
+    expect(calledUrls.length).toBe(4); // cached winner used directly in 1 call
+
+    const nonRetireUrls = [];
+    await startServer({
+      themeModels: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      fetchImpl: async (url) => {
+        nonRetireUrls.push(url);
+        return new Response('Quota exceeded', { status: 429 });
+      },
+    });
+    const rateErr = await fetch(`${baseUrl}/api/generate-theme`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-tridorian' },
+      body: JSON.stringify({ prompt: 'mint 3' }),
+    });
+    expect(rateErr.status).toBe(429);
+    expect(nonRetireUrls.length).toBe(1);
+  });
 });
