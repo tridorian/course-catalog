@@ -120,13 +120,13 @@ const ContentRenderer = ({ blocks, sourceFile, onQuizPassed }) => {
           case 'info':
             return (
               <InfoBox key={index} title={block.title}>
-                {block.content}
+                {renderMarkdown(block.content)}
                 {block.code && <CodeBlock code={block.code} />}
               </InfoBox>
             );
 
           case 'warning':
-            return <WarningBox key={index} title={block.title}>{block.content}</WarningBox>;
+            return <WarningBox key={index} title={block.title}>{renderMarkdown(block.content)}</WarningBox>;
 
           case 'code':
             return <CodeBlock key={index} language={block.language} code={block.code || block.content} />;

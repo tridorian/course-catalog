@@ -2,23 +2,7 @@
   "course_id": "agy-101",
   "title": "AGY-101: Setup, ADC Auth & First Activation",
   "version": "2.0.0",
-  "author": "tridorian Labs & Google Cloud",
+  "author": "Tridorian Labs & Google Cloud",
   "description": "Establish a hardened developer workstation, configure Google Cloud Application Default Credentials (ADC), navigate initial activation, and master core CLI settings and account commands.",
-  "features": [
-    {
-      "icon": "⚡",
-      "title": "ADC Authentication",
-      "description": "Configure Google Cloud Application Default Credentials (ADC) and OAuth2 identity tokens."
-    },
-    {
-      "icon": "⚙️",
-      "title": "Core CLI Configuration",
-      "description": "Master /config, /model selection, and /effort tuning for reasoning depth."
-    },
-    {
-      "icon": "📊",
-      "title": "Usage & Account Control",
-      "description": "Monitor /credits, /usage quotas, inspect /changelog, and cleanly purge credentials with /logout."
-    }
-  ]
+  "features": []
 }

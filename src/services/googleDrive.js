@@ -95,7 +95,7 @@ function queueOfflineUpdate(trackId, courseId, update) {
  * Finds the progress file in Drive or creates it if it doesn't exist.
  */
 export async function getProgressFile() {
-  const q = `name = '${PROGRESS_FILE_NAME}' and spaces = 'appDataFolder' and trashed = false`;
+  const q = `name = '${PROGRESS_FILE_NAME}' and trashed = false`;
   const data = await driveFetch(`${DRIVE_API_BASE}?q=${encodeURIComponent(q)}&spaces=appDataFolder&fields=files(id,appProperties)`);
 
   if (data.files && data.files.length > 0) {
@@ -119,6 +119,7 @@ export async function getProgressFile() {
 export async function loadProgress() {
   let remoteProgress = {};
   let fileId = null;
+  let syncError = false;
 
   const token = getAccessToken();
   if (!token) {
@@ -135,6 +136,7 @@ export async function loadProgress() {
     fileId = file.id;
     remoteProgress = await driveFetch(`${DRIVE_API_BASE}/${fileId}?alt=media`);
   } catch (err) {
+    syncError = true;
     console.warn('Failed to load progress from Drive, using local state:', err);
   }
 
@@ -205,7 +207,7 @@ export async function loadProgress() {
   console.log("[loadProgress] Merged custom_theme:", JSON.stringify(merged?._custom_theme || null));
   saveLocalProgress(merged);
 
-  return { progress: merged, fileId };
+  return syncError ? { progress: merged, fileId, syncError: true } : { progress: merged, fileId };
 }
 
 /**

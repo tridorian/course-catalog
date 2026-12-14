@@ -1,8 +1,12 @@
 {
   "id": "4",
-  "title": "4. Lab: Account Observability, Changelog & Clean Logout",
+  "title": "Observability, Telemetry & Secure Logout",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [4. Lab: Account Observability, Changelog & Cl...]"
+    },
     {
       "type": "h1",
       "content": "Observability, Telemetry & Secure Logout"
@@ -17,12 +21,17 @@
     },
     {
       "type": "p",
-      "content": "Inspect active quota and token metrics with `/usage` (alias `/quota`) and verify remaining cloud balance with `/credits`."
+      "content": "Inspect active quota and token metrics with `/usage` (or `agy usage` from the shell) and verify remaining AI credit balance with `/credits`."
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/usage\n/credits"
+      "content": "/usage",
+      "language": "bash"
+    },
+    {
+      "type": "code",
+      "content": "/credits",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -30,12 +39,12 @@
     },
     {
       "type": "p",
-      "content": "Keep your environment aligned with upstream platform updates by launching the interactive release notes viewer:"
+      "content": "Keep your environment aligned with upstream platform updates by launching the interactive release notes viewer (or running `agy changelog` from the shell):"
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/changelog"
+      "content": "/changelog",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -43,16 +52,44 @@
     },
     {
       "type": "p",
-      "content": "When completing work on a shared or remote host, purge authentication tokens and disconnect active profiles using `/logout`."
+      "content": "When completing work on a shared or remote host, purge saved authentication tokens and disconnect active profiles using `/logout` (or `agy logout`)."
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/logout"
+      "content": "/logout",
+      "language": "bash"
     },
     {
-      "type": "info",
-      "content": "The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
+      "type": "p",
+      "content": "Note: The `/logout` command flushes all cached tokens from the system keyring, preventing unauthorized credential reuse."
+    },
+    {
+      "type": "h3",
+      "content": "Check Your Understanding"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: What should you run after finishing work on a shared or remote machine to prevent credential reuse?"
+    },
+    {
+      "type": "p",
+      "content": "- A) /changelog"
+    },
+    {
+      "type": "p",
+      "content": "- B) /logout"
+    },
+    {
+      "type": "p",
+      "content": "- C) /credits"
+    },
+    {
+      "type": "p",
+      "content": "- D) /config"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. /logout (or agy logout) clears saved authentication tokens from the system keyring."
     }
   ]
 }

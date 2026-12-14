@@ -97,20 +97,22 @@ describe('ContentRenderer', () => {
       expect(codeBlock).toHaveAttribute('data-language', 'javascript');
     });
 
-    it('renders info box', () => {
-      const blocks = [{ type: 'info', title: 'Note', content: 'This is an info box.' }];
+    it('renders info box with inline markdown code', () => {
+      const blocks = [{ type: 'info', title: 'Note', content: 'Run `/help` inside your session.' }];
       render(<ContentRenderer blocks={blocks} />);
       expect(screen.getByTestId('info-box')).toBeInTheDocument();
       expect(screen.getByText('Note')).toBeInTheDocument();
-      expect(screen.getByText('This is an info box.')).toBeInTheDocument();
+      const codeEl = screen.getByText('/help');
+      expect(codeEl.tagName).toBe('CODE');
     });
 
-    it('renders warning box', () => {
-      const blocks = [{ type: 'warning', title: 'Danger', content: 'Watch out!' }];
+    it('renders warning box with inline markdown code', () => {
+      const blocks = [{ type: 'warning', title: 'Danger', content: 'Reserve `/effort max` for heavy tasks.' }];
       render(<ContentRenderer blocks={blocks} />);
       expect(screen.getByTestId('warning-box')).toBeInTheDocument();
       expect(screen.getByText('Danger')).toBeInTheDocument();
-      expect(screen.getByText('Watch out!')).toBeInTheDocument();
+      const codeEl = screen.getByText('/effort max');
+      expect(codeEl.tagName).toBe('CODE');
     });
   });
 

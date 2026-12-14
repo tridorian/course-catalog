@@ -1,16 +1,24 @@
 {
   "id": "1",
-  "title": "1. Course Introduction & Antigravity Architecture",
+  "title": "Video Walkthrough: [Paste Google Drive or YouTube video link here (auto-embeds in Course Catalog on sync)]",
   "type": "presentation",
   "blocks": [
     {
       "type": "h1",
-      "content": "AGY-101: Setup, ADC Auth & First Activation"
+      "content": "# [1. Course Introduction & Antigravity Architec...]"
     },
     {
       "type": "slides",
-      "url": "https://docs.google.com/presentation/d/1lMNW-s9igH7TUwfc_d8-VrQiN5jCd35CycdYQZmnLRA/edit",
-      "title": "AGY-101 Course Slide Deck"
+      "url": "https://docs.google.com/presentation/d/1lMNW-s9igH7TUwfc_d8-VrQiN5jCd35CycdYQZmnLRA",
+      "title": "**AGY-101 Course Slide Deck**"
+    },
+    {
+      "type": "h1",
+      "content": "Video Walkthrough: [Paste Google Drive or YouTube video link here (auto-embeds in Course Catalog on sync)]"
+    },
+    {
+      "type": "h1",
+      "content": "AGY-101: Setup, ADC Auth & First Activation"
     },
     {
       "type": "p",
@@ -24,13 +32,13 @@
       "type": "list",
       "items": [
         "**Autonomous Execution Loop**: Antigravity agents operate as full-fledged software engineers that explore, plan, edit, test, and verify.",
-        "**Version Parity**: Requires Antigravity v1.23.2 or higher (v2.0.0+ supported), ensuring modern workspace policy enforcement.",
+        "**Modern CLI & Sandbox**: Antigravity v2.0+ ships with a built-in terminal sandbox, workspace policy enforcement, plugins, and MCP integrations.",
         "**Identity-First Authentication**: Employs Google Cloud ADC and Workload Identity Federation rather than fragile, long-lived API keys."
       ]
     },
     {
-      "type": "info",
-      "content": "Slash commands form the foundational command-and-control surface for Antigravity. In this course, you will master: `/help`, `/antigravity-guide`, `/config`, `/model`, `/effort`, `/credits`, `/usage`, `/changelog`, and `/logout`."
+      "type": "p",
+      "content": "Note: Slash commands form the foundational command-and-control surface for Antigravity. In this course, you will master: `/help`, `/antigravity-guide`, `/config`, `/model`, `/effort`, `/credits`, `/usage`, `/changelog`, and `/logout`."
     },
     {
       "type": "h3",
@@ -38,7 +46,27 @@
     },
     {
       "type": "p",
-      "content": "Question 1: What is the primary authentication mechanism for Google Antigravity in enterprise environments?\n- A) Hardcoded API keys in environment variables\n- B) Google Cloud Application Default Credentials (ADC) with IAM role mapping\n- C) Username and password in plain text\n- D) Anonymous public tokens\n\nFeedback: Option B is correct. Google Cloud ADC provides enterprise-grade IAM identity and token rotation without exposing long-lived secrets."
+      "content": "Question 1: What is the primary authentication mechanism for Google Antigravity in enterprise environments?"
+    },
+    {
+      "type": "p",
+      "content": "- A) Hardcoded API keys in environment variables"
+    },
+    {
+      "type": "p",
+      "content": "- B) Google Cloud Application Default Credentials (ADC) with IAM role mapping"
+    },
+    {
+      "type": "p",
+      "content": "- C) Username and password in plain text"
+    },
+    {
+      "type": "p",
+      "content": "- D) Anonymous public tokens"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. Google Cloud ADC provides enterprise-grade IAM identity and token rotation without exposing long-lived secrets."
     }
   ]
 }

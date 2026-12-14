@@ -1,8 +1,12 @@
 {
   "id": "3",
-  "title": "3. Lab: Mission Control Configuration & Model Tuning",
+  "title": "Settings Editor, Model Selection & Effort Tuning",
   "type": "lab",
   "blocks": [
+    {
+      "type": "h1",
+      "content": "# [3. Lab: Mission Control Configuration & Model...]"
+    },
     {
       "type": "h1",
       "content": "Settings Editor, Model Selection & Effort Tuning"
@@ -17,12 +21,12 @@
     },
     {
       "type": "p",
-      "content": "Run `/config` (or alias `/settings`) to launch the interactive settings overlay. Here, adjust editor bindings, approval thresholds, and proxy settings."
+      "content": "Run `/config` (or alias `/settings`) to launch the interactive settings overlay. Changes are saved to `~/.gemini/antigravity-cli/settings.json`, where you can adjust editor bindings, approval thresholds, and sandbox behavior."
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/config"
+      "content": "/config",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -30,12 +34,17 @@
     },
     {
       "type": "p",
-      "content": "Antigravity supports multi-model reasoning. Use `/model` to view available models and toggle between Gemini 2.5 Flash (for rapid iteration) and Gemini 2.5 Pro (for deep architectural reasoning)."
+      "content": "Antigravity supports multi-model reasoning. Use `/model` inside a session (or `agy models` from your shell) to inspect available models and switch between `gemini-4-hydrogen` (fast, balanced coding), `gemini-4-neon` (frontier reasoning), and `gemini-4-carbon` (deepest architectural reasoning)."
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/model\n/model gemini-2.5-pro"
+      "content": "/model",
+      "language": "bash"
+    },
+    {
+      "type": "code",
+      "content": "/model gemini-4-hydrogen-medium",
+      "language": "bash"
     },
     {
       "type": "h2",
@@ -43,16 +52,44 @@
     },
     {
       "type": "p",
-      "content": "Fine-tune reasoning token expenditure using `/effort [level]`: low, medium, high, or max."
+      "content": "Fine-tune reasoning token expenditure using `/effort [level]` (or the `--effort` launch flag): `none`, `low`, `medium`, `high`, `xhigh`, or `max`."
     },
     {
       "type": "code",
-      "language": "text",
-      "content": "/effort high"
+      "content": "/effort high",
+      "language": "bash"
     },
     {
-      "type": "warning",
-      "content": "Setting `/effort max` increases token latency and consumption. Reserve it for complex refactoring and multi-file architecture tasks."
+      "type": "p",
+      "content": "Warning: Setting `/effort xhigh` or `/effort max` increases token latency and consumption. Reserve them for complex refactoring and multi-file architecture tasks."
+    },
+    {
+      "type": "h3",
+      "content": "Check Your Understanding"
+    },
+    {
+      "type": "p",
+      "content": "Question 1: Which reasoning effort levels are supported by Antigravity CLI (/effort / --effort)?"
+    },
+    {
+      "type": "p",
+      "content": "- A) Only low and high"
+    },
+    {
+      "type": "p",
+      "content": "- B) none, low, medium, high, xhigh, and max"
+    },
+    {
+      "type": "p",
+      "content": "- C) minimal, standard, and turbo"
+    },
+    {
+      "type": "p",
+      "content": "- D) 1 through 10"
+    },
+    {
+      "type": "p",
+      "content": "Feedback: Option B is correct. Antigravity supports none, low, medium, high, xhigh, and max so you can balance speed against deep reasoning."
     }
   ]
 }
