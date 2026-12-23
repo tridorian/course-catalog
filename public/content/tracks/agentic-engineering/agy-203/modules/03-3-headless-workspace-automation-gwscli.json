@@ -5,20 +5,32 @@
   "blocks": [
     {
       "type": "h1",
-      "content": "Headless Automation with Official gwscli"
+      "content": "Interactive Terminal & Agent Automation with Official gwscli"
     },
     {
       "type": "p",
-      "content": "For CI/CD runners, automated cron jobs, and batch scripts, use the official `gwscli` tool."
+      "content": "Use the official `gwscli` binary for **interactive terminal and AI-agent workflows** across Google Workspace (Drive, Docs, Sheets, Slides, Gmail, Calendar, Chat, Tasks, and People). Do **not** use `gwscli` in unattended CI/CD runners or background cron jobs: `gwscli auth login` requires a local browser OAuth redirect, and **20 of 101 `gwscli` tools** pause for interactive `stdin` Human-in-the-Loop (HITL) approval."
     },
     {
       "type": "code",
       "language": "bash",
-      "content": "# Authenticate or verify active credentials\ngwscli auth status\n\n# Search Google Drive files inside specific parent folder\ngwscli drive search --query \"name contains 'Architecture' and '1MYyQYQGiwS2bet1ZNR3PjqcheGVIxdSE' in parents\"\n\n# Send automated deployment notification to Google Chat space\ngwscli chat send-message --space spaces/AAAA12345 --message \"Deployment to production complete!\""
+      "content": "# Verify active credentials (run `gwscli auth login` interactively in a local terminal if unauthenticated)\ngwscli auth status\n\n# Search Google Drive files inside a specific parent folder\ngwscli drive search_files --query \"title contains 'Architecture' and parentId = '<FOLDER_ID>'\"\n\n# Send a notification to a Google Chat space (confirm with a human before sending)\ngwscli chat send_message --conversationId spaces/AAAA12345 --messageText \"Deployment to production complete!\""
+    },
+    {
+      "type": "h2",
+      "content": "Interactive Agent HITL Gates vs. Unattended CI/Cron"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Interactive HITL Gates (20/101 tools)**: High-impact operations — including external-data reads (`calendar search_events`, `chat search_conversations`), Drive sharing/trash/access (`drive share_file`, `trash_file`, `request_access`), Calendar event writes (`create/update/respond/delete_event`), `tasks delete_task`, `chat remove_membership`, and Gmail trash/spam operations — print a prompt to `stderr` and wait for explicit `stdin` confirmation (`ALLOW_ONCE` / `DENY_ONCE`).",
+        "**Headless Internal Sends Need Agent Confirmation**: Internal Gmail and Google Chat send actions (such as `gwscli chat send_message`) execute headlessly without a built-in CLI prompt, so agents must still obtain explicit human approval before sending.",
+        "**Unattended CI/CD & Cron Pipelines**: Use **Workload Identity Federation (WIF)** or a scoped **Service Account** calling Google Workspace **REST APIs** directly (for example, the `googleapis` pattern in `scripts/sync-docs.js`) so scheduled automation never hangs on browser login or HITL prompts."
+      ]
     },
     {
       "type": "warning",
-      "content": "Always use the official `gwscli` binary. Never install unverified legacy community wrappers."
+      "content": "Always use the official `gwscli` binary — never install legacy or unverified wrappers such as `@googleworkspace/cli`. Run `gwscli` commands sequentially rather than concurrently, and keep unattended CI/cron jobs on WIF or Service Account REST APIs."
     }
   ]
 }
